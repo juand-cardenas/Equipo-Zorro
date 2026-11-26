@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 // Pin y canal ADC del sensor
-#define LLUVIA_GPIO     27    // GP26 = ADC0
+#define LLUVIA_GPIO     27    // GP27 = ADC1
 #define LLUVIA_CANAL        1     // canal = GPIO - 26
 
 // Inicializa el pin del sensor

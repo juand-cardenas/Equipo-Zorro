@@ -5,18 +5,20 @@
 #include "GUVA-S12SD.h"
 #include "modulo_MH_RD.h"
 #include "CA_BME280.h"
+#include "I2C_driver.h"
+
 
 int main() {
     stdio_init_all();
-    sleep_ms(2000);
+    while (!stdio_usb_connected()) sleep_ms(100);   // espera a que abras el monitor
+    sleep_ms(500);
 
-    adc_init();        // una sola vez para todo el ADC
-    guva_init();       // prepara el pin de este sensor
+    adc_init();
+    guva_init();
     lluvia_init();
-    
-    if (!bme280_init()) {
-        printf("Error: no se encontro el BME280 (revisa cables, pull-ups y direccion)\n");
-    }
+
+    bool ok = bme280_init();
+    printf("bme280_init: %s\n", ok ? "OK" : "FALLO");
 
     while (true) {
         float voltaje  = guva_leer_voltaje(16);
@@ -28,14 +30,22 @@ int main() {
 
         float t, h, p;
 
-        //printf("UV: %.3f | volyajeUV: %.3f| Lluvia: %.3f V (%.0f %%)\n",
-          //     indiceUV,voltaje, voltajeLluvia, lluvia);
+        printf("UV: %.3f | volyajeUV: %.3f| Lluvia: %.3f V (%.0f %%)\n",
+           indiceUV,voltaje, voltajeLluvia, lluvia);
 
         if (bme280_leer(&t, &h, &p)) {
             printf("Temp: %.2f C | Hum: %.1f %% | Presion: %.1f hPa\n", t, h, p);
+            printf("UV: %.3f | volyajeUV: %.3f| Lluvia: %.3f V (%.0f %%)\n",
+            indiceUV,voltaje, voltajeLluvia, lluvia);
+
         } else {
-            printf("Error leyendo el BME280\n");
-        }
+             i2c_drv_stats_t s;
+            i2c_drv_get_stats(i2c0, &s);
+            printf("Error leyendo | errores=%lu | rechazos_busy=%lu | ocupado_ahora=%d\n",
+            (unsigned long)s.error_count,
+            (unsigned long)s.busy_drop_count,
+            i2c_drv_is_busy(i2c0));
+}
 
         sleep_ms(500);
     }

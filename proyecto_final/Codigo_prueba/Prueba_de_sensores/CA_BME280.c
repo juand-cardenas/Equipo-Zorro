@@ -1,9 +1,12 @@
 
 #include "CA_BME280.h"
+#include "I2C_driver.h"
 #include "hardware/i2c.h"
 #include "pico/stdlib.h"
 
 #define BME280_I2C   i2c0
+#define I2C_TIMEOUT_US    50000   // 50 ms de espera máxima por transferencia
+#define I2C_MAX_LECTURA   15      // límite del driver por lectur
 
 // Registros
 #define REG_ID          0xD0
@@ -25,15 +28,53 @@ static uint8_t  H1, H3; static int16_t H2, H4, H5; static int8_t H6;
 static int32_t t_fine;
 
 // ---------- I2C de bajo nivel ----------
+static volatile bool g_listo;
+static volatile i2c_drv_status_t g_resultado;
+static uint8_t g_tx[2];            // persistente: el driver lo lee desde la ISR
 
-static bool escribir_reg(uint8_t reg, uint8_t valor) {
-    uint8_t buf[2] = { reg, valor };
-    return i2c_write_blocking(BME280_I2C, BME280_ADDR, buf, 2, false) == 2;
+// Callback: se ejecuta en la ISR, solo levanta banderas
+static void on_fin(i2c_drv_status_t st) {
+    g_resultado = st;
+    g_listo = true;
 }
 
+// Espera el callback con timeout. true si terminó sin error.
+static bool esperar_fin(void) {
+    absolute_time_t limite = make_timeout_time_us(I2C_TIMEOUT_US);
+    while (!g_listo) {
+        if (time_reached(limite)) return false;
+        tight_loop_contents();
+    }
+    return g_resultado == I2C_DRV_OK;
+}
+
+static bool escribir_reg(uint8_t reg, uint8_t valor) {
+    g_tx[0] = reg;
+    g_tx[1] = valor;
+    g_listo = false;               // antes de lanzar, para no perder el callback
+    if (i2c_drv_write(BME280_I2C, BME280_ADDR, g_tx, 2, on_fin) != I2C_DRV_OK)
+        return false;
+    return esperar_fin();
+}
+
+
+
+// Lee n bytes desde reg, en trozos de máximo 15 bytes
 static bool leer_regs(uint8_t reg, uint8_t *dest, size_t n) {
-    if (i2c_write_blocking(BME280_I2C, BME280_ADDR, &reg, 1, true) != 1) return false;
-    return i2c_read_blocking(BME280_I2C, BME280_ADDR, dest, n, false) == (int)n;
+    while (n > 0) {
+        uint8_t k = (n > I2C_MAX_LECTURA) ? I2C_MAX_LECTURA : (uint8_t)n;
+
+        g_listo = false;
+        if (i2c_drv_read_reg(BME280_I2C, BME280_ADDR, reg, dest, k, on_fin) != I2C_DRV_OK)
+            return false;
+        if (!esperar_fin())
+            return false;
+
+        reg  += k;                 // los registros de calibración son consecutivos
+        dest += k;
+        n    -= k;
+    }
+    return true;
 }
 
 // ---------- Calibración ----------
@@ -110,11 +151,8 @@ static uint32_t comp_humedad(int32_t adc_H) {
 // ---------- API pública ----------
 
 bool bme280_init(void) {
-    i2c_init(BME280_I2C, 100 * 1000);   // 100 kHz: más fiable con cable largo
-    gpio_set_function(BME280_SDA_GPIO, GPIO_FUNC_I2C);
-    gpio_set_function(BME280_SCL_GPIO, GPIO_FUNC_I2C);
-    gpio_pull_up(BME280_SDA_GPIO);
-    gpio_pull_up(BME280_SCL_GPIO);
+    if (!i2c_drv_init(BME280_I2C, BME280_SDA_GPIO, BME280_SCL_GPIO, 100 * 1000))
+        return false;
 
     // Verificar que el chip responde y es un BME280
     uint8_t id = 0;

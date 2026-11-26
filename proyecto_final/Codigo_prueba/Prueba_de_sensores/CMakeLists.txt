@@ -35,10 +35,12 @@ pico_sdk_init()
 
 # Add executable. Default name is the project name, version 0.1
 
-add_executable(Prueba_de_sensores Prueba_de_sensores.c
+add_executable(Prueba_de_sensores
+                Prueba_de_sensores.c
                 GUVA-S12SD.c
                 modulo_MH_RD.c
-                CA_BME280.c )
+                CA_BME280.c
+                I2C_driver.c)
 
 pico_set_program_name(Prueba_de_sensores "Prueba_de_sensores")
 pico_set_program_version(Prueba_de_sensores "0.1")

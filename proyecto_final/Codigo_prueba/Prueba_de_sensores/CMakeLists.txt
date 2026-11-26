@@ -40,7 +40,9 @@ add_executable(Prueba_de_sensores
                 GUVA-S12SD.c
                 modulo_MH_RD.c
                 CA_BME280.c
-                I2C_driver.c)
+                I2C_driver.c
+                i2c_sync.c
+                DS3231.c)
 
 pico_set_program_name(Prueba_de_sensores "Prueba_de_sensores")
 pico_set_program_version(Prueba_de_sensores "0.1")

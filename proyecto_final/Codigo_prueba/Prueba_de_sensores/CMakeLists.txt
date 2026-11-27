@@ -55,7 +55,8 @@ pico_enable_stdio_usb(Prueba_de_sensores 1)
 target_link_libraries(Prueba_de_sensores
         pico_stdlib
         hardware_adc
-        hardware_i2c)
+        hardware_i2c
+        )
 
 # Add the standard include files to the build
 target_include_directories(Prueba_de_sensores PRIVATE

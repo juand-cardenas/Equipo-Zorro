@@ -11,9 +11,8 @@
 #include "I2C_driver.h"
 #include "DS3231.h"
 
-#define INTERVALO_S         10     // cada cuánto despierta (prueba con 30; luego sube)
-#define FORZAR_PONER_HORA   0      // 1 en la primera carga; luego 0 y vuelve a cargar
-#define SUENO_PROFUNDO      0      // 0 = sueño ligero (USB sigue vivo), 1 = dormant
+#define INTERVALO_S         10     // cada cuánto despierta (debe ser mayor que lo que tardan las mediciones)
+#define FORZAR_PONER_HORA   0      // 1 solo para poner el reloj en hora; luego 0 y vuelve a cargar
 
 #define I2C_SDA   4
 #define I2C_SCL   5
@@ -38,54 +37,40 @@ static ds3231_fecha_t fecha_de_compilacion(void) {
     return f;
 }
 
-// ---------- Dormir hasta que el DS3231 baje la línea INT ----------
+// ---------- Interrupción: solo avisa, no mide ----------
 
-#if SUENO_PROFUNDO
-  #include "pico/sleep.h"          // viene de pico-extras
-  #include "hardware/clocks.h"
-  #include "hardware/rosc.h"
-  #include "hardware/structs/scb.h"
-#endif
+static volatile bool g_alarma = false;
 
-static void cb_gpio(uint gpio, uint32_t eventos) { (void)gpio; (void)eventos; }
+// ISR: se ejecuta cuando el DS3231 baja la línea INT. Solo levanta la bandera.
+static void cb_gpio(uint gpio, uint32_t eventos) {
+    (void)gpio; (void)eventos;
+    g_alarma = true;
+}
 
+// Duerme la CPU (WFI) hasta que la ISR levante la bandera.
 static void dormir_hasta_alarma(void) {
-#if SUENO_PROFUNDO
-    stdio_flush();
-    uint scb_orig    = scb_hw->scr;
-    uint clock0_orig = clocks_hw->sleep_en0;
-    uint clock1_orig = clocks_hw->sleep_en1;
-
-    sleep_run_from_xosc();
-    sleep_goto_dormant_until_pin(DS3231_INT_GPIO, true, false);  // flanco de bajada
-
-    // Al despertar: restaurar relojes (receta del ejemplo hello_dormant)
-    rosc_write(&rosc_hw->ctrl, ROSC_CTRL_ENABLE_BITS);
-    scb_hw->scr = scb_orig;
-    clocks_hw->sleep_en0 = clock0_orig;
-    clocks_hw->sleep_en1 = clock1_orig;
-    clocks_init();
-    stdio_init_all();
-
-    // Los periféricos dependen de los relojes que acabamos de reconfigurar
-    i2c_set_baudrate(i2c0, 100 * 1000);
-    adc_init();
-#else
+    g_alarma = false;
     gpio_set_irq_enabled_with_callback(DS3231_INT_GPIO, GPIO_IRQ_EDGE_FALL, true, &cb_gpio);
 
-    uint32_t estado = save_and_disable_interrupts();
-    while (gpio_get(DS3231_INT_GPIO)) {     // INT en alto = no hay alarma
-        __wfi();                            // duerme hasta cualquier interrupción
+    // Si INT ya estaba en 0, el flanco ocurrió antes de activar la IRQ: detéctalo por nivel
+    if (!gpio_get(DS3231_INT_GPIO)) g_alarma = true;
+
+    while (true) {
+        uint32_t estado = save_and_disable_interrupts();
+        if (g_alarma) {                  // revisar con IRQs deshabilitadas evita perder el aviso
+            restore_interrupts(estado);
+            break;
+        }
+        __wfi();                         // una IRQ pendiente lo despierta aunque esté enmascarada
+        restore_interrupts(estado);      // aquí corre la ISR y levanta la bandera
     }
-    restore_interrupts(estado);
 
     gpio_set_irq_enabled(DS3231_INT_GPIO, GPIO_IRQ_EDGE_FALL, false);
-#endif
 }
 
 int main() {
     stdio_init_all();
-    sleep_ms(2000);                          // tiempo para abrir el monitor serie
+    sleep_ms(2000);                      // tiempo para abrir el monitor serie
 
     adc_init();
     guva_init();
@@ -110,12 +95,11 @@ int main() {
 
     while (true) {
         // 1) Marca de tiempo: primera cosa al despertar
-        // 1) Marca de tiempo: primera cosa al despertar
         ds3231_fecha_t t = {0};
         bool hora_ok = ds3231_leer_fecha(&t);
         if (!hora_ok) printf("Error leyendo el DS3231 (registro sin hora)\n");
 
-        // 2) Mediciones
+        // 2) Mediciones (polling: se leen los sensores uno tras otro)
         float indiceUV = guva_leer_indice_uv(16);
         float lluvia   = lluvia_leer_porcentaje(16);
         float temp, hum, pres;
@@ -139,7 +123,7 @@ int main() {
             continue;
         }
 
-        // 5) Dormir hasta que el DS3231 baje INT
+        // 5) Dormir hasta que el DS3231 avise por INT
         dormir_hasta_alarma();
     }
 }

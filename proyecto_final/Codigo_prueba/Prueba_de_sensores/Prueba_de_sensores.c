@@ -10,6 +10,7 @@
 #include "CA_BME280.h"
 #include "I2C_driver.h"
 #include "DS3231.h"
+#include "anemometro.h"
 
 #define INTERVALO_S         10     // cada cuánto despierta (debe ser mayor que lo que tardan las mediciones)
 #define FORZAR_PONER_HORA   0      // 1 solo para poner el reloj en hora; luego 0 y vuelve a cargar
@@ -75,6 +76,7 @@ int main() {
     adc_init();
     guva_init();
     lluvia_init();
+    anemometro_init();
 
     if (!i2c_drv_init(i2c0, I2C_SDA, I2C_SCL, 100 * 1000)) {
         printf("Error: no se pudo iniciar el bus I2C\n");
@@ -103,6 +105,8 @@ int main() {
         float indiceUV = guva_leer_indice_uv(16);
         float lluvia   = lluvia_leer_porcentaje(16);
         float temp, hum, pres;
+        float rafaga;
+        float viento = anemometro_leer_velocidad(3000, &rafaga);   // promedio de 3 s
         bool bme_ok = bme280_leer(&temp, &hum, &pres);
 
         // 3) Registro
@@ -113,6 +117,8 @@ int main() {
             printf("[SIN HORA] ");
         }
         printf("UV: %.2f | Lluvia: %.0f %%", indiceUV, lluvia);
+        printf("Viento: %.1f m/s (rafaga %.1f) | Beaufort %u\n",
+               viento, rafaga, anemometro_beaufort(viento));
         if (bme_ok) printf(" | T: %.2f C | H: %.1f %% | P: %.1f hPa\n", temp, hum, pres);
         else        printf(" | BME280: error\n");
 

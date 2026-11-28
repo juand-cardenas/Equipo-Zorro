@@ -23,7 +23,7 @@ if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
 # ====================================================================================
-set(PICO_BOARD pico_w CACHE STRING "Board type")
+set(PICO_BOARD pico CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
@@ -42,7 +42,8 @@ add_executable(Prueba_de_sensores
                 CA_BME280.c
                 I2C_driver.c
                 i2c_sync.c
-                DS3231.c)
+                DS3231.c
+                anemometro.c)
 
 pico_set_program_name(Prueba_de_sensores "Prueba_de_sensores")
 pico_set_program_version(Prueba_de_sensores "0.1")

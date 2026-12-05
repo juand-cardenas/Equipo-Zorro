@@ -23,7 +23,7 @@ if (EXISTS ${picoVscode})
     include(${picoVscode})
 endif()
 # ====================================================================================
-set(PICO_BOARD pico CACHE STRING "Board type")
+set(PICO_BOARD pico_w CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
@@ -66,6 +66,8 @@ target_link_libraries(Prueba_de_sensores
         hardware_i2c
         hardware_sync
         hardware_spi
+        hardware_irq
+        hardware_timer
         )
 
 # Add the standard include files to the build

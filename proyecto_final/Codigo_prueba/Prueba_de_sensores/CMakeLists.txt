@@ -43,7 +43,14 @@ add_executable(Prueba_de_sensores
                 I2C_driver.c
                 i2c_sync.c
                 DS3231.c
-                anemometro.c)
+                anemometro.c
+                veleta.c
+                SPI_driver.c
+                microSD.c
+                logger_sd.c
+                ff.c
+                diskio.c
+                )
 
 pico_set_program_name(Prueba_de_sensores "Prueba_de_sensores")
 pico_set_program_version(Prueba_de_sensores "0.1")
@@ -57,6 +64,8 @@ target_link_libraries(Prueba_de_sensores
         pico_stdlib
         hardware_adc
         hardware_i2c
+        hardware_sync
+        hardware_spi
         )
 
 # Add the standard include files to the build

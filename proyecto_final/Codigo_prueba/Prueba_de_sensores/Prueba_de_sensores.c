@@ -11,14 +11,16 @@
 #include "I2C_driver.h"
 #include "DS3231.h"
 #include "anemometro.h"
+#include "veleta.h"          // <--- Módulo AS5600
+#include "logger_sd.h"       // <--- Módulo microSD (FatFs)
 
-#define INTERVALO_S         10     // cada cuánto despierta (debe ser mayor que lo que tardan las mediciones)
+#define INTERVALO_S         10     // cada cuánto despierta (> tiempo total de medición + escritura SD)
 #define FORZAR_PONER_HORA   0      // 1 solo para poner el reloj en hora; luego 0 y vuelve a cargar
 
 #define I2C_SDA   4
 #define I2C_SCL   5
 
-// ---------- Hora de compilación (solo para poner el reloj en hora) ----------
+// ---------- Utilidades ----------
 
 static ds3231_fecha_t fecha_de_compilacion(void) {
     static const char *meses = "JanFebMarAprMayJunJulAugSepOctNovDec";
@@ -38,52 +40,99 @@ static ds3231_fecha_t fecha_de_compilacion(void) {
     return f;
 }
 
+static const char *grados_a_cardinal(float deg) {
+    static const char *dirs[8] = {"N", "NE", "E", "SE", "S", "SO", "O", "NO"};
+    while (deg < 0.0f)    deg += 360.0f;
+    while (deg >= 360.0f) deg -= 360.0f;
+    uint8_t idx = (uint8_t)((deg + 22.5f) / 45.0f) & 7u;
+    return dirs[idx];
+}
+
+// Dispara la lectura asíncrona del AS5600 y espera con __wfi() a que termine la ISR I2C
+static bool leer_veleta(as5600_t *dev, float *dir_deg) { // <--- Función puente para tu módulo
+    if (as5600_trigger_read(dev) != I2C_DRV_OK) {
+        return false;
+    }
+
+    uint32_t t0 = time_us_32();
+    while (true) {
+        uint32_t estado = save_and_disable_interrupts();
+        if (!dev->pending) {
+            restore_interrupts(estado);
+            break;
+        }
+        if ((time_us_32() - t0) > 5000u) { // Timeout de 5 ms
+            restore_interrupts(estado);
+            return false;
+        }
+        __wfi();
+        restore_interrupts(estado);
+    }
+
+    bool mag_ok = false;
+    bool ok = as5600_get_sample(dev, dir_deg, &mag_ok);
+    return ok && mag_ok;
+}
+
 // ---------- Interrupción: solo avisa, no mide ----------
 
 static volatile bool g_alarma = false;
 
-// ISR: se ejecuta cuando el DS3231 baja la línea INT. Solo levanta la bandera.
 static void cb_gpio(uint gpio, uint32_t eventos) {
     (void)gpio; (void)eventos;
     g_alarma = true;
 }
 
-// Duerme la CPU (WFI) hasta que la ISR levante la bandera.
 static void dormir_hasta_alarma(void) {
     g_alarma = false;
     gpio_set_irq_enabled_with_callback(DS3231_INT_GPIO, GPIO_IRQ_EDGE_FALL, true, &cb_gpio);
 
-    // Si INT ya estaba en 0, el flanco ocurrió antes de activar la IRQ: detéctalo por nivel
     if (!gpio_get(DS3231_INT_GPIO)) g_alarma = true;
 
     while (true) {
         uint32_t estado = save_and_disable_interrupts();
-        if (g_alarma) {                  // revisar con IRQs deshabilitadas evita perder el aviso
+        if (g_alarma) {
             restore_interrupts(estado);
             break;
         }
-        __wfi();                         // una IRQ pendiente lo despierta aunque esté enmascarada
-        restore_interrupts(estado);      // aquí corre la ISR y levanta la bandera
+        __wfi();
+        restore_interrupts(estado);
     }
 
     gpio_set_irq_enabled(DS3231_INT_GPIO, GPIO_IRQ_EDGE_FALL, false);
 }
 
-int main() {
+int main(void) {
     stdio_init_all();
-    sleep_ms(2000);                      // tiempo para abrir el monitor serie
+    sleep_ms(2000);
 
+    // Sensores analógicos y digitales
     adc_init();
     guva_init();
     lluvia_init();
     anemometro_init();
 
+    // Bus I2C y dispositivos (BME280, DS3231, AS5600)
     if (!i2c_drv_init(i2c0, I2C_SDA, I2C_SCL, 100 * 1000)) {
         printf("Error: no se pudo iniciar el bus I2C\n");
     }
     if (!bme280_init()) printf("Error: BME280 no responde\n");
     if (!ds3231_init()) printf("Error: DS3231 no responde\n");
 
+    as5600_t veleta;                                        // <--- Instancia de tu estructura
+    as5600_init(&veleta, i2c0, 0.0f);                       // <--- Inicialización de tu módulo (0.0f = offset Norte)
+    float dir_test = 0.0f;
+    if (!leer_veleta(&veleta, &dir_test)) {                 // <--- Verificación inicial
+        printf("Error: Veleta (AS5600) no responde o iman fuera de rango\n");
+    }
+
+    // Memoria microSD (FatFs)
+    bool sd_ok = logger_sd_init();
+    if (!sd_ok) {
+        printf("Aviso: microSD no montada (solo salida por serie)\n");
+    }
+
+    // Pin de alarma del DS3231
     gpio_init(DS3231_INT_GPIO);
     gpio_set_dir(DS3231_INT_GPIO, GPIO_IN);
     gpio_pull_up(DS3231_INT_GPIO);
@@ -96,40 +145,71 @@ int main() {
     }
 
     while (true) {
-        // 1) Marca de tiempo: primera cosa al despertar
+        // 1) Marca de tiempo al despertar
         ds3231_fecha_t t = {0};
         bool hora_ok = ds3231_leer_fecha(&t);
         if (!hora_ok) printf("Error leyendo el DS3231 (registro sin hora)\n");
 
-        // 2) Mediciones (polling: se leen los sensores uno tras otro)
+        // 2) Mediciones
         float indiceUV = guva_leer_indice_uv(16);
         float lluvia   = lluvia_leer_porcentaje(16);
-        float temp, hum, pres;
-        float rafaga;
-        float viento = anemometro_leer_velocidad(3000, &rafaga);   // promedio de 3 s
+
+        float rafaga = 0.0f;
+        float viento = anemometro_leer_velocidad(3000, &rafaga);
+
+        float dir_deg = 0.0f;
+        bool veleta_ok = leer_veleta(&veleta, &dir_deg);    // <--- Lectura con tu módulo AS5600
+
+        float temp = 0.0f, hum = 0.0f, pres = 0.0f;
         bool bme_ok = bme280_leer(&temp, &hum, &pres);
 
-        // 3) Registro
+        // 3) Empaquetar registro y guardar en microSD
+        registro_meteo_t reg = {
+            .fecha              = t,
+            .hora_ok            = hora_ok,
+            .indice_uv          = indiceUV,
+            .lluvia_pct         = lluvia,
+            .viento_ms          = viento,
+            .rafaga_ms          = rafaga,
+            .beaufort           = anemometro_beaufort(viento),
+            .veleta_ok          = veleta_ok,
+            .direccion_deg      = dir_deg,
+            .direccion_cardinal = veleta_ok ? grados_a_cardinal(dir_deg) : "",
+            .bme_ok             = bme_ok,
+            .temp_c             = temp,
+            .hum_pct            = hum,
+            .pres_hpa           = pres
+        };
+
+        bool guardado_ok = sd_ok ? logger_sd_guardar(&reg) : false;
+
+        // 4) Salida por monitor serie
         if (hora_ok) {
             printf("[%04u-%02u-%02u %02u:%02u:%02u] ",
                    t.anio, t.mes, t.dia, t.hora, t.min, t.seg);
         } else {
             printf("[SIN HORA] ");
         }
-        printf("UV: %.2f | Lluvia: %.0f %%", indiceUV, lluvia);
-        printf("Viento: %.1f m/s (rafaga %.1f) | Beaufort %u\n",
-               viento, rafaga, anemometro_beaufort(viento));
-        if (bme_ok) printf(" | T: %.2f C | H: %.1f %% | P: %.1f hPa\n", temp, hum, pres);
-        else        printf(" | BME280: error\n");
 
-        // 4) Programar el próximo despertar
+        printf("UV: %.2f | Lluvia: %.0f %% | Viento: %.1f m/s (rafaga %.1f, Bft %u)",
+               indiceUV, lluvia, viento, rafaga, reg.beaufort);
+
+        if (veleta_ok) printf(" | Dir: %.1f deg (%s)", dir_deg, reg.direccion_cardinal);
+        else           printf(" | Dir: error");
+
+        if (bme_ok)    printf(" | T: %.2f C | H: %.1f %% | P: %.1f hPa", temp, hum, pres);
+        else           printf(" | BME280: error");
+
+        printf(" | SD: %s\n", sd_ok ? (guardado_ok ? "OK" : "ERR") : "NO");
+
+        // 5) Programar el próximo despertar
         if (!hora_ok || !ds3231_programar_alarma(&t, INTERVALO_S)) {
             printf("No se pudo programar la alarma\n");
-            sleep_ms(INTERVALO_S * 1000u);   // plan B para no quedar dormido para siempre
+            sleep_ms(INTERVALO_S * 1000u);
             continue;
         }
 
-        // 5) Dormir hasta que el DS3231 avise por INT
+        // 6) Dormir hasta que el DS3231 avise por INT
         dormir_hasta_alarma();
     }
 }

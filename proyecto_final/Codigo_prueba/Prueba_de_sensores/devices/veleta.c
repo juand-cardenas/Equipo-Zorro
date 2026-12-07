@@ -10,7 +10,8 @@ static void as5600_i2c_cb(i2c_drv_status_t st) {
     as5600_t *dev = s_active_dev;
     s_active_dev = NULL;
 
-    if (dev == NULL) {
+    /* Si dev es NULL o ya no estaba pendiente (fue abortado por timeout), ignorar */
+    if ((dev == NULL) || !dev->pending) {
         return;
     }
 
@@ -101,4 +102,17 @@ bool as5600_get_sample(as5600_t *dev, float *degrees_out, bool *magnet_ok_out) {
         *magnet_ok_out = mag_ok;
     }
     return true;
+}
+
+void as5600_abort_read(as5600_t *dev) {
+    if (dev == NULL) {
+        return;
+    }
+    uint32_t irq_state = save_and_disable_interrupts();
+    dev->pending    = false;
+    dev->last_error = true;
+    if (s_active_dev == dev) {
+        s_active_dev = NULL;
+    }
+    restore_interrupts(irq_state);
 }

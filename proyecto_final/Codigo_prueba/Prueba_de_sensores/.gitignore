@@ -1,2 +1,7 @@
-build
+# Carpeta de compilación de CMake / Pico SDK
+build/
 !.vscode/*
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db

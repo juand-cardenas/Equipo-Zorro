@@ -63,6 +63,7 @@ static bool leer_veleta(as5600_t *dev, float *dir_deg) { // <--- Función puente
         }
         if ((time_us_32() - t0) > 5000u) { // Timeout de 5 ms
             restore_interrupts(estado);
+            as5600_abort_read(dev);       // <--- Libera el módulo para el próximo ciclo
             return false;
         }
         __wfi();
@@ -202,8 +203,26 @@ int main(void) {
 
         printf(" | SD: %s\n", sd_ok ? (guardado_ok ? "OK" : "ERR") : "NO");
 
-        // 5) Programar el próximo despertar
-        if (!hora_ok || !ds3231_programar_alarma(&t, INTERVALO_S)) {
+        // 5) Programar el próximo despertar alineado al reloj actual
+        ds3231_fecha_t t_ahora = {0};
+        if (!ds3231_leer_fecha(&t_ahora)) {
+            printf("No se pudo leer hora actual para alarma\n");
+            sleep_ms(INTERVALO_S * 1000u);
+            continue;
+        }
+
+        /* Calcula los segundos que faltan hasta el siguiente múltiplo de INTERVALO_S
+        (si justo cayó en el segundo exacto, espera INTERVALO_S completo) */
+        uint32_t segs_dia = (uint32_t)t_ahora.hora * 3600u +
+                            (uint32_t)t_ahora.min  * 60u +
+                            (uint32_t)t_ahora.seg;
+        uint32_t espera_s = INTERVALO_S - (segs_dia % INTERVALO_S);
+        if (espera_s < 2u) {
+            /* Margen mínimo de seguridad de 2 s para programar el chip antes de que llegue la hora */
+            espera_s += INTERVALO_S;
+        }
+
+        if (!ds3231_programar_alarma(&t_ahora, espera_s)) {
             printf("No se pudo programar la alarma\n");
             sleep_ms(INTERVALO_S * 1000u);
             continue;

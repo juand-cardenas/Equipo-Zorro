@@ -30,5 +30,6 @@ typedef struct {
 void as5600_init(as5600_t *dev, i2c_inst_t *i2c, float zero_offset_deg);
 i2c_drv_status_t as5600_trigger_read(as5600_t *dev);
 bool as5600_get_sample(as5600_t *dev, float *degrees_out, bool *magnet_ok_out);
+void as5600_abort_read(as5600_t *dev);
 
 #endif /* VELETA_H */

@@ -36,20 +36,20 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(Prueba_de_sensores
-                Prueba_de_sensores.c
-                GUVA-S12SD.c
-                modulo_MH_RD.c
-                CA_BME280.c
-                I2C_driver.c
-                i2c_sync.c
-                DS3231.c
-                anemometro.c
-                veleta.c
-                SPI_driver.c
-                microSD.c
-                logger_sd.c
-                ff.c
-                diskio.c
+            src/Prueba_de_sensores.c
+    		drivers/I2C_driver.c
+	    	drivers/i2c_sync.c
+    		drivers/SPI_driver.c
+    		devices/GUVA-S12SD.c
+   	 		devices/modulo_MH_RD.c
+    		devices/CA_BME280.c
+    		devices/DS3231.c
+    		devices/anemometro.c
+    		devices/veleta.c
+    		storage/microSD.c
+    		storage/logger_sd.c
+    		terceros/ff.c
+    		terceros/diskio.c
                 )
 
 pico_set_program_name(Prueba_de_sensores "Prueba_de_sensores")
@@ -72,7 +72,11 @@ target_link_libraries(Prueba_de_sensores
 
 # Add the standard include files to the build
 target_include_directories(Prueba_de_sensores PRIVATE
-        ${CMAKE_CURRENT_LIST_DIR}
+	${CMAKE_CURRENT_LIST_DIR}/src
+	${CMAKE_CURRENT_LIST_DIR}/drivers
+    	${CMAKE_CURRENT_LIST_DIR}/devices
+    	${CMAKE_CURRENT_LIST_DIR}/storage
+    	${CMAKE_CURRENT_LIST_DIR}/terceros
 )
 
 pico_add_extra_outputs(Prueba_de_sensores)

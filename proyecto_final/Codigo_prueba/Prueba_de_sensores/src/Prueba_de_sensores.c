@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include "pico/stdlib.h"
@@ -11,14 +12,21 @@
 #include "I2C_driver.h"
 #include "DS3231_Reloj.h"
 #include "anemometro.h"
-#include "veleta.h"          // <--- Módulo AS5600
-#include "logger_sd.h"       // <--- Módulo microSD (FatFs)
+#include "veleta.h"          // Módulo AS5600
+#include "logger_sd.h"       // Módulo microSD (FatFs)
+#include "wifi_nodered.h"    // Módulo Wi-Fi + Portal Cautivo + HTTP POST
 
-#define INTERVALO_S         10     // cada cuánto despierta (> tiempo total de medición + escritura SD)
+#define INTERVALO_S         10     // Cada cuánto despierta (> medición + SD + envío)
 #define FORZAR_PONER_HORA   0      // 1 solo para poner el reloj en hora; luego 0 y vuelve a cargar
 
-#define I2C_SDA   4
-#define I2C_SCL   5
+#define I2C_SDA             4
+#define I2C_SCL             5
+
+// --- CONFIGURACIÓN DEL SERVIDOR NODE-RED ---
+// Cambia esto por la IP pública o dominio de tu servidor Node-RED
+#define NODERED_HOST        "tu-servidor-nodered.com"
+#define NODERED_PORT        1880
+#define NODERED_PATH        "/meteo"
 
 // ---------- Utilidades ----------
 
@@ -48,8 +56,66 @@ static const char *grados_a_cardinal(float deg) {
     return dirs[idx];
 }
 
+// Serializa exactamente los datos de registro_meteo_t a JSON válido para Node-RED
+static bool construir_json_meteo(const registro_meteo_t *reg, char *buf, size_t buf_size) {
+    char ts_str[32];
+    if (reg->hora_ok) {
+        snprintf(ts_str, sizeof(ts_str), "\"%04u-%02u-%02u %02u:%02u:%02u\"",
+                 reg->fecha.anio, reg->fecha.mes, reg->fecha.dia,
+                 reg->fecha.hora, reg->fecha.min, reg->fecha.seg);
+    } else {
+        snprintf(ts_str, sizeof(ts_str), "null");
+    }
+
+    char dir_deg_str[16], dir_card_str[16];
+    if (reg->veleta_ok && isfinite(reg->direccion_deg)) {
+        snprintf(dir_deg_str, sizeof(dir_deg_str), "%.1f", reg->direccion_deg);
+        snprintf(dir_card_str, sizeof(dir_card_str), "\"%s\"", reg->direccion_cardinal);
+    } else {
+        snprintf(dir_deg_str, sizeof(dir_deg_str), "null");
+        snprintf(dir_card_str, sizeof(dir_card_str), "null");
+    }
+
+    char temp_str[16], hum_str[16], pres_str[16];
+    if (reg->bme_ok && isfinite(reg->temp_c) && isfinite(reg->hum_pct) && isfinite(reg->pres_hpa)) {
+        snprintf(temp_str, sizeof(temp_str), "%.2f", reg->temp_c);
+        snprintf(hum_str, sizeof(hum_str), "%.1f", reg->hum_pct);
+        snprintf(pres_str, sizeof(pres_str), "%.1f", reg->pres_hpa);
+    } else {
+        snprintf(temp_str, sizeof(temp_str), "null");
+        snprintf(hum_str, sizeof(hum_str), "null");
+        snprintf(pres_str, sizeof(pres_str), "null");
+    }
+
+    float uv     = isfinite(reg->indice_uv)  ? reg->indice_uv  : 0.0f;
+    float lluvia = isfinite(reg->lluvia_pct) ? reg->lluvia_pct : 0.0f;
+    float viento = isfinite(reg->viento_ms)  ? reg->viento_ms  : 0.0f;
+    float rafaga = isfinite(reg->rafaga_ms)  ? reg->rafaga_ms  : 0.0f;
+
+    int n = snprintf(buf, buf_size,
+        "{"
+        "\"timestamp\":%s,"
+        "\"indice_uv\":%.2f,"
+        "\"lluvia_pct\":%.0f,"
+        "\"viento_ms\":%.1f,"
+        "\"rafaga_ms\":%.1f,"
+        "\"beaufort\":%u,"
+        "\"direccion_deg\":%s,"
+        "\"direccion_cardinal\":%s,"
+        "\"temp_c\":%s,"
+        "\"hum_pct\":%s,"
+        "\"pres_hpa\":%s"
+        "}",
+        ts_str,
+        uv, lluvia, viento, rafaga, (unsigned)reg->beaufort,
+        dir_deg_str, dir_card_str,
+        temp_str, hum_str, pres_str);
+
+    return (n > 0 && (size_t)n < buf_size);
+}
+
 // Dispara la lectura asíncrona del AS5600 y espera con __wfi() a que termine la ISR I2C
-static bool leer_veleta(as5600_t *dev, float *dir_deg) { // <--- Función puente para tu módulo
+static bool leer_veleta(as5600_t *dev, float *dir_deg) {
     if (as5600_trigger_read(dev) != I2C_DRV_OK) {
         return false;
     }
@@ -63,7 +129,7 @@ static bool leer_veleta(as5600_t *dev, float *dir_deg) { // <--- Función puente
         }
         if ((time_us_32() - t0) > 5000u) { // Timeout de 5 ms
             restore_interrupts(estado);
-            as5600_abort_read(dev);       // <--- Libera el módulo para el próximo ciclo
+            as5600_abort_read(dev);
             return false;
         }
         __wfi();
@@ -120,17 +186,17 @@ int main(void) {
     if (!bme280_init()) printf("Error: BME280 no responde\n");
     if (!DS3231_Reloj_init()) printf("Error: DS3231_Reloj no responde\n");
 
-    as5600_t veleta;                                        // <--- Instancia de tu estructura
-    as5600_init(&veleta, i2c0, 0.0f);                       // <--- Inicialización de tu módulo (0.0f = offset Norte)
+    as5600_t veleta;
+    as5600_init(&veleta, i2c0, 0.0f);
     float dir_test = 0.0f;
-    if (!leer_veleta(&veleta, &dir_test)) {                 // <--- Verificación inicial
+    if (!leer_veleta(&veleta, &dir_test)) {
         printf("Error: Veleta (AS5600) no responde o iman fuera de rango\n");
     }
 
     // Memoria microSD (FatFs)
     bool sd_ok = logger_sd_init();
     if (!sd_ok) {
-        printf("Aviso: microSD no montada (solo salida por serie)\n");
+        printf("Aviso: microSD no montada (solo salida por serie y Wi-Fi)\n");
     }
 
     // Pin de alarma del DS3231_Reloj
@@ -143,6 +209,12 @@ int main(void) {
         DS3231_Reloj_set_fecha(&f);
         printf("Reloj puesto en hora: %04u-%02u-%02u %02u:%02u:%02u\n",
                f.anio, f.mes, f.dia, f.hora, f.min, f.seg);
+    }
+
+    // Inicializar Wi-Fi y conectar (si no hay red válida, levanta Portal Cautivo y reinicia)
+    bool wifi_ok = wifi_nodered_init(NODERED_HOST, NODERED_PORT, NODERED_PATH);
+    if (!wifi_ok) {
+        printf("Aviso: Wi-Fi no disponible (continuando solo con microSD y serie)\n");
     }
 
     while (true) {
@@ -159,7 +231,7 @@ int main(void) {
         float viento = anemometro_leer_velocidad(3000, &rafaga);
 
         float dir_deg = 0.0f;
-        bool veleta_ok = leer_veleta(&veleta, &dir_deg);    // <--- Lectura con tu módulo AS5600
+        bool veleta_ok = leer_veleta(&veleta, &dir_deg);
 
         float temp = 0.0f, hum = 0.0f, pres = 0.0f;
         bool bme_ok = bme280_leer(&temp, &hum, &pres);
@@ -184,7 +256,16 @@ int main(void) {
 
         bool guardado_ok = sd_ok ? logger_sd_guardar(&reg) : false;
 
-        // 4) Salida por monitor serie
+        // 4) Enviar los mismos datos a Node-RED después de guardar en la microSD
+        bool enviado_ok = false;
+        if (wifi_ok) {
+            char json_payload[384];
+            if (construir_json_meteo(&reg, json_payload, sizeof(json_payload))) {
+                enviado_ok = wifi_nodered_send_json(json_payload);
+            }
+        }
+
+        // 5) Salida por monitor serie
         if (hora_ok) {
             printf("[%04u-%02u-%02u %02u:%02u:%02u] ",
                    t.anio, t.mes, t.dia, t.hora, t.min, t.seg);
@@ -201,9 +282,11 @@ int main(void) {
         if (bme_ok)    printf(" | T: %.2f C | H: %.1f %% | P: %.1f hPa", temp, hum, pres);
         else           printf(" | BME280: error");
 
-        printf(" | SD: %s\n", sd_ok ? (guardado_ok ? "OK" : "ERR") : "NO");
+        printf(" | SD: %s | NodeRED: %s\n",
+               sd_ok ? (guardado_ok ? "OK" : "ERR") : "NO",
+               wifi_ok ? (enviado_ok ? "OK" : "ERR") : "NO");
 
-        // 5) Programar el próximo despertar alineado al reloj actual
+        // 6) Programar el próximo despertar alineado al reloj actual
         DS3231_Reloj_fecha_t t_ahora = {0};
         if (!DS3231_Reloj_leer_fecha(&t_ahora)) {
             printf("No se pudo leer hora actual para alarma\n");
@@ -211,14 +294,11 @@ int main(void) {
             continue;
         }
 
-        /* Calcula los segundos que faltan hasta el siguiente múltiplo de INTERVALO_S
-        (si justo cayó en el segundo exacto, espera INTERVALO_S completo) */
         uint32_t segs_dia = (uint32_t)t_ahora.hora * 3600u +
                             (uint32_t)t_ahora.min  * 60u +
                             (uint32_t)t_ahora.seg;
         uint32_t espera_s = INTERVALO_S - (segs_dia % INTERVALO_S);
         if (espera_s < 2u) {
-            /* Margen mínimo de seguridad de 2 s para programar el chip antes de que llegue la hora */
             espera_s += INTERVALO_S;
         }
 
@@ -228,7 +308,7 @@ int main(void) {
             continue;
         }
 
-        // 6) Dormir hasta que el DS3231_Reloj avise por INT
+        // 7) Dormir hasta que el DS3231_Reloj avise por INT
         dormir_hasta_alarma();
     }
 }

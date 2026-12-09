@@ -49,6 +49,7 @@ target_link_libraries(pureba_veleta
         pico_stdlib
         pico_cyw43_arch_none
         hardware_i2c
+        m
 )
 
 # Add the standard include files to the build

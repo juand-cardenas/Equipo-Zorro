@@ -7,9 +7,9 @@
 
 #include "GUVA-S12SD.h"
 #include "modulo_MH_RD.h"
-#include "CA_BME280.h"
+#include "CA_BME280_temp_hume.h"
 #include "I2C_driver.h"
-#include "DS3231.h"
+#include "DS3231_Reloj.h"
 #include "anemometro.h"
 #include "veleta.h"          // <--- Módulo AS5600
 #include "logger_sd.h"       // <--- Módulo microSD (FatFs)
@@ -22,14 +22,14 @@
 
 // ---------- Utilidades ----------
 
-static ds3231_fecha_t fecha_de_compilacion(void) {
+static DS3231_Reloj_fecha_t fecha_de_compilacion(void) {
     static const char *meses = "JanFebMarAprMayJunJulAugSepOctNovDec";
     char m[4] = {0};
     int d, y, hh, mm, ss;
     sscanf(__DATE__, "%3s %d %d", m, &d, &y);
     sscanf(__TIME__, "%d:%d:%d", &hh, &mm, &ss);
 
-    ds3231_fecha_t f = {
+    DS3231_Reloj_fecha_t f = {
         .anio = (uint16_t)y,
         .mes  = (uint8_t)((strstr(meses, m) - meses) / 3 + 1),
         .dia  = (uint8_t)d,
@@ -86,9 +86,9 @@ static void cb_gpio(uint gpio, uint32_t eventos) {
 
 static void dormir_hasta_alarma(void) {
     g_alarma = false;
-    gpio_set_irq_enabled_with_callback(DS3231_INT_GPIO, GPIO_IRQ_EDGE_FALL, true, &cb_gpio);
+    gpio_set_irq_enabled_with_callback(DS3231_Reloj_INT_GPIO, GPIO_IRQ_EDGE_FALL, true, &cb_gpio);
 
-    if (!gpio_get(DS3231_INT_GPIO)) g_alarma = true;
+    if (!gpio_get(DS3231_Reloj_INT_GPIO)) g_alarma = true;
 
     while (true) {
         uint32_t estado = save_and_disable_interrupts();
@@ -100,7 +100,7 @@ static void dormir_hasta_alarma(void) {
         restore_interrupts(estado);
     }
 
-    gpio_set_irq_enabled(DS3231_INT_GPIO, GPIO_IRQ_EDGE_FALL, false);
+    gpio_set_irq_enabled(DS3231_Reloj_INT_GPIO, GPIO_IRQ_EDGE_FALL, false);
 }
 
 int main(void) {
@@ -113,12 +113,12 @@ int main(void) {
     lluvia_init();
     anemometro_init();
 
-    // Bus I2C y dispositivos (BME280, DS3231, AS5600)
+    // Bus I2C y dispositivos (BME280, DS3231_Reloj, AS5600)
     if (!i2c_drv_init(i2c0, I2C_SDA, I2C_SCL, 100 * 1000)) {
         printf("Error: no se pudo iniciar el bus I2C\n");
     }
     if (!bme280_init()) printf("Error: BME280 no responde\n");
-    if (!ds3231_init()) printf("Error: DS3231 no responde\n");
+    if (!DS3231_Reloj_init()) printf("Error: DS3231_Reloj no responde\n");
 
     as5600_t veleta;                                        // <--- Instancia de tu estructura
     as5600_init(&veleta, i2c0, 0.0f);                       // <--- Inicialización de tu módulo (0.0f = offset Norte)
@@ -133,23 +133,23 @@ int main(void) {
         printf("Aviso: microSD no montada (solo salida por serie)\n");
     }
 
-    // Pin de alarma del DS3231
-    gpio_init(DS3231_INT_GPIO);
-    gpio_set_dir(DS3231_INT_GPIO, GPIO_IN);
-    gpio_pull_up(DS3231_INT_GPIO);
+    // Pin de alarma del DS3231_Reloj
+    gpio_init(DS3231_Reloj_INT_GPIO);
+    gpio_set_dir(DS3231_Reloj_INT_GPIO, GPIO_IN);
+    gpio_pull_up(DS3231_Reloj_INT_GPIO);
 
-    if (FORZAR_PONER_HORA || ds3231_hora_perdida()) {
-        ds3231_fecha_t f = fecha_de_compilacion();
-        ds3231_set_fecha(&f);
+    if (FORZAR_PONER_HORA || DS3231_Reloj_hora_perdida()) {
+        DS3231_Reloj_fecha_t f = fecha_de_compilacion();
+        DS3231_Reloj_set_fecha(&f);
         printf("Reloj puesto en hora: %04u-%02u-%02u %02u:%02u:%02u\n",
                f.anio, f.mes, f.dia, f.hora, f.min, f.seg);
     }
 
     while (true) {
         // 1) Marca de tiempo al despertar
-        ds3231_fecha_t t = {0};
-        bool hora_ok = ds3231_leer_fecha(&t);
-        if (!hora_ok) printf("Error leyendo el DS3231 (registro sin hora)\n");
+        DS3231_Reloj_fecha_t t = {0};
+        bool hora_ok = DS3231_Reloj_leer_fecha(&t);
+        if (!hora_ok) printf("Error leyendo el DS3231_Reloj (registro sin hora)\n");
 
         // 2) Mediciones
         float indiceUV = guva_leer_indice_uv(16);
@@ -204,8 +204,8 @@ int main(void) {
         printf(" | SD: %s\n", sd_ok ? (guardado_ok ? "OK" : "ERR") : "NO");
 
         // 5) Programar el próximo despertar alineado al reloj actual
-        ds3231_fecha_t t_ahora = {0};
-        if (!ds3231_leer_fecha(&t_ahora)) {
+        DS3231_Reloj_fecha_t t_ahora = {0};
+        if (!DS3231_Reloj_leer_fecha(&t_ahora)) {
             printf("No se pudo leer hora actual para alarma\n");
             sleep_ms(INTERVALO_S * 1000u);
             continue;
@@ -222,13 +222,13 @@ int main(void) {
             espera_s += INTERVALO_S;
         }
 
-        if (!ds3231_programar_alarma(&t_ahora, espera_s)) {
+        if (!DS3231_Reloj_programar_alarma(&t_ahora, espera_s)) {
             printf("No se pudo programar la alarma\n");
             sleep_ms(INTERVALO_S * 1000u);
             continue;
         }
 
-        // 6) Dormir hasta que el DS3231 avise por INT
+        // 6) Dormir hasta que el DS3231_Reloj avise por INT
         dormir_hasta_alarma();
     }
 }

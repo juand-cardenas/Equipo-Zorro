@@ -1,5 +1,5 @@
 
-#include "CA_BME280.h"
+#include "CA_BME280_temp_hume.h"
 #include "i2c_sync.h" 
 #include "hardware/i2c.h"
 #include "pico/stdlib.h"

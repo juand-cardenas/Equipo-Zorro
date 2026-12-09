@@ -3,10 +3,10 @@
 
 #include <stdbool.h>
 #include <stdint.h>
-#include "DS3231.h"
+#include "DS3231_Reloj.h"
 
 typedef struct {
-    ds3231_fecha_t fecha;
+    DS3231_Reloj_fecha_t fecha;
     bool hora_ok;
     float indice_uv;
     float lluvia_pct;

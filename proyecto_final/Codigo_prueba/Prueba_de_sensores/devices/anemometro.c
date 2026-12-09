@@ -1,9 +1,33 @@
+/**
+ * @file anemometro.c
+ * @brief Implementación de la adquisición ADC, compensación de divisor resistivo y cálculo de viento.
+ *
+ * @details Realiza la lectura analógica de 12 bits del anemómetro en la Raspberry Pi Pico W,
+ * convierte el voltaje compensado a velocidad lineal aplicando zona muerta de arranque,
+ * promedia ráfagas en ventanas temporales y clasifica la velocidad según la escala Beaufort.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include "anemometro.h"
 #include "hardware/adc.h"
 #include "pico/stdlib.h"
 
+/** @brief Tensión de referencia analógica (ADC_VREF) de la Raspberry Pi Pico W en voltios. */
 #define VREF            3.3f
+
+/** @brief Valor máximo de conversión del ADC de 12 bits ($2^{12} - 1 = 4095$). */
 #define ADC_MAX         4095.0f   // 12 bits: valores 0 a 4095
+
+/** @brief Factor multiplicador para compensar la atenuación del divisor de tensión R1/R2. */
 #define FACTOR_DIVISOR  ((ANEMO_R1_OHM + ANEMO_R2_OHM) / ANEMO_R2_OHM)
 
 void anemometro_init(void) {
@@ -24,6 +48,12 @@ float anemometro_leer_voltaje(uint16_t muestras) {
     return v_pin * FACTOR_DIVISOR;          // deshace el divisor: voltaje en el sensor
 }
 
+/**
+ * @brief Convierte el voltaje real del sensor a velocidad en m/s aplicando el umbral de arranque.
+ *
+ * @param[in] v Voltaje compensado del sensor en voltios (V).
+ * @return Velocidad instantánea del viento en m/s, o @c 0.0f si está por debajo de @ref ANEMO_ARRANQUE_MS.
+ */
 static float voltaje_a_velocidad(float v) {
     float vel = v * ANEMO_M_POR_VOLT;
     return (vel < ANEMO_ARRANQUE_MS) ? 0.0f : vel;   // zona muerta bajo el arranque

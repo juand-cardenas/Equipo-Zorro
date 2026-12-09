@@ -4,7 +4,7 @@
 #include "wifi_nodered.h"
 
 // 1. Configuración de destino Node-RED (igual a tu ejemplo)
-#define NODERED_HOST   "10.1.156.174"
+#define NODERED_HOST   "10.1.200.192"
 #define NODERED_PORT   1880
 #define NODERED_PATH   "/datos-pico"
 

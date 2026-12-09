@@ -1,3 +1,22 @@
+/**
+ * @file diskio.c
+ * @brief Implementación de la capa de abstracción de disco (Disk I/O) para FatFs sobre microSD.
+ *
+ * @details Conecta las llamadas estándar de la librería FatFs (@c disk_status, @c disk_initialize,
+ * @c disk_read, @c disk_write y @c disk_ioctl) con el controlador de bajo nivel de la tarjeta
+ * microSD implementado en @ref microSD.h para la unidad lógica 0.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include "ff.h"
 #include "diskio.h"
 #include "microSD.h"

@@ -1,37 +1,103 @@
+/**
+ * @file CA_BME280_temp_hume.c
+ * @brief Implementación del driver del sensor Bosch BME280 sobre I2C síncrono.
+ *
+ * @details Contiene el mapa de registros internos, la lectura de los 33 bytes de coeficientes de
+ * calibración de fábrica (T1-T3, P1-P9, H1-H6) y las rutinas aritméticas de compensación de
+ * temperatura, presión y humedad definidas por el fabricante.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
 
 #include "CA_BME280_temp_hume.h"
 #include "i2c_sync.h" 
 #include "hardware/i2c.h"
 #include "pico/stdlib.h"
 
+/** @brief Instancia del periférico I2C hardware utilizada para el sensor BME280. */
 #define BME280_I2C   i2c0
+
+/** @brief Tiempo máximo de espera por transferencia I2C en microsegundos (50 ms). */
 #define I2C_TIMEOUT_US    50000   // 50 ms de espera máxima por transferencia
+
+/** @brief Cantidad máxima de bytes por transacción I2C del controlador subyacente. */
 #define I2C_MAX_LECTURA   15      // límite del driver por lectur
 
 // Registros
+
+/** @brief Registro de identificación del dispositivo (Chip ID). */
 #define REG_ID          0xD0
+
+/** @brief Registro de reinicio por software (escribir 0xB6 para reiniciar). */
 #define REG_RESET       0xE0
+
+/** @brief Registro de control de sobremuestreo de humedad. */
 #define REG_CTRL_HUM    0xF2
+
+/** @brief Registro de control de sobremuestreo de temperatura/presión y modo de operación. */
 #define REG_CTRL_MEAS   0xF4
+
+/** @brief Registro de configuración de tiempo de espera (standby) y filtro IIR. */
 #define REG_CONFIG      0xF5
+
+/** @brief Registro inicial del bloque de datos crudos (presión, temperatura y humedad, 8 bytes). */
 #define REG_DATA        0xF7   // presión, temperatura y humedad (8 bytes)
+
+/** @brief Registro inicial del primer bloque de calibración de fábrica (26 bytes: T1..T3, P1..P9, H1). */
 #define REG_CALIB_1     0x88   // 26 bytes
+
+/** @brief Registro inicial del segundo bloque de calibración de fábrica (7 bytes: H2..H6). */
 #define REG_CALIB_2     0xE1   // 7 bytes
 
+/** @brief Valor esperado en @ref REG_ID para identificar un sensor BME280 auténtico. */
 #define BME280_CHIP_ID  0x60   // un BMP280 (sin humedad) daría 0x58
 
 // Coeficientes de calibración (vienen de fábrica en cada chip)
-static uint16_t T1; static int16_t T2, T3;
-static uint16_t P1; static int16_t P2, P3, P4, P5, P6, P7, P8, P9;
-static uint8_t  H1, H3; static int16_t H2, H4, H5; static int8_t H6;
 
+/** @brief Coeficiente de calibración de temperatura T1 (sin signo). */
+static uint16_t T1;
+
+/** @brief Coeficientes de calibración de temperatura T2 y T3 (con signo). */
+static int16_t T2, T3;
+
+/** @brief Coeficiente de calibración de presión P1 (sin signo). */
+static uint16_t P1;
+
+/** @brief Coeficientes de calibración de presión P2 a P9 (con signo). */
+static int16_t P2, P3, P4, P5, P6, P7, P8, P9;
+
+/** @brief Coeficientes de calibración de humedad H1 y H3 (sin signo). */
+static uint8_t  H1, H3;
+
+/** @brief Coeficientes de calibración de humedad H2, H4 y H5 (con signo). */
+static int16_t H2, H4, H5;
+
+/** @brief Coeficiente de calibración de humedad H6 (8 bits con signo). */
+static int8_t H6;
+
+/** @brief Variable global interna de temperatura fina usada para compensar presión y humedad. */
 static int32_t t_fine;
 
 
 
 // Espera el callback con timeout. true si terminó sin error.
 
-
+/**
+ * @brief Escribe un byte en un registro interno del sensor BME280 mediante I2C síncrono.
+ *
+ * @param[in] reg Dirección del registro interno destino.
+ * @param[in] valor Dato de 8 bits a escribir en el registro.
+ * @return true Si la escritura I2C finalizó correctamente.
+ * @return false Si ocurrió un error de bus o NACK.
+ */
 static bool escribir_reg(uint8_t reg, uint8_t valor) {
     uint8_t buf[2] = { reg, valor };
     return i2c_sync_write(BME280_I2C, BME280_ADDR, buf, 2);
@@ -39,6 +105,15 @@ static bool escribir_reg(uint8_t reg, uint8_t valor) {
 
 
 
+/**
+ * @brief Lee uno o más registros consecutivos del sensor BME280 mediante I2C síncrono.
+ *
+ * @param[in] reg Dirección del registro inicial a leer.
+ * @param[out] dest Puntero al búfer donde se depositarán los bytes leídos.
+ * @param[in] n Cantidad de bytes a leer.
+ * @return true Si la lectura I2C se completó sin errores.
+ * @return false Si falló la transferencia I2C.
+ */
 // Lee n bytes desde reg, en trozos de máximo 15 bytes
 static bool leer_regs(uint8_t reg, uint8_t *dest, size_t n) {
     return i2c_sync_read_reg(BME280_I2C, BME280_ADDR, reg, dest, n);
@@ -46,6 +121,12 @@ static bool leer_regs(uint8_t reg, uint8_t *dest, size_t n) {
 
 // ---------- Calibración ----------
 
+/**
+ * @brief Lee y decodifica los coeficientes de calibración almacenados en la memoria NVM del BME280.
+ *
+ * @return true Si ambos bloques de calibración (@ref REG_CALIB_1 y @ref REG_CALIB_2) se leyeron bien.
+ * @return false Si falló la lectura I2C de alguno de los bloques.
+ */
 static bool leer_calibracion(void) {
     uint8_t c1[26], c2[7];
     if (!leer_regs(REG_CALIB_1, c1, 26)) return false;
@@ -76,15 +157,28 @@ static bool leer_calibracion(void) {
 
 // ---------- Fórmulas de compensación (datasheet Bosch) ----------
 
+/**
+ * @brief Compensa la lectura cruda de temperatura y actualiza la variable global @ref t_fine.
+ *
+ * @param[in] adc_T Valor crudo de 20 bits leído del ADC de temperatura del BME280.
+ * @return Temperatura compensada expresada en centésimas de grado Celsius (ej. 2534 = 25.34 °C).
+ */
 // Devuelve temperatura en centésimas de °C
 static int32_t comp_temperatura(int32_t adc_T) {
     int32_t var1 = (((adc_T >> 3) - ((int32_t)T1 << 1)) * (int32_t)T2) >> 11;
     int32_t var2 = (((((adc_T >> 4) - (int32_t)T1) * ((adc_T >> 4) - (int32_t)T1)) >> 12)
-                    * (int32_t)T3) >> 14;
+- (int32_t)T3) >> 14;
     t_fine = var1 + var2;
     return (t_fine * 5 + 128) >> 8;
 }
 
+/**
+ * @brief Compensa la lectura cruda de presión atmosférica usando @ref t_fine.
+ *
+ * @param[in] adc_P Valor crudo de 20 bits leído del ADC de presión del BME280.
+ * @return Presión atmosférica en Pascales en formato de punto fijo Q24.8 (dividir por 256 para Pa),
+ * o 0 si se detecta división por cero.
+ */
 // Devuelve presión en Pa con 8 bits fraccionarios (Q24.8)
 static uint32_t comp_presion(int32_t adc_P) {
     int64_t var1 = (int64_t)t_fine - 128000;
@@ -103,11 +197,18 @@ static uint32_t comp_presion(int32_t adc_P) {
     return (uint32_t)p;
 }
 
+/**
+ * @brief Compensa la lectura cruda de humedad relativa usando @ref t_fine.
+ *
+ * @param[in] adc_H Valor crudo de 16 bits leído del ADC de humedad del BME280.
+ * @return Humedad relativa en %HR en formato de punto fijo Q22.10 (dividir por 1024 para %HR),
+ * saturada al rango válido [0 %, 100 %].
+ */
 // Devuelve humedad en %HR con 10 bits fraccionarios (Q22.10)
 static uint32_t comp_humedad(int32_t adc_H) {
     int32_t v = t_fine - 76800;
     v = (((((adc_H << 14) - (((int32_t)H4) << 20) - (((int32_t)H5) * v)) + 16384) >> 15)
-         * (((((((v * (int32_t)H6) >> 10) * (((v * (int32_t)H3) >> 11) + 32768)) >> 10)
+- (((((((v * (int32_t)H6) >> 10) * (((v * (int32_t)H3) >> 11) + 32768)) >> 10)
               + 2097152) * (int32_t)H2 + 8192) >> 14));
     v = v - (((((v >> 15) * (v >> 15)) >> 7) * (int32_t)H1) >> 4);
     if (v < 0) v = 0;

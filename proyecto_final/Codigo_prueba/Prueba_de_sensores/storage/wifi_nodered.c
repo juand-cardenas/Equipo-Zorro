@@ -1,3 +1,22 @@
+/**
+ * @file wifi_nodered.c
+ * @brief Implementación de conectividad Wi-Fi, portal cautivo DNS/HTTP, almacenamiento en Flash y cliente HTTP POST.
+ *
+ * @details Gestiona el ciclo completo de red en la Raspberry Pi Pico W usando lwIP y Pico SDK 2.x:
+ * lectura/escritura segura en memoria Flash, servidor DHCP/DNS/HTTP para configuración mediante
+ * portal cautivo, conexión en modo estación (STA) y envío de telemetría JSON hacia Node-RED.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include "wifi_nodered.h"
 
 #include <ctype.h>
@@ -20,21 +39,42 @@
 // ============================================================================
 // CONFIGURACIÓN DE FLASH Y CONSTANTES
 // ============================================================================
+
+/** @brief Desplazamiento del último sector de Flash reservado para credenciales Wi-Fi. */
 #define FLASH_TARGET_OFFSET (PICO_FLASH_SIZE_BYTES - FLASH_SECTOR_SIZE)
+
+/** @brief Número mágico ("WIFI" en ASCII) para validar la integridad de las credenciales en Flash. */
 #define WIFI_MAGIC_NUMBER   0x57494649u // "WIFI"
 
+/** @brief Nombre de red (SSID) del punto de acceso del portal cautivo. */
 #define AP_SSID             "PicoW-Meteo"
+
+/** @brief Contraseña WPA2 del punto de acceso del portal cautivo. */
 #define AP_PASS             "12345678"
+
+/** @brief Tamaño máximo del búfer de recepción HTTP en modo punto de acceso. */
 #define AP_RX_BUF_SIZE      1024
+
+/** @brief Tamaño máximo del búfer para construir la petición HTTP POST saliente. */
 #define HTTP_REQ_BUF_SIZE   1536
+
+/** @brief Tiempo máximo de espera (en milisegundos) para la resolución DNS. */
 #define DNS_TIMEOUT_MS      5000
+
+/** @brief Tiempo máximo de espera (en milisegundos) para la respuesta HTTP de Node-RED. */
 #define HTTP_TIMEOUT_MS     10000
+
+/** @brief Tiempo máximo de permanencia en el portal cautivo (5 min) si ya existían credenciales previas. */
 #define PORTAL_TIMEOUT_MS   300000u     // 5 minutos si ya había red guardada
 
+/**
+ * @struct wifi_creds_t
+ * @brief Estructura persistente para almacenar credenciales Wi-Fi en memoria Flash.
+ */
 typedef struct {
-    uint32_t magic;
-    char ssid[64];
-    char pass[64];
+    uint32_t magic; /**< Firma de validación (@ref WIFI_MAGIC_NUMBER). */
+    char ssid[64];  /**< Nombre de la red Wi-Fi (SSID) terminado en nulo. */
+    char pass[64];  /**< Contraseña de la red Wi-Fi terminada en nulo. */
 } wifi_creds_t;
 
 _Static_assert(sizeof(wifi_creds_t) <= FLASH_PAGE_SIZE, "wifi_creds_t excede FLASH_PAGE_SIZE");
@@ -42,20 +82,36 @@ _Static_assert(sizeof(wifi_creds_t) <= FLASH_PAGE_SIZE, "wifi_creds_t excede FLA
 // ============================================================================
 // ESTADO INTERNO DEL MÓDULO
 // ============================================================================
+
+/** @brief Host o dirección IP del servidor Node-RED destino. */
 static char g_server_host[128];
+
+/** @brief Puerto TCP del servidor Node-RED destino. */
 static int  g_server_port = 1880;
+
+/** @brief Ruta URL del endpoint HTTP en Node-RED. */
 static char g_endpoint_path[128];
 
+/** @brief Indica si el subsistema inalámbrico CYW43 ha sido inicializado. */
 static bool g_cyw43_ready = false;
+
+/** @brief Credenciales Wi-Fi activas cargadas desde Flash. */
 static wifi_creds_t g_active_creds;
+
+/** @brief Indica si existen credenciales válidas cargadas en @ref g_active_creds. */
 static bool g_has_active_creds = false;
 
+/** @brief Bandera volátil que señala la recepción de nuevas credenciales desde el portal cautivo. */
 static volatile bool g_creds_received = false;
+
+/** @brief Credenciales temporales recibidas del formulario web antes de escribirse en Flash. */
 static wifi_creds_t g_pending_creds;
 
 // ============================================================================
 // HTML Y RESPUESTAS DEL PORTAL CAUTIVO
 // ============================================================================
+
+/** @brief Respuesta HTTP 200 con la página HTML del formulario de configuración Wi-Fi. */
 static const char PORTAL_HTML[] =
     "HTTP/1.1 200 OK\r\n"
     "Content-Type: text/html; charset=utf-8\r\n"
@@ -72,6 +128,7 @@ static const char PORTAL_HTML[] =
     "<button type='submit' style='width:100%;padding:10px;background:#007bff;color:white;border:none;margin-top:10px;'>Guardar y Conectar</button>"
     "</form></body></html>";
 
+/** @brief Respuesta HTTP 200 de confirmación tras guardar las credenciales Wi-Fi. */
 static const char SAVED_HTML[] =
     "HTTP/1.1 200 OK\r\n"
     "Content-Type: text/html; charset=utf-8\r\n"
@@ -81,6 +138,7 @@ static const char SAVED_HTML[] =
     "<p>La Pico W se está reiniciando para conectarse a tu red...</p>"
     "</body></html>";
 
+/** @brief Respuesta HTTP 302 para redirigir las sondas de portal cautivo hacia 192.168.4.1. */
 static const char REDIRECT_HTTP[] =
     "HTTP/1.1 302 Found\r\n"
     "Location: http://192.168.4.1/\r\n"
@@ -90,6 +148,14 @@ static const char REDIRECT_HTTP[] =
 // ============================================================================
 // 1. MEMORIA FLASH SEGURA (PICO SDK 2.x)
 // ============================================================================
+
+/**
+ * @brief Lee y valida las credenciales Wi-Fi almacenadas en la memoria Flash mapeada (XIP).
+ *
+ * @param[out] creds Puntero a la estructura donde se copiarán las credenciales válidas.
+ * @return true Si el número mágico coincide y el SSID no está vacío.
+ * @return false Si no hay credenciales válidas almacenadas.
+ */
 static bool load_credentials(wifi_creds_t *creds) {
     const wifi_creds_t *flash_data = (const wifi_creds_t *)(XIP_BASE + FLASH_TARGET_OFFSET);
     if (flash_data->magic == WIFI_MAGIC_NUMBER && flash_data->ssid[0] != '\0') {
@@ -101,17 +167,32 @@ static bool load_credentials(wifi_creds_t *creds) {
     return false;
 }
 
+/**
+ * @brief Callback ejecutado de forma segura para borrar y programar una página en Flash.
+ *
+ * @param[in] param Puntero al búfer alineado de tamaño @c FLASH_PAGE_SIZE a escribir.
+ */
 static void flash_program_cb(void *param) {
     const uint8_t *buffer = (const uint8_t *)param;
     flash_range_erase(FLASH_TARGET_OFFSET, FLASH_SECTOR_SIZE);
     flash_range_program(FLASH_TARGET_OFFSET, buffer, FLASH_PAGE_SIZE);
 }
 
+/**
+ * @brief Callback ejecutado de forma segura para borrar el sector de credenciales en Flash.
+ *
+ * @param[in] param Parámetro no utilizado.
+ */
 static void flash_erase_cb(void *param) {
     (void)param;
     flash_range_erase(FLASH_TARGET_OFFSET, FLASH_SECTOR_SIZE);
 }
 
+/**
+ * @brief Almacena las credenciales Wi-Fi en Flash utilizando @c flash_safe_execute.
+ *
+ * @param[in] creds Puntero a las credenciales que se desean persistir.
+ */
 static void save_credentials_safe(const wifi_creds_t *creds) {
     uint8_t buffer[FLASH_PAGE_SIZE];
     memset(buffer, 0xFF, sizeof(buffer));
@@ -136,6 +217,14 @@ void wifi_nodered_reset_credentials(void) {
 // ============================================================================
 // 2. UTILIDADES HTTP Y FORMULARIOS
 // ============================================================================
+
+/**
+ * @brief Decodifica una cadena en formato URL-encoded (application/x-www-form-urlencoded).
+ *
+ * @param[out] dst Búfer de destino para la cadena decodificada.
+ * @param[in] src Cadena de origen codificada.
+ * @param[in] max_len Tamaño máximo del búfer de destino incluyendo el terminador nulo.
+ */
 static void url_decode(char *dst, const char *src, size_t max_len) {
     size_t i = 0;
     while (*src && i < max_len - 1) {
@@ -153,6 +242,14 @@ static void url_decode(char *dst, const char *src, size_t max_len) {
     dst[i] = '\0';
 }
 
+/**
+ * @brief Extrae el valor crudo de un campo específico dentro del cuerpo de un formulario POST.
+ *
+ * @param[in] body Cuerpo de la petición HTTP POST.
+ * @param[in] key Nombre de la clave seguida de '=' (por ejemplo, "ssid=").
+ * @param[out] out Búfer donde se almacenará el valor extraído.
+ * @param[in] out_size Capacidad máxima del búfer @p out.
+ */
 static void extract_form_field(const char *body, const char *key, char *out, size_t out_size) {
     out[0] = '\0';
     size_t key_len = strlen(key);
@@ -179,6 +276,13 @@ static void extract_form_field(const char *body, const char *key, char *out, siz
     }
 }
 
+/**
+ * @brief Analiza las cabeceras HTTP para obtener el valor numérico de Content-Length.
+ *
+ * @param[in] headers Puntero al inicio de las cabeceras HTTP.
+ * @param[in] hdr_len Longitud total del bloque de cabeceras.
+ * @return Valor entero de Content-Length, o 0 si no está presente.
+ */
 static int parse_content_length(const char *headers, size_t hdr_len) {
     const char *needle = "content-length:";
     size_t nlen = strlen(needle);
@@ -202,6 +306,16 @@ static int parse_content_length(const char *headers, size_t hdr_len) {
 // ============================================================================
 // 3. SERVIDOR DNS CAUTIVO (UDP PUERTO 53 -> 192.168.4.1)
 // ============================================================================
+
+/**
+ * @brief Callback UDP de lwIP que responde todas las consultas DNS tipo A apuntando a 192.168.4.1.
+ *
+ * @param[in] arg Argumento de usuario (no utilizado).
+ * @param[in] pcb Bloque de control de protocolo UDP.
+ * @param[in] p Búfer de paquete recibido con la consulta DNS.
+ * @param[in] addr Dirección IP del cliente que realizó la consulta.
+ * @param[in] port Puerto UDP origen del cliente.
+ */
 static void captive_dns_recv(void *arg, struct udp_pcb *pcb, struct pbuf *p,
                              const ip_addr_t *addr, u16_t port) {
     (void)arg;
@@ -280,12 +394,23 @@ static void captive_dns_recv(void *arg, struct udp_pcb *pcb, struct pbuf *p,
 // ============================================================================
 // 4. SERVIDOR HTTP DEL PORTAL CAUTIVO (SOPORTA POST FRAGMENTADO)
 // ============================================================================
+
+/**
+ * @struct ap_conn_t
+ * @brief Contexto de estado para una conexión TCP entrante en el servidor HTTP del portal cautivo.
+ */
 typedef struct {
-    char buf[AP_RX_BUF_SIZE];
-    size_t len;
-    bool response_sent;
+    char buf[AP_RX_BUF_SIZE]; /**< Búfer de acumulación para cabeceras y cuerpo HTTP. */
+    size_t len;               /**< Cantidad de bytes acumulados actualmente en @ref buf. */
+    bool response_sent;       /**< Indica si ya se encoló la respuesta HTTP al cliente. */
 } ap_conn_t;
 
+/**
+ * @brief Cierra de manera limpia una conexión TCP del portal cautivo y libera su contexto.
+ *
+ * @param[in,out] tpcb Bloque de control de protocolo TCP de lwIP.
+ * @param[in,out] conn Estructura de estado de la conexión a liberar.
+ */
 static void ap_close_conn(struct tcp_pcb *tpcb, ap_conn_t *conn) {
     if (tpcb) {
         tcp_arg(tpcb, NULL);
@@ -302,6 +427,14 @@ static void ap_close_conn(struct tcp_pcb *tpcb, ap_conn_t *conn) {
     }
 }
 
+/**
+ * @brief Callback TCP invocado cuando los datos enviados al cliente han sido confirmados (ACK).
+ *
+ * @param[in] arg Puntero al contexto @ref ap_conn_t.
+ * @param[in,out] tpcb Bloque de control de protocolo TCP.
+ * @param[in] len Cantidad de bytes confirmados.
+ * @return Código de estado lwIP (@c ERR_OK).
+ */
 static err_t ap_http_sent(void *arg, struct tcp_pcb *tpcb, u16_t len) {
     (void)len;
     ap_conn_t *conn = (ap_conn_t *)arg;
@@ -311,6 +444,12 @@ static err_t ap_http_sent(void *arg, struct tcp_pcb *tpcb, u16_t len) {
     return ERR_OK;
 }
 
+/**
+ * @brief Callback TCP invocado ante un error fatal o reinicio abrupto de la conexión.
+ *
+ * @param[in] arg Puntero al contexto @ref ap_conn_t.
+ * @param[in] err Código de error reportado por lwIP.
+ */
 static void ap_http_err(void *arg, err_t err) {
     (void)err;
     ap_conn_t *conn = (ap_conn_t *)arg;
@@ -319,12 +458,28 @@ static void ap_http_err(void *arg, err_t err) {
     }
 }
 
+/**
+ * @brief Callback periódico TCP para cerrar conexiones inactivas del portal cautivo.
+ *
+ * @param[in] arg Puntero al contexto @ref ap_conn_t.
+ * @param[in,out] tpcb Bloque de control de protocolo TCP.
+ * @return Código de estado lwIP (@c ERR_OK).
+ */
 static err_t ap_http_poll(void *arg, struct tcp_pcb *tpcb) {
     ap_conn_t *conn = (ap_conn_t *)arg;
     ap_close_conn(tpcb, conn);
     return ERR_OK;
 }
 
+/**
+ * @brief Callback de recepción TCP que procesa peticiones GET y POST fragmentadas del portal cautivo.
+ *
+ * @param[in] arg Puntero al contexto @ref ap_conn_t.
+ * @param[in,out] tpcb Bloque de control de protocolo TCP.
+ * @param[in] p Búfer de paquete recibido (NULL si el cliente cerró la conexión).
+ * @param[in] err Código de error de recepción de lwIP.
+ * @return Código de estado lwIP (@c ERR_OK).
+ */
 static err_t ap_http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t err) {
     ap_conn_t *conn = (ap_conn_t *)arg;
     if (!conn) {
@@ -408,6 +563,14 @@ static err_t ap_http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t
     return ERR_OK;
 }
 
+/**
+ * @brief Callback de aceptación TCP para nuevas conexiones entrantes al servidor HTTP del AP.
+ *
+ * @param[in] arg Argumento de usuario (no utilizado).
+ * @param[in,out] newpcb Nuevo bloque de control de protocolo TCP asignado al cliente.
+ * @param[in] err Código de estado de aceptación de lwIP.
+ * @return @c ERR_OK si se aceptó correctamente, o código de error lwIP en caso contrario.
+ */
 static err_t ap_http_accept(void *arg, struct tcp_pcb *newpcb, err_t err) {
     (void)arg;
     if (err != ERR_OK || !newpcb) {
@@ -428,6 +591,15 @@ static err_t ap_http_accept(void *arg, struct tcp_pcb *newpcb, err_t err) {
     return ERR_OK;
 }
 
+/**
+ * @brief Levanta el modo Punto de Acceso (AP) con servidores DHCP, DNS cautivo y HTTP.
+ *
+ * @details Bloquea la ejecución hasta que el usuario ingrese nuevas credenciales mediante la
+ * interfaz web o hasta que expire @ref PORTAL_TIMEOUT_MS (si ya existía una red guardada).
+ * Al finalizar, guarda las credenciales en Flash si se recibieron y reinicia el sistema.
+ *
+ * @param[in] has_saved_creds Indica si existían credenciales previas para habilitar el timeout.
+ */
 static void start_captive_portal(bool has_saved_creds) {
     printf("[WiFi] Iniciando Punto de Acceso: %s (clave: %s)\n", AP_SSID, AP_PASS);
     cyw43_arch_enable_ap_mode(AP_SSID, AP_PASS, CYW43_AUTH_WPA2_AES_PSK);
@@ -497,6 +669,15 @@ static void start_captive_portal(bool has_saved_creds) {
 // ============================================================================
 // 5. CONEXIÓN STA Y RECONEXIÓN
 // ============================================================================
+
+/**
+ * @brief Intenta conectar la Pico W a un punto de acceso Wi-Fi en modo estación (STA).
+ *
+ * @param[in] creds Credenciales Wi-Fi (SSID y contraseña) a utilizar.
+ * @param[in] attempts Número máximo de intentos de conexión antes de desistir.
+ * @return true Si se estableció la conexión y se obtuvo dirección IP.
+ * @return false Si fallaron todos los intentos de conexión.
+ */
 static bool connect_sta(const wifi_creds_t *creds, int attempts) {
     uint32_t auth = (creds->pass[0] == '\0') ? CYW43_AUTH_OPEN : CYW43_AUTH_WPA2_MIXED_PSK;
 
@@ -550,15 +731,28 @@ bool wifi_nodered_is_connected(void) {
 // ============================================================================
 // 6. RESOLUCIÓN DNS Y ENVÍO HTTP POST A NODE-RED
 // ============================================================================
+
+/**
+ * @struct dns_state_t
+ * @brief Estado de sincronización para las consultas DNS asíncronas de lwIP.
+ */
 typedef struct {
-    ip_addr_t ip;
-    volatile bool done;
-    volatile bool ok;
-    uint32_t req_id;
+    ip_addr_t ip;       /**< Dirección IP resuelta. */
+    volatile bool done; /**< Bandera que indica finalización de la consulta DNS. */
+    volatile bool ok;   /**< Bandera que indica si la resolución DNS fue exitosa. */
+    uint32_t req_id;    /**< Identificador secuencial para descartar respuestas tardías. */
 } dns_state_t;
 
+/** @brief Instancia global del estado de resolución DNS. */
 static dns_state_t g_dns_state;
 
+/**
+ * @brief Callback invocado por lwIP al completarse una resolución de nombre DNS.
+ *
+ * @param[in] name Nombre de dominio consultado (no utilizado).
+ * @param[in] ipaddr Dirección IP resultante (NULL si falló la resolución).
+ * @param[in] arg Identificador de petición (@c req_id) convertido a puntero.
+ */
 static void dns_found_cb(const char *name, const ip_addr_t *ipaddr, void *arg) {
     (void)name;
     uint32_t id = (uint32_t)(uintptr_t)arg;
@@ -574,6 +768,14 @@ static void dns_found_cb(const char *name, const ip_addr_t *ipaddr, void *arg) {
     g_dns_state.done = true;
 }
 
+/**
+ * @brief Convierte una cadena IP literal o resuelve un nombre de dominio mediante DNS.
+ *
+ * @param[in] host Cadena con la dirección IP o nombre de dominio.
+ * @param[out] out_ip Puntero donde se almacenará la dirección IP resuelta.
+ * @return true Si se obtuvo una dirección IP válida dentro del tiempo límite.
+ * @return false Si falló la consulta DNS o expiró @ref DNS_TIMEOUT_MS.
+ */
 static bool resolve_host(const char *host, ip_addr_t *out_ip) {
     if (ipaddr_aton(host, out_ip)) {
         return true;
@@ -608,14 +810,27 @@ static bool resolve_host(const char *host, ip_addr_t *out_ip) {
     return false;
 }
 
+/**
+ * @struct http_post_state_t
+ * @brief Contexto de estado para una transacción cliente HTTP POST mediante TCP crudo de lwIP.
+ */
 typedef struct {
-    struct tcp_pcb *pcb;
-    const char *request;
-    size_t len;
-    volatile bool done;
-    volatile bool success;
+    struct tcp_pcb *pcb;    /**< Bloque de control de protocolo TCP de la conexión activa. */
+    const char *request;    /**< Puntero al búfer con la petición HTTP completa. */
+    size_t len;             /**< Longitud total en bytes de la petición HTTP. */
+    volatile bool done;     /**< Bandera que indica el fin de la transacción TCP. */
+    volatile bool success;  /**< Bandera que indica si se recibió un código HTTP 2xx. */
 } http_post_state_t;
 
+/**
+ * @brief Callback de recepción TCP que evalúa el código de estado HTTP devuelto por Node-RED.
+ *
+ * @param[in] arg Puntero al contexto @ref http_post_state_t.
+ * @param[in,out] tpcb Bloque de control de protocolo TCP.
+ * @param[in] p Búfer de paquete con la respuesta HTTP del servidor.
+ * @param[in] err Código de error de recepción de lwIP.
+ * @return Código de estado lwIP (@c ERR_OK).
+ */
 static err_t post_recv_cb(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t err) {
     http_post_state_t *state = (http_post_state_t *)arg;
     if (!state) {
@@ -661,6 +876,14 @@ static err_t post_recv_cb(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t
     return ERR_OK;
 }
 
+/**
+ * @brief Callback TCP invocado cuando se establece la conexión con el servidor Node-RED.
+ *
+ * @param[in] arg Puntero al contexto @ref http_post_state_t.
+ * @param[in,out] tpcb Bloque de control de protocolo TCP.
+ * @param[in] err Código de estado de la conexión TCP.
+ * @return @c ERR_OK si la petición se encoló correctamente, o código de error lwIP.
+ */
 static err_t post_connected_cb(void *arg, struct tcp_pcb *tpcb, err_t err) {
     http_post_state_t *state = (http_post_state_t *)arg;
     if (!state || err != ERR_OK) {
@@ -680,6 +903,12 @@ static err_t post_connected_cb(void *arg, struct tcp_pcb *tpcb, err_t err) {
     return ERR_OK;
 }
 
+/**
+ * @brief Callback TCP invocado si ocurre un error en la conexión saliente hacia Node-RED.
+ *
+ * @param[in] arg Puntero al contexto @ref http_post_state_t.
+ * @param[in] err Código de error reportado por lwIP.
+ */
 static void post_err_cb(void *arg, err_t err) {
     (void)err;
     http_post_state_t *state = (http_post_state_t *)arg;

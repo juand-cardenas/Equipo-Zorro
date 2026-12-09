@@ -1,10 +1,39 @@
+/**
+ * @file veleta.c
+ * @brief Implementación del driver asíncrono para el codificador magnético AS5600 (veleta).
+ *
+ * @details Gestiona la comunicación no bloqueante mediante callbacks de interrupción del driver I2C,
+ * decodifica los registros de estado magnético y ángulo crudo de 12 bits dentro de la ISR, y
+ * realiza el acceso atómico y conversión en punto flotante en el contexto principal.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include "veleta.h"
 #include "hardware/sync.h"
 #include <stddef.h>
 
+/** @brief Puntero estático a la instancia AS5600 con una transacción I2C actualmente en vuelo. */
 /* Puntero a la instancia en vuelo (necesario porque i2c_drv_cb_t no recibe contexto) */
 static as5600_t *volatile s_active_dev = NULL;
 
+/**
+ * @brief Callback de finalización invocado desde la rutina de interrupción (ISR) del bus I2C.
+ *
+ * @details Evalúa el estado de la transferencia, verifica los bits @ref AS5600_STATUS_MD,
+ * @ref AS5600_STATUS_ML y @ref AS5600_STATUS_MH para validar la posición del imán, ensambla
+ * el ángulo crudo de 12 bits y marca @c data_ready utilizando únicamente aritmética entera.
+ *
+ * @param[in] st Código de estado resultante de la transacción I2C (@c I2C_DRV_OK u otro error).
+ */
 /* Se ejecuta dentro de la ISR de I2C: solo operaciones enteras y rápidas */
 static void as5600_i2c_cb(i2c_drv_status_t st) {
     as5600_t *dev = s_active_dev;

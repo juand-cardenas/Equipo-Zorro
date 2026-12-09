@@ -1,3 +1,23 @@
+/**
+ * @file SPI_driver.c
+ * @brief Implementación del driver maestro SPI no bloqueante dirigido por interrupciones para RP2040.
+ *
+ * @details Gestiona los periféricos ARM PrimeCell SSP (PL022) correspondientes a @c spi0 y @c spi1
+ * utilizando sus FIFOs de hardware de 8 entradas y las interrupciones @c TXIM, @c RXIM, @c RTIM
+ * y @c RORIM. Limita los bytes en vuelo a la profundidad de la FIFO para garantizar ausencia
+ * de desbordamientos de recepción en transferencias largas.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include "SPI_driver.h"
 #include <string.h>
 #include "hardware/gpio.h"
@@ -7,25 +27,37 @@
 #include "hardware/sync.h"
 #include "hardware/timer.h"
 
+/** @brief Profundidad física (en tramas de 8 bits) de las FIFOs TX y RX del periférico SPI del RP2040. */
 #define SPI_FIFO_DEPTH  8u
 
+/**
+ * @struct spi_drv_bus_t
+ * @brief Descriptor interno de estado para un controlador SPI físico (@c spi0 o @c spi1).
+ */
 typedef struct {
-    spi_hw_t *hw;
-    volatile bool busy;
-    uint cs_pin;
+    spi_hw_t *hw;          /**< Puntero a registros de hardware PL022 (NULL si no inicializado). */
+    volatile bool busy;    /**< Indica si hay una transferencia activa (modificada en ISR). */
+    uint cs_pin;           /**< Pin GPIO de Chip Select activo durante la trama, o @ref SPI_DRV_CS_NONE. */
 
-    const uint8_t *tx_buf;
-    uint8_t *rx_buf;
-    size_t len;
-    size_t tx_sent;
-    size_t rx_rcvd;
+    const uint8_t *tx_buf; /**< Puntero al búfer externo persistente de transmisión (o NULL). */
+    uint8_t *rx_buf;       /**< Puntero al búfer externo persistente de recepción (o NULL). */
+    size_t len;            /**< Longitud total de la transferencia en bytes. */
+    size_t tx_sent;        /**< Cantidad de bytes ya cargados en la FIFO de transmisión. */
+    size_t rx_rcvd;        /**< Cantidad de bytes ya extraídos de la FIFO de recepción. */
 
-    spi_drv_cb_t cb;
-    spi_drv_stats_t stats;
+    spi_drv_cb_t cb;       /**< Callback a invocar desde la ISR al concluir la transferencia. */
+    spi_drv_stats_t stats; /**< Métricas acumuladas de errores, rechazos y tiempo máximo ISR. */
 } spi_drv_bus_t;
 
+/** @brief Arreglo estático con el estado de los dos controladores SPI del RP2040 (@c spi0 y @c spi1). */
 static spi_drv_bus_t g_spi_bus[2] = {0};
 
+/**
+ * @brief Valida la instancia SPI y devuelve su descriptor interno si está inicializado.
+ *
+ * @param[in] spi Instancia de hardware del Pico SDK (@c spi0 o @c spi1).
+ * @return Puntero a @ref spi_drv_bus_t si es válido y activo; NULL en caso contrario.
+ */
 static inline spi_drv_bus_t *get_bus(spi_inst_t *spi) {
     if ((spi != spi0) && (spi != spi1)) {
         return NULL;
@@ -34,12 +66,25 @@ static inline spi_drv_bus_t *get_bus(spi_inst_t *spi) {
     return (b->hw != NULL) ? b : NULL;
 }
 
+/**
+ * @brief Vacía y descarta cualquier byte residual presente en la FIFO de recepción.
+ *
+ * @param[in,out] hw Puntero a los registros de hardware del controlador SPI.
+ */
 static inline void flush_rx_fifo(spi_hw_t *hw) {
     while (hw->sr & SPI_SSPSR_RNE_BITS) {
         (void)hw->dr;
     }
 }
 
+/**
+ * @brief Alimenta la FIFO de transmisión manteniendo como máximo @ref SPI_FIFO_DEPTH bytes en vuelo.
+ *
+ * @details Restringir @c (tx_sent - rx_rcvd) < SPI_FIFO_DEPTH evita por construcción cualquier
+ * desbordamiento (overrun) en la FIFO de recepción incluso si la atención de la ISR se retrasa.
+ *
+ * @param[in,out] b Puntero al descriptor interno del bus SPI.
+ */
 static void pump_tx_fifo(spi_drv_bus_t *b) {
     spi_hw_t *hw = b->hw;
 
@@ -53,6 +98,12 @@ static void pump_tx_fifo(spi_drv_bus_t *b) {
     }
 }
 
+/**
+ * @brief Finaliza la transacción actual, deshabilita interrupciones, libera CS e invoca el callback.
+ *
+ * @param[in,out] b  Puntero al descriptor interno del bus SPI.
+ * @param[in]     st Código de estado final (@c SPI_DRV_OK o @c SPI_DRV_ERROR).
+ */
 static void finish_txn(spi_drv_bus_t *b, spi_drv_status_t st) {
     b->hw->imsc = 0u;
     b->hw->icr  = SPI_SSPICR_RORIC_BITS | SPI_SSPICR_RTIC_BITS;
@@ -69,6 +120,14 @@ static void finish_txn(spi_drv_bus_t *b, spi_drv_status_t st) {
     }
 }
 
+/**
+ * @brief Rutina común de servicio de interrupción para @c spi0 y @c spi1.
+ *
+ * @details Gestiona errores de RX Overrun (@c RORMIS), drena los bytes recibidos en la RX FIFO,
+ * limpia el timeout de recepción (@c RTMIS), recarga la TX FIFO y mide la latencia máxima de ISR.
+ *
+ * @param[in,out] b Puntero al descriptor interno del bus que disparó la interrupción.
+ */
 static void spi_isr_common(spi_drv_bus_t *b) {
     uint32_t t0  = time_us_32();
     spi_hw_t *hw = b->hw;
@@ -116,7 +175,10 @@ static void spi_isr_common(spi_drv_bus_t *b) {
     }
 }
 
+/** @brief Vector de interrupción exclusivo asignado a @c SPI0_IRQ. */
 static void spi0_irq_handler(void) { spi_isr_common(&g_spi_bus[0]); }
+
+/** @brief Vector de interrupción exclusivo asignado a @c SPI1_IRQ. */
 static void spi1_irq_handler(void) { spi_isr_common(&g_spi_bus[1]); }
 
 bool spi_drv_init(spi_inst_t *spi, uint sck_pin, uint mosi_pin, uint miso_pin, uint32_t baud_hz) {

@@ -1,3 +1,24 @@
+/**
+ * @file main.c
+ * @brief Punto de entrada y bucle principal de adquisición, almacenamiento y telemetría de la estación meteorológica.
+ *
+ * @details Coordina la inicialización de periféricos (ADC, GPIO, I2C0 por interrupciones, SPI/microSD y Wi-Fi),
+ * ejecuta el ciclo periódico de muestreo de sensores meteorológicos (radiación UV GUVA-S12SD, lluvia MH-RD,
+ * anemómetro, veleta magnética AS5600 y sensor ambiental BME280), registra los datos en tarjeta microSD
+ * mediante FatFs, los transmite en formato JSON hacia un servidor Node-RED por HTTP POST y gestiona el
+ * reposo de bajo consumo (@c __wfi()) sincronizado con la alarma hardware del RTC DS3231.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
@@ -16,20 +37,37 @@
 #include "logger_sd.h"       // Módulo microSD (FatFs)
 #include "wifi_nodered.h"    // Módulo Wi-Fi + Portal Cautivo + HTTP POST
 
+/** @brief Período nominal de muestreo en segundos entre ciclos consecutivos de adquisición (debe superar el tiempo de medición + SD + Wi-Fi). */
 #define INTERVALO_S         10     // Cada cuánto despierta (> medición + SD + envío)
+
+/** @brief Bandera de compilación para forzar la sincronización inicial del RTC con la fecha/hora de compilación (@c 1 = forzar, @c 0 = solo si @c OSF está activo). */
 #define FORZAR_PONER_HORA   0      // 1 solo para poner el reloj en hora; luego 0 y vuelve a cargar
 
+/** @brief Pin GPIO de la Raspberry Pi Pico W asignado a la línea de datos SDA del bus @c i2c0. */
 #define I2C_SDA             4
+
+/** @brief Pin GPIO de la Raspberry Pi Pico W asignado a la línea de reloj SCL del bus @c i2c0. */
 #define I2C_SCL             5
 
 // --- CONFIGURACIÓN DEL SERVIDOR NODE-RED ---
 // Cambia esto por la IP pública o dominio de tu servidor Node-RED
+
+/** @brief Nombre de dominio o dirección IP del servidor destino que aloja el flujo Node-RED. */
 #define NODERED_HOST        "tu-servidor-nodered.com"
+
+/** @brief Puerto TCP del servicio HTTP de Node-RED. */
 #define NODERED_PORT        1880
+
+/** @brief Ruta del endpoint HTTP POST en Node-RED donde se publican las tramas JSON meteorológicas. */
 #define NODERED_PATH        "/meteo"
 
 // ---------- Utilidades ----------
 
+/**
+ * @brief Obtiene la fecha y hora de compilación del firmware a partir de las macros estándar @c __DATE__ y @c __TIME__.
+ *
+ * @return Estructura @ref DS3231_Reloj_fecha_t inicializada con la marca temporal de compilación.
+ */
 static DS3231_Reloj_fecha_t fecha_de_compilacion(void) {
     static const char *meses = "JanFebMarAprMayJunJulAugSepOctNovDec";
     char m[4] = {0};
@@ -48,6 +86,12 @@ static DS3231_Reloj_fecha_t fecha_de_compilacion(void) {
     return f;
 }
 
+/**
+ * @brief Convierte un ángulo azimutal en grados [0°, 360°) al rumbo cardinal de 8 direcciones.
+ *
+ * @param[in] deg Dirección del viento en grados respecto al Norte geográfico.
+ * @return Cadena constante con la abreviatura del punto cardinal ("N", "NE", "E", "SE", "S", "SO", "O" o "NO").
+ */
 static const char *grados_a_cardinal(float deg) {
     static const char *dirs[8] = {"N", "NE", "E", "SE", "S", "SO", "O", "NO"};
     while (deg < 0.0f)    deg += 360.0f;
@@ -56,6 +100,18 @@ static const char *grados_a_cardinal(float deg) {
     return dirs[idx];
 }
 
+/**
+ * @brief Serializa una muestra meteorológica completa (@ref registro_meteo_t) en una cadena JSON válida para Node-RED.
+ *
+ * @details Formatea cada campo validando banderas de estado (@c hora_ok, @c veleta_ok, @c bme_ok) y finitud
+ * de punto flotante (@c isfinite()), sustituyendo por @c null cualquier magnitud inválida o no disponible.
+ *
+ * @param[in]  reg      Puntero al registro meteorológico con las mediciones adquiridas.
+ * @param[out] buf      Búfer de destino donde se escribirá el objeto JSON terminado en carácter nulo.
+ * @param[in]  buf_size Tamaño máximo en bytes del búfer @p buf.
+ * @return true Si el JSON se generó completamente sin truncamiento dentro de @p buf_size.
+ * @return false Si ocurrió un error de formato o el búfer resultó insuficiente.
+ */
 // Serializa exactamente los datos de registro_meteo_t a JSON válido para Node-RED
 static bool construir_json_meteo(const registro_meteo_t *reg, char *buf, size_t buf_size) {
     char ts_str[32];
@@ -114,6 +170,18 @@ static bool construir_json_meteo(const registro_meteo_t *reg, char *buf, size_t 
     return (n > 0 && (size_t)n < buf_size);
 }
 
+/**
+ * @brief Ejecuta una lectura completa del sensor angular AS5600 esperando la interrupción I2C mediante @c __wfi().
+ *
+ * @details Dispara la transacción no bloqueante con @ref as5600_trigger_read, suspende el núcleo con
+ * la instrucción ARM @c __wfi() hasta que la ISR I2C complete la trama (aplicando un timeout de 5 ms)
+ * y extrae el ángulo calibrado verificando que el campo magnético del imán esté en rango óptimo.
+ *
+ * @param[in,out] dev     Puntero a la instancia del sensor @ref as5600_t.
+ * @param[out]    dir_deg Puntero donde se almacenará la dirección del viento en grados [0.0°, 360.0°).
+ * @return true Si la lectura I2C finalizó con éxito y el imán fue detectado en rango (@c magnet_ok == true).
+ * @return false Si ocurrió error en el bus I2C, venció el tiempo de espera o el imán está fuera de rango.
+ */
 // Dispara la lectura asíncrona del AS5600 y espera con __wfi() a que termine la ISR I2C
 static bool leer_veleta(as5600_t *dev, float *dir_deg) {
     if (as5600_trigger_read(dev) != I2C_DRV_OK) {
@@ -143,13 +211,27 @@ static bool leer_veleta(as5600_t *dev, float *dir_deg) {
 
 // ---------- Interrupción: solo avisa, no mide ----------
 
+/** @brief Bandera volátil activada por la ISR del pin GPIO cuando dispara la alarma del RTC DS3231. */
 static volatile bool g_alarma = false;
 
+/**
+ * @brief Rutina de callback de interrupción externa GPIO para la señal @c INT/SQW del DS3231.
+ *
+ * @param[in] gpio    Número de pin GPIO que disparó la interrupción (no utilizado).
+ * @param[in] eventos Máscara de eventos de flanco detectados (no utilizado).
+ */
 static void cb_gpio(uint gpio, uint32_t eventos) {
     (void)gpio; (void)eventos;
     g_alarma = true;
 }
 
+/**
+ * @brief Pone el microcontrolador en estado de reposo (@c __wfi()) hasta el flanco de bajada de la alarma del RTC.
+ *
+ * @details Habilita la interrupción por flanco de bajada en @ref DS3231_Reloj_INT_GPIO, comprueba si la línea
+ * ya se encontraba en nivel bajo para evitar condiciones de carrera y entra en un bucle atómico con @c __wfi()
+ * hasta que @ref cb_gpio active @ref g_alarma.
+ */
 static void dormir_hasta_alarma(void) {
     g_alarma = false;
     gpio_set_irq_enabled_with_callback(DS3231_Reloj_INT_GPIO, GPIO_IRQ_EDGE_FALL, true, &cb_gpio);
@@ -169,6 +251,16 @@ static void dormir_hasta_alarma(void) {
     gpio_set_irq_enabled(DS3231_Reloj_INT_GPIO, GPIO_IRQ_EDGE_FALL, false);
 }
 
+/**
+ * @brief Función principal del firmware de la estación meteorológica Meteoro.
+ *
+ * @details Ejecuta la secuencia de arranque de hardware y subsistemas, sincroniza el reloj DS3231 si es
+ * necesario, establece la conectividad Wi-Fi (o inicia el portal cautivo de configuración) y entra en el
+ * lazo infinito de adquisición, almacenamiento en microSD, envío HTTP POST a Node-RED, diagnóstico por
+ * puerto serie y suspensión sincronizada por alarma RTC cada @ref INTERVALO_S segundos.
+ *
+ * @return int Código de salida estándar (nunca retorna en operación normal).
+ */
 int main(void) {
     stdio_init_all();
     sleep_ms(2000);

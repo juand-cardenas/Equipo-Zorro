@@ -1,13 +1,38 @@
+/**
+ * @file logger_sd.c
+ * @brief Implementación del registrador de datos en formato CSV sobre FatFs y soporte de reloj FAT.
+ *
+ * @details Gestiona el montaje de la partición FAT en la microSD, el formateo de registros
+ * meteorológicos hacia @c datos.csv y provee el hook @c get_fattime() requerido por la librería
+ * FatFs para estampar fechas reales desde el RTC DS3231 en los metadatos de los archivos.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
+ */
+
 #include "logger_sd.h"
 #include "ff.h"
 #include <stdio.h>
 #include <string.h>
 
+/** @brief Nombre del archivo CSV donde se almacenan los registros meteorológicos. */
 #define ARCHIVO_CSV "datos.csv"
+
+/** @brief Línea de encabezados de columna escrita al crear un archivo CSV nuevo. */
 #define ENCABEZADO  "fecha,uv,lluvia_pct,viento_ms,rafaga_ms,beaufort," \
                     "dir_deg,dir_cardinal,temp_c,hum_pct,pres_hpa\r\n"
 
+/** @brief Instancia global del objeto de sistema de archivos FatFs. */
 static FATFS g_fs;
+
+/** @brief Bandera que indica si la unidad microSD se encuentra montada correctamente. */
 static bool g_sd_montada = false;
 
 bool logger_sd_init(void) {
@@ -90,6 +115,16 @@ bool logger_sd_guardar(const registro_meteo_t *r) {
     return (fr == FR_OK) && (fr_close == FR_OK) && (bw == (UINT)len);
 }
 
+/**
+ * @brief Proporciona la fecha y hora actual empaquetada en formato DOS/FAT para FatFs.
+ *
+ * @details Función de enlace (hook) invocada automáticamente por FatFs cada vez que se crea
+ * o modifica un archivo en la tarjeta microSD. Consulta el RTC DS3231 y, en caso de fallo o
+ * año inválido, retorna una marca de tiempo de respaldo correspondiente al 1 de enero de 2025.
+ *
+ * @return Marca de tiempo de 32 bits en formato estándar FAT (bits 31:25 año desde 1980,
+ * bits 24:21 mes, bits 20:16 día, bits 15:11 hora, bits 10:5 minutos, bits 4:0 segundos/2).
+ */
 /* FatFs invoca esta función automáticamente al crear o modificar archivos */
 DWORD get_fattime(void) {
     DS3231_Reloj_fecha_t f;

@@ -2,9 +2,19 @@
  * @file I2C_driver.c
  * @brief Implementación simplificada del driver maestro I2C no bloqueante para RP2040.
  *
- * Controla las instancias i2c0 e i2c1 usando directamente las FIFO de 16 entradas
+ * @details Controla las instancias i2c0 e i2c1 usando directamente las FIFO de 16 entradas
  * y las interrupciones del periférico DW_apb_i2c (TX_EMPTY, STOP_DET y TX_ABRT),
  * cumpliendo la estrategia polling + interrupciones sin esperas activas.
+ *
+ * @project Meteoro (Estación Meteorológica)
+ * @course Electrónica Digital III
+ * @institution Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia
+ * @date 9 de septiembre de 2026
+ * @authors
+ * - Juan Diego Carrera Quintero
+ * - Daniel Eduardo Lopez Rodriguez
+ * - Juan David Cardenas Lozano
+ * - Brahiam Gomez Murillo
  */
 
 #include "I2C_driver.h"           /* Interfaz pública, tipos de estado y prototipos */
@@ -26,6 +36,7 @@
 #define I2C_TX_FIFO_TL   4u
 
 /**
+ * @struct i2c_drv_bus_t
  * @brief Descriptor interno de estado para un controlador I2C físico (i2c0 o i2c1).
  */
 typedef struct {
@@ -53,7 +64,7 @@ static i2c_drv_bus_t g_bus[2] = {0};
 /**
  * @brief Valida la instancia I2C y retorna su estructura interna si ya fue inicializada.
  *
- * @param i2c Instancia de hardware del Pico SDK (i2c0 o i2c1).
+ * @param[in] i2c Instancia de hardware del Pico SDK (i2c0 o i2c1).
  * @return Puntero al descriptor interno si es válido y está activo; NULL en caso contrario.
  */
 static inline i2c_drv_bus_t *get_bus(i2c_inst_t *i2c) {
@@ -67,7 +78,7 @@ static inline i2c_drv_bus_t *get_bus(i2c_inst_t *i2c) {
 /**
  * @brief Vacía y descarta cualquier byte residual presente en la FIFO de recepción.
  *
- * @param hw Puntero a los registros de hardware del controlador I2C.
+ * @param[in,out] hw Puntero a los registros de hardware del controlador I2C.
  */
 static inline void flush_rx_fifo(i2c_hw_t *hw) {
     while (hw->rxflr > 0u) {
@@ -79,8 +90,8 @@ static inline void flush_rx_fifo(i2c_hw_t *hw) {
  * @brief Prepara el controlador y actualiza la dirección esclava antes de una trama.
  * @note Llamar siempre dentro de una sección crítica (interrupciones deshabilitadas).
  *
- * @param b    Puntero al estado interno del bus.
- * @param addr Dirección esclava de 7 bits del dispositivo destino.
+ * @param[in,out] b    Puntero al estado interno del bus.
+ * @param[in]     addr Dirección esclava de 7 bits del dispositivo destino.
  */
 static void prepare_bus_locked(i2c_drv_bus_t *b, uint8_t addr) {
     i2c_hw_t *hw = b->hw;
@@ -101,7 +112,7 @@ static void prepare_bus_locked(i2c_drv_bus_t *b, uint8_t addr) {
 /**
  * @brief Carga bytes desde @c tx_buf hacia la FIFO de transmisión hasta llenarla o terminar.
  *
- * @param b Puntero al estado interno del bus en modo escritura.
+ * @param[in,out] b Puntero al estado interno del bus en modo escritura.
  */
 static void pump_tx_fifo(i2c_drv_bus_t *b) {
     i2c_hw_t *hw = b->hw;
@@ -118,8 +129,8 @@ static void pump_tx_fifo(i2c_drv_bus_t *b) {
 /**
  * @brief Cierra la transacción en curso, libera el bus e invoca el callback registrado.
  *
- * @param b  Puntero al estado interno del bus.
- * @param st Estado final de la operación (I2C_DRV_OK o I2C_DRV_ERROR).
+ * @param[in,out] b  Puntero al estado interno del bus.
+ * @param[in]     st Estado final de la operación (I2C_DRV_OK o I2C_DRV_ERROR).
  */
 static void finish_txn(i2c_drv_bus_t *b, i2c_drv_status_t st) {
     b->hw->intr_mask = 0u;   /* Apagar interrupciones del periférico al quedar libre */
@@ -138,10 +149,10 @@ static void finish_txn(i2c_drv_bus_t *b, i2c_drv_status_t st) {
 /**
  * @brief Rutina común de servicio de interrupción para i2c0 e i2c1.
  *
- * Atiende abortos de bus (TX_ABRT), recarga de escrituras largas (TX_EMPTY) y
+ * @details Atiende abortos de bus (TX_ABRT), recarga de escrituras largas (TX_EMPTY) y
  * finalización de tramas (STOP_DET), registrando la duración máxima de la ISR.
  *
- * @param b Puntero al estado interno del bus que generó la interrupción.
+ * @param[in,out] b Puntero al estado interno del bus que generó la interrupción.
  */
 static void i2c_isr_common(i2c_drv_bus_t *b) {
     uint32_t t0   = time_us_32(); /* Instante de entrada para medir latencia de ISR */
@@ -215,10 +226,10 @@ static void i2c1_irq_handler(void) {
 /**
  * @brief Inicializa un bus I2C físico (i2c0 o i2c1), sus pines GPIO y su interrupción.
  *
- * @param i2c     Instancia de hardware (i2c0 o i2c1).
- * @param sda_pin Número de GPIO para SDA.
- * @param scl_pin Número de GPIO para SCL.
- * @param baud_hz Frecuencia del reloj I2C en Hz (ej. 400000).
+ * @param[in] i2c     Instancia de hardware (i2c0 o i2c1).
+ * @param[in] sda_pin Número de GPIO para SDA.
+ * @param[in] scl_pin Número de GPIO para SCL.
+ * @param[in] baud_hz Frecuencia del reloj I2C en Hz (ej. 400000).
  * @return true si se inicializó correctamente; false si los argumentos son inválidos.
  */
 bool i2c_drv_init(i2c_inst_t *i2c, uint sda_pin, uint scl_pin, uint32_t baud_hz) {
@@ -257,7 +268,7 @@ bool i2c_drv_init(i2c_inst_t *i2c, uint sda_pin, uint scl_pin, uint32_t baud_hz)
 /**
  * @brief Consulta si el bus especificado tiene una transferencia activa.
  *
- * @param i2c Instancia de hardware (i2c0 o i2c1).
+ * @param[in] i2c Instancia de hardware (i2c0 o i2c1).
  * @return true si el bus está ocupado; false si está libre o no inicializado.
  */
 bool i2c_drv_is_busy(i2c_inst_t *i2c) {
@@ -268,11 +279,11 @@ bool i2c_drv_is_busy(i2c_inst_t *i2c) {
 /**
  * @brief Inicia de forma no bloqueante una escritura I2C de longitud arbitraria.
  *
- * @param i2c    Instancia de hardware (i2c0 o i2c1).
- * @param addr   Dirección esclava de 7 bits.
- * @param tx_buf Puntero al buffer persistente de datos a transmitir.
- * @param len    Cantidad de bytes a enviar (> 0).
- * @param cb     Callback opcional al concluir (puede ser NULL).
+ * @param[in] i2c    Instancia de hardware (i2c0 o i2c1).
+ * @param[in] addr   Dirección esclava de 7 bits.
+ * @param[in] tx_buf Puntero al buffer persistente de datos a transmitir.
+ * @param[in] len    Cantidad de bytes a enviar (> 0).
+ * @param[in] cb     Callback opcional al concluir (puede ser NULL).
  * @return I2C_DRV_OK si arrancó; I2C_DRV_BUSY si estaba ocupado; I2C_DRV_INVALID si hay error de argumentos.
  */
 i2c_drv_status_t i2c_drv_write(i2c_inst_t *i2c, uint8_t addr,
@@ -313,12 +324,12 @@ i2c_drv_status_t i2c_drv_write(i2c_inst_t *i2c, uint8_t addr,
 /**
  * @brief Inicia de forma no bloqueante la lectura de 1 a 15 bytes desde un registro con Repeated START.
  *
- * @param i2c    Instancia de hardware (i2c0 o i2c1).
- * @param addr   Dirección esclava de 7 bits.
- * @param reg    Dirección del registro inicial a leer.
- * @param rx_buf Buffer persistente de destino.
- * @param len    Número de bytes a leer (1 a 15).
- * @param cb     Callback opcional al concluir (puede ser NULL).
+ * @param[in]  i2c    Instancia de hardware (i2c0 o i2c1).
+ * @param[in]  addr   Dirección esclava de 7 bits.
+ * @param[in]  reg    Dirección del registro inicial a leer.
+ * @param[out] rx_buf Buffer persistente de destino.
+ * @param[in]  len    Número de bytes a leer (1 a 15).
+ * @param[in]  cb     Callback opcional al concluir (puede ser NULL).
  * @return I2C_DRV_OK si arrancó; I2C_DRV_BUSY si estaba ocupado; I2C_DRV_INVALID si hay error de argumentos.
  */
 i2c_drv_status_t i2c_drv_read_reg(i2c_inst_t *i2c, uint8_t addr, uint8_t reg,
@@ -367,7 +378,7 @@ i2c_drv_status_t i2c_drv_read_reg(i2c_inst_t *i2c, uint8_t addr, uint8_t reg,
 /**
  * @brief Obtiene una copia coherente de las métricas de diagnóstico del bus.
  *
- * @param i2c      Instancia de hardware (i2c0 o i2c1).
+ * @param[in]  i2c Instancia de hardware (i2c0 o i2c1).
  * @param[out] out Estructura destino donde se copian las estadísticas.
  */
 void i2c_drv_get_stats(i2c_inst_t *i2c, i2c_drv_stats_t *out) {

@@ -1,4 +1,4 @@
-#include "DS3231.h"
+#include "DS3231_Reloj.h"
 #include "i2c_sync.h"
 #include "pico/stdlib.h"
 
@@ -23,7 +23,7 @@ static uint8_t bcd2bin(uint8_t v) { return (uint8_t)(((v >> 4) * 10) + (v & 0x0F
 
 static bool rtc_write(const uint8_t *b, size_t n) {
     for (int i = 0; i < RTC_REINTENTOS; i++) {
-        if (i2c_sync_write(RTC_I2C, DS3231_ADDR, b, n)) return true;
+        if (i2c_sync_write(RTC_I2C, DS3231_Reloj_ADDR, b, n)) return true;
         sleep_ms(RTC_PAUSA_MS);
     }
     return false;
@@ -31,7 +31,7 @@ static bool rtc_write(const uint8_t *b, size_t n) {
 
 static bool rtc_read(uint8_t reg, uint8_t *d, size_t n) {
     for (int i = 0; i < RTC_REINTENTOS; i++) {
-        if (i2c_sync_read_reg(RTC_I2C, DS3231_ADDR, reg, d, n)) return true;
+        if (i2c_sync_read_reg(RTC_I2C, DS3231_Reloj_ADDR, reg, d, n)) return true;
         sleep_ms(RTC_PAUSA_MS);
     }
     return false;
@@ -57,19 +57,19 @@ static bool borrar_alarmas(void) {
     return rtc_write( buf, 2);
 }
 
-bool ds3231_init(void) {
+bool DS3231_Reloj_init(void) {
     // EOSC=0 (oscilador activo también con pila), INTCN=1, A1IE=1, A2IE=0
     uint8_t buf[2] = { REG_CONTROL, CTRL_INTCN | CTRL_A1IE };
     return rtc_write( buf, 2);
 }
 
-bool ds3231_hora_perdida(void) {
+bool DS3231_Reloj_hora_perdida(void) {
     uint8_t est;
     if (!leer_estado(&est)) return true;
     return (est & EST_OSF) != 0;
 }
 
-bool ds3231_set_fecha(const ds3231_fecha_t *f) {
+bool DS3231_Reloj_set_fecha(const DS3231_Reloj_fecha_t *f) {
     uint8_t buf[8] = {
         REG_SEGUNDOS,
         bin2bcd(f->seg),
@@ -87,7 +87,7 @@ bool ds3231_set_fecha(const ds3231_fecha_t *f) {
     return rtc_write(est, 2);
 }
 
-bool ds3231_leer_fecha(ds3231_fecha_t *f) {
+bool DS3231_Reloj_leer_fecha(DS3231_Reloj_fecha_t *f) {
     uint8_t d[7];
     if (!rtc_read( REG_SEGUNDOS, d, 7)) return false;
 
@@ -100,7 +100,7 @@ bool ds3231_leer_fecha(ds3231_fecha_t *f) {
     return true;
 }
 
-bool ds3231_programar_alarma(const ds3231_fecha_t *base, uint32_t segundos) {
+bool DS3231_Reloj_programar_alarma(const DS3231_Reloj_fecha_t *base, uint32_t segundos) {
     if (segundos == 0 || segundos >= 86400u) return false;
 
     uint32_t sod = (uint32_t)base->hora * 3600u + (uint32_t)base->min * 60u + base->seg;

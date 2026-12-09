@@ -42,8 +42,8 @@ add_executable(Prueba_de_sensores
     		drivers/SPI_driver.c
     		devices/GUVA-S12SD.c
    	 		devices/modulo_MH_RD.c
-    		devices/CA_BME280.c
-    		devices/DS3231.c
+    		devices/CA_BME280_temp_hume.c
+    		devices/DS3231_Reloj.c
     		devices/anemometro.c
     		devices/veleta.c
     		storage/microSD.c

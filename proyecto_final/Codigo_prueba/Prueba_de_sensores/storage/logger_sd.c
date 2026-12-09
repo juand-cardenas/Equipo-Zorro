@@ -92,8 +92,8 @@ bool logger_sd_guardar(const registro_meteo_t *r) {
 
 /* FatFs invoca esta función automáticamente al crear o modificar archivos */
 DWORD get_fattime(void) {
-    ds3231_fecha_t f;
-    if (!ds3231_leer_fecha(&f) || (f.anio < 1980u)) {
+    DS3231_Reloj_fecha_t f;
+    if (!DS3231_Reloj_leer_fecha(&f) || (f.anio < 1980u)) {
         /* Fecha de respaldo si el RTC falla: 2025-01-01 00:00:00 */
         return ((DWORD)(2025u - 1980u) << 25) | ((DWORD)1u << 21) | ((DWORD)1u << 16);
     }

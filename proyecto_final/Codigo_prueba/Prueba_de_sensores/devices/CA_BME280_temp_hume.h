@@ -1,5 +1,5 @@
-#ifndef CA_BME280_H
-#define CA_BME280_H
+#ifndef CA_BME280_temp_hume_H
+#define CA_BME280_temp_hume_H
 
 #include <stdint.h>
 #include <stdbool.h>

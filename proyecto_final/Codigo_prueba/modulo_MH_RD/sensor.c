@@ -3,7 +3,7 @@
 #include "pico/stdlib.h"
 #include <stdint.h>
 
-#define VREF     3.3f
+#define VREF     3.33f
 #define ADC_MAX  4095.0f
 //** Se usa ya que el pín ADC tiene 12 bits entonces 2^12=4095 valores diferentes**/
 
@@ -27,8 +27,8 @@ float lluvia_leer_voltaje(uint16_t muestras) {
 float lluvia_leer_porcentaje(uint16_t muestras) {
     float voltaje = lluvia_leer_voltaje(muestras);
 
-    // Seco = voltaje alto (~VREF), mojado = voltaje bajo (~0 V)
-    float porcentaje = (1.0f - voltaje / VREF) * 100.0f;
+    // Seco = voltaje bajo (~0 V), mojado = voltaje alto (~VREF)
+    float porcentaje = (voltaje / VREF) * 100.0f;
 
     if (porcentaje < 0.0f)   porcentaje = 0.0f;
     if (porcentaje > 100.0f) porcentaje = 100.0f;

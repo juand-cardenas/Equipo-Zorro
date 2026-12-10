@@ -38,7 +38,7 @@
 #include "wifi_nodered.h"    // Módulo Wi-Fi + Portal Cautivo + HTTP POST
 
 /** @brief Período nominal de muestreo en segundos entre ciclos consecutivos de adquisición (debe superar el tiempo de medición + SD + Wi-Fi). */
-#define INTERVALO_S         10     // Cada cuánto despierta (> medición + SD + envío)
+#define INTERVALO_S         240     // Cada cuánto despierta (> medición + SD + envío)
 
 /** @brief Bandera de compilación para forzar la sincronización inicial del RTC con la fecha/hora de compilación (@c 1 = forzar, @c 0 = solo si @c OSF está activo). */
 #define FORZAR_PONER_HORA   0      // 1 solo para poner el reloj en hora; luego 0 y vuelve a cargar
@@ -53,13 +53,13 @@
 // Cambia esto por la IP pública o dominio de tu servidor Node-RED
 
 /** @brief Nombre de dominio o dirección IP del servidor destino que aloja el flujo Node-RED. */
-#define NODERED_HOST        "tu-servidor-nodered.com"
+#define NODERED_HOST        "192.168.247.213"
 
 /** @brief Puerto TCP del servicio HTTP de Node-RED. */
 #define NODERED_PORT        1880
 
 /** @brief Ruta del endpoint HTTP POST en Node-RED donde se publican las tramas JSON meteorológicas. */
-#define NODERED_PATH        "/meteo"
+#define NODERED_PATH        "/datos-pico"
 
 // ---------- Utilidades ----------
 
@@ -271,6 +271,12 @@ int main(void) {
     lluvia_init();
     anemometro_init();
 
+    // Inicializar Wi-Fi y conectar (si no hay red válida, levanta Portal Cautivo y reinicia)
+    bool wifi_ok = wifi_nodered_init(NODERED_HOST, NODERED_PORT, NODERED_PATH);
+    if (!wifi_ok) {
+        printf("Aviso: Wi-Fi no disponible (continuando solo con microSD y serie)\n");
+    }
+
     // Bus I2C y dispositivos (BME280, DS3231_Reloj, AS5600)
     if (!i2c_drv_init(i2c0, I2C_SDA, I2C_SCL, 100 * 1000)) {
         printf("Error: no se pudo iniciar el bus I2C\n");
@@ -303,11 +309,6 @@ int main(void) {
                f.anio, f.mes, f.dia, f.hora, f.min, f.seg);
     }
 
-    // Inicializar Wi-Fi y conectar (si no hay red válida, levanta Portal Cautivo y reinicia)
-    bool wifi_ok = wifi_nodered_init(NODERED_HOST, NODERED_PORT, NODERED_PATH);
-    if (!wifi_ok) {
-        printf("Aviso: Wi-Fi no disponible (continuando solo con microSD y serie)\n");
-    }
 
     while (true) {
         // 1) Marca de tiempo al despertar

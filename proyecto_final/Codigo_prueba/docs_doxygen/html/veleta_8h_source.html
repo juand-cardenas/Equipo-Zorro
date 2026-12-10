@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Archivo de código fuente devices/veleta.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('veleta_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">veleta.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="veleta_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#ifndef VELETA_H</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="preprocessor">#define VELETA_H</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#include &quot;<a class="code" href="_i2_c__driver_8h.html">I2C_driver.h</a>&quot;</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="veleta_8h.html#a79c944624e3af027bb19525848f96b47">   29</a></span><span class="preprocessor">#define AS5600_ADDR            0x36u</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="veleta_8h.html#a6b3c23dead30187a0874d9f018058343">   32</a></span><span class="preprocessor">#define AS5600_REG_STATUS      0x0Bu</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="veleta_8h.html#a15adfaabb5c9fbf87bbef161bf90e904">   35</a></span><span class="preprocessor">#define AS5600_ANGLE_H_MASK    0x0Fu</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="veleta_8h.html#a8232330bf3eb19b3f3adcc8f6776232b">   38</a></span><span class="preprocessor">#define AS5600_STATUS_MD       (1u &lt;&lt; 5) </span><span class="comment">/* Imán detectado */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="veleta_8h.html#a6e6184fd0e08e6c5269a4537703f7138">   41</a></span><span class="preprocessor">#define AS5600_STATUS_ML       (1u &lt;&lt; 4) </span><span class="comment">/* Imán muy lejos */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="veleta_8h.html#adf9a693ad3e6c9f5ef9bc66e44f2f297">   44</a></span><span class="preprocessor">#define AS5600_STATUS_MH       (1u &lt;&lt; 3) </span><span class="comment">/* Imán muy cerca */</span><span class="preprocessor"></span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="};">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structas5600__t.html">   50</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="structas5600__t.html#ab604b368deeba7ee4331d5789ebe44b6">   51</a></span>    i2c_inst_t *<a class="code hl_variable" href="structas5600__t.html#ab604b368deeba7ee4331d5789ebe44b6">i2c</a>;           </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="structas5600__t.html#a5e11e4d39867fff3d852c935eda2aa78">   52</a></span>    uint8_t <a class="code hl_variable" href="structas5600__t.html#a5e11e4d39867fff3d852c935eda2aa78">rx_buf</a>[3];         </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="structas5600__t.html#afb6218f21939a1a63b968f97529c2241">   54</a></span>    <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="structas5600__t.html#afb6218f21939a1a63b968f97529c2241">pending</a>;     </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="structas5600__t.html#a435319bc08d13b6396ba5731efd19077">   55</a></span>    <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="structas5600__t.html#a435319bc08d13b6396ba5731efd19077">data_ready</a>;  </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="structas5600__t.html#aedc860dee8865a2572b32cbb635c2a8e">   56</a></span>    <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="structas5600__t.html#aedc860dee8865a2572b32cbb635c2a8e">last_error</a>;  </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno"><a class="line" href="structas5600__t.html#a6fb3ca61347c1db72b0f2f3e4e64aaa2">   58</a></span>    <span class="keyword">volatile</span> uint16_t <a class="code hl_variable" href="structas5600__t.html#a6fb3ca61347c1db72b0f2f3e4e64aaa2">raw_angle</a>; </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="structas5600__t.html#ad4aff3d57f10bd4c230db8a4fcef4d0c">   59</a></span>    <span class="keyword">volatile</span> <span class="keywordtype">bool</span> <a class="code hl_variable" href="structas5600__t.html#ad4aff3d57f10bd4c230db8a4fcef4d0c">magnet_ok</a>;     </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="structas5600__t.html#a63804cc1045d554dc9315b2666d88991">   61</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structas5600__t.html#a63804cc1045d554dc9315b2666d88991">zero_offset_deg</a>;     </div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>} <a class="code hl_struct" href="structas5600__t.html">as5600_t</a>;</div>
+</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span><span class="keywordtype">void</span> <a class="code hl_function" href="veleta_8c.html#a67fa9ec62b625b06bbd7aeceb1700e17">as5600_init</a>(<a class="code hl_struct" href="structas5600__t.html">as5600_t</a> *dev, i2c_inst_t *i2c, <span class="keywordtype">float</span> zero_offset_deg);</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span><a class="code hl_enumeration" href="_i2_c__driver_8h.html#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> <a class="code hl_function" href="veleta_8c.html#a9cec64302de49a181a8c03d8cbabd5a7">as5600_trigger_read</a>(<a class="code hl_struct" href="structas5600__t.html">as5600_t</a> *dev);</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="keywordtype">bool</span> <a class="code hl_function" href="veleta_8c.html#aecf872567e2d29f395f05feac0b110d0">as5600_get_sample</a>(<a class="code hl_struct" href="structas5600__t.html">as5600_t</a> *dev, <span class="keywordtype">float</span> *degrees_out, <span class="keywordtype">bool</span> *magnet_ok_out);</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">void</span> <a class="code hl_function" href="veleta_8c.html#a5335df2f3ff90dc94d7f6e3831afac8d">as5600_abort_read</a>(<a class="code hl_struct" href="structas5600__t.html">as5600_t</a> *dev);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span> </div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span><span class="preprocessor">#endif </span><span class="comment">/* VELETA_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="a_i2_c__driver_8h_html"><div class="ttname"><a href="_i2_c__driver_8h.html">I2C_driver.h</a></div><div class="ttdoc">Driver maestro I2C no bloqueante (polling + IRQs) para i2c0 e i2c1 en RP2040.</div></div>
+<div class="ttc" id="a_i2_c__driver_8h_html_aaf348d38756088ce2db1e6d33347aa17"><div class="ttname"><a href="_i2_c__driver_8h.html#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a></div><div class="ttdeci">i2c_drv_status_t</div><div class="ttdoc">Códigos de estado retornados por las operaciones del driver I2C.</div><div class="ttdef"><b>Definición</b> I2C_driver.h:33</div></div>
+<div class="ttc" id="astructas5600__t_html"><div class="ttname"><a href="structas5600__t.html">as5600_t</a></div><div class="ttdoc">Estructura de estado y contexto operativo para una instancia del sensor AS5600.</div><div class="ttdef"><b>Definición</b> veleta.h:50</div></div>
+<div class="ttc" id="astructas5600__t_html_a435319bc08d13b6396ba5731efd19077"><div class="ttname"><a href="structas5600__t.html#a435319bc08d13b6396ba5731efd19077">as5600_t::data_ready</a></div><div class="ttdeci">volatile bool data_ready</div><div class="ttdef"><b>Definición</b> veleta.h:55</div></div>
+<div class="ttc" id="astructas5600__t_html_a5e11e4d39867fff3d852c935eda2aa78"><div class="ttname"><a href="structas5600__t.html#a5e11e4d39867fff3d852c935eda2aa78">as5600_t::rx_buf</a></div><div class="ttdeci">uint8_t rx_buf[3]</div><div class="ttdef"><b>Definición</b> veleta.h:52</div></div>
+<div class="ttc" id="astructas5600__t_html_a63804cc1045d554dc9315b2666d88991"><div class="ttname"><a href="structas5600__t.html#a63804cc1045d554dc9315b2666d88991">as5600_t::zero_offset_deg</a></div><div class="ttdeci">float zero_offset_deg</div><div class="ttdef"><b>Definición</b> veleta.h:61</div></div>
+<div class="ttc" id="astructas5600__t_html_a6fb3ca61347c1db72b0f2f3e4e64aaa2"><div class="ttname"><a href="structas5600__t.html#a6fb3ca61347c1db72b0f2f3e4e64aaa2">as5600_t::raw_angle</a></div><div class="ttdeci">volatile uint16_t raw_angle</div><div class="ttdef"><b>Definición</b> veleta.h:58</div></div>
+<div class="ttc" id="astructas5600__t_html_ab604b368deeba7ee4331d5789ebe44b6"><div class="ttname"><a href="structas5600__t.html#ab604b368deeba7ee4331d5789ebe44b6">as5600_t::i2c</a></div><div class="ttdeci">i2c_inst_t * i2c</div><div class="ttdef"><b>Definición</b> veleta.h:51</div></div>
+<div class="ttc" id="astructas5600__t_html_ad4aff3d57f10bd4c230db8a4fcef4d0c"><div class="ttname"><a href="structas5600__t.html#ad4aff3d57f10bd4c230db8a4fcef4d0c">as5600_t::magnet_ok</a></div><div class="ttdeci">volatile bool magnet_ok</div><div class="ttdef"><b>Definición</b> veleta.h:59</div></div>
+<div class="ttc" id="astructas5600__t_html_aedc860dee8865a2572b32cbb635c2a8e"><div class="ttname"><a href="structas5600__t.html#aedc860dee8865a2572b32cbb635c2a8e">as5600_t::last_error</a></div><div class="ttdeci">volatile bool last_error</div><div class="ttdef"><b>Definición</b> veleta.h:56</div></div>
+<div class="ttc" id="astructas5600__t_html_afb6218f21939a1a63b968f97529c2241"><div class="ttname"><a href="structas5600__t.html#afb6218f21939a1a63b968f97529c2241">as5600_t::pending</a></div><div class="ttdeci">volatile bool pending</div><div class="ttdef"><b>Definición</b> veleta.h:54</div></div>
+<div class="ttc" id="aveleta_8c_html_a5335df2f3ff90dc94d7f6e3831afac8d"><div class="ttname"><a href="veleta_8c.html#a5335df2f3ff90dc94d7f6e3831afac8d">as5600_abort_read</a></div><div class="ttdeci">void as5600_abort_read(as5600_t *dev)</div><div class="ttdoc">Aborta de forma segura una lectura asíncrona pendiente (por ejemplo, ante timeout).</div><div class="ttdef"><b>Definición</b> veleta.c:136</div></div>
+<div class="ttc" id="aveleta_8c_html_a67fa9ec62b625b06bbd7aeceb1700e17"><div class="ttname"><a href="veleta_8c.html#a67fa9ec62b625b06bbd7aeceb1700e17">as5600_init</a></div><div class="ttdeci">void as5600_init(as5600_t *dev, i2c_inst_t *i2c, float zero_offset_deg)</div><div class="ttdoc">Inicializa la estructura de contexto del sensor angular AS5600.</div><div class="ttdef"><b>Definición</b> veleta.c:65</div></div>
+<div class="ttc" id="aveleta_8c_html_a9cec64302de49a181a8c03d8cbabd5a7"><div class="ttname"><a href="veleta_8c.html#a9cec64302de49a181a8c03d8cbabd5a7">as5600_trigger_read</a></div><div class="ttdeci">i2c_drv_status_t as5600_trigger_read(as5600_t *dev)</div><div class="ttdoc">Inicia una lectura asíncrona en ráfaga (3 bytes) de estado y ángulo del AS5600.</div><div class="ttdef"><b>Definición</b> veleta.c:82</div></div>
+<div class="ttc" id="aveleta_8c_html_aecf872567e2d29f395f05feac0b110d0"><div class="ttname"><a href="veleta_8c.html#aecf872567e2d29f395f05feac0b110d0">as5600_get_sample</a></div><div class="ttdeci">bool as5600_get_sample(as5600_t *dev, float *degrees_out, bool *magnet_ok_out)</div><div class="ttdoc">Recupera de forma atómica la última muestra angular adquirida y la convierte a grados.</div><div class="ttdef"><b>Definición</b> veleta.c:107</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_07b86ffc266b39efa5bbdc0e9fdb330a.html">devices</a></li><li class="navelem"><a href="veleta_8h.html">veleta.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

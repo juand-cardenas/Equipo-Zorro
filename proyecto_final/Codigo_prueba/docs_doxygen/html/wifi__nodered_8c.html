@@ -1,0 +1,1726 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo storage/wifi_nodered.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('wifi__nodered_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo wifi_nodered.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de conectividad Wi-Fi, portal cautivo DNS/HTTP, almacenamiento en Flash y cliente HTTP POST.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="wifi__nodered_8h_source.html">wifi_nodered.h</a>&quot;</code><br />
+<code>#include &lt;ctype.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;pico/stdlib.h&quot;</code><br />
+<code>#include &quot;pico/cyw43_arch.h&quot;</code><br />
+<code>#include &quot;pico/flash.h&quot;</code><br />
+<code>#include &quot;hardware/flash.h&quot;</code><br />
+<code>#include &quot;hardware/watchdog.h&quot;</code><br />
+<code>#include &quot;lwip/tcp.h&quot;</code><br />
+<code>#include &quot;lwip/udp.h&quot;</code><br />
+<code>#include &quot;lwip/dns.h&quot;</code><br />
+<code>#include &quot;lwip/ip_addr.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="dhcpserver_8h_source.html">dhcpserver.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:wifi_5Fcreds_5Ft" id="r_wifi_5Fcreds_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structwifi__creds__t.html">wifi_creds_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estructura persistente para almacenar credenciales Wi-Fi en memoria Flash.  <a href="structwifi__creds__t.html#details">Más...</a><br /></td></tr>
+<tr class="memitem:ap_5Fconn_5Ft" id="r_ap_5Fconn_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structap__conn__t.html">ap_conn_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contexto de estado para una conexión TCP entrante en el servidor HTTP del portal cautivo.  <a href="structap__conn__t.html#details">Más...</a><br /></td></tr>
+<tr class="memitem:dns_5Fstate_5Ft" id="r_dns_5Fstate_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdns__state__t.html">dns_state_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estado de sincronización para las consultas DNS asíncronas de lwIP.  <a href="structdns__state__t.html#details">Más...</a><br /></td></tr>
+<tr class="memitem:http_5Fpost_5Fstate_5Ft" id="r_http_5Fpost_5Fstate_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structhttp__post__state__t.html">http_post_state_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contexto de estado para una transacción cliente HTTP POST mediante TCP crudo de lwIP.  <a href="structhttp__post__state__t.html#details">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a21df7978a7e635eaa5037d4c853cd15d" id="r_a21df7978a7e635eaa5037d4c853cd15d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a21df7978a7e635eaa5037d4c853cd15d">FLASH_TARGET_OFFSET</a>&#160;&#160;&#160;(PICO_FLASH_SIZE_BYTES - FLASH_SECTOR_SIZE)</td></tr>
+<tr class="memdesc:a21df7978a7e635eaa5037d4c853cd15d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desplazamiento del último sector de Flash reservado para credenciales Wi-Fi.  <br /></td></tr>
+<tr class="memitem:aaa15d953e9c8a228fc4dbad05ccd103b" id="r_aaa15d953e9c8a228fc4dbad05ccd103b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aaa15d953e9c8a228fc4dbad05ccd103b">WIFI_MAGIC_NUMBER</a>&#160;&#160;&#160;0x57494649u</td></tr>
+<tr class="memdesc:aaa15d953e9c8a228fc4dbad05ccd103b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Número mágico ("WIFI" en ASCII) para validar la integridad de las credenciales en Flash.  <br /></td></tr>
+<tr class="memitem:a56ee34255f5306176ee8fea2137397d4" id="r_a56ee34255f5306176ee8fea2137397d4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a56ee34255f5306176ee8fea2137397d4">AP_SSID</a>&#160;&#160;&#160;&quot;PicoW-Meteo&quot;</td></tr>
+<tr class="memdesc:a56ee34255f5306176ee8fea2137397d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre de red (SSID) del punto de acceso del portal cautivo.  <br /></td></tr>
+<tr class="memitem:a85d4dac148bc7ac5dc9a716085308335" id="r_a85d4dac148bc7ac5dc9a716085308335"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a85d4dac148bc7ac5dc9a716085308335">AP_PASS</a>&#160;&#160;&#160;&quot;12345678&quot;</td></tr>
+<tr class="memdesc:a85d4dac148bc7ac5dc9a716085308335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Contraseña WPA2 del punto de acceso del portal cautivo.  <br /></td></tr>
+<tr class="memitem:a4ca303c5834469a22f3139621d362b28" id="r_a4ca303c5834469a22f3139621d362b28"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4ca303c5834469a22f3139621d362b28">AP_RX_BUF_SIZE</a>&#160;&#160;&#160;1024</td></tr>
+<tr class="memdesc:a4ca303c5834469a22f3139621d362b28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamaño máximo del búfer de recepción HTTP en modo punto de acceso.  <br /></td></tr>
+<tr class="memitem:ab9d5c777142e0536e4f7a0f36c434c2a" id="r_ab9d5c777142e0536e4f7a0f36c434c2a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ab9d5c777142e0536e4f7a0f36c434c2a">HTTP_REQ_BUF_SIZE</a>&#160;&#160;&#160;1536</td></tr>
+<tr class="memdesc:ab9d5c777142e0536e4f7a0f36c434c2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamaño máximo del búfer para construir la petición HTTP POST saliente.  <br /></td></tr>
+<tr class="memitem:a8b9bbbe5a9acb6506ed76b759ed5e9b9" id="r_a8b9bbbe5a9acb6506ed76b759ed5e9b9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8b9bbbe5a9acb6506ed76b759ed5e9b9">DNS_TIMEOUT_MS</a>&#160;&#160;&#160;5000</td></tr>
+<tr class="memdesc:a8b9bbbe5a9acb6506ed76b759ed5e9b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo máximo de espera (en milisegundos) para la resolución DNS.  <br /></td></tr>
+<tr class="memitem:a58600366f7ec174bce804ce67b664d71" id="r_a58600366f7ec174bce804ce67b664d71"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a58600366f7ec174bce804ce67b664d71">HTTP_TIMEOUT_MS</a>&#160;&#160;&#160;10000</td></tr>
+<tr class="memdesc:a58600366f7ec174bce804ce67b664d71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo máximo de espera (en milisegundos) para la respuesta HTTP de Node-RED.  <br /></td></tr>
+<tr class="memitem:a9d472c6376f60d9ce4840cf1154f41f8" id="r_a9d472c6376f60d9ce4840cf1154f41f8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9d472c6376f60d9ce4840cf1154f41f8">PORTAL_TIMEOUT_MS</a>&#160;&#160;&#160;300000u</td></tr>
+<tr class="memdesc:a9d472c6376f60d9ce4840cf1154f41f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo máximo de permanencia en el portal cautivo (5 min) si ya existían credenciales previas.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a1ce2e9a5509fe6ad368e978714fe49d2" id="r_a1ce2e9a5509fe6ad368e978714fe49d2"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a1ce2e9a5509fe6ad368e978714fe49d2">load_credentials</a> (<a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> *creds)</td></tr>
+<tr class="memdesc:a1ce2e9a5509fe6ad368e978714fe49d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee y valida las credenciales Wi-Fi almacenadas en la memoria Flash mapeada (XIP).  <br /></td></tr>
+<tr class="memitem:a56c80832be2d5db2086f7454527b83b4" id="r_a56c80832be2d5db2086f7454527b83b4"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a56c80832be2d5db2086f7454527b83b4">flash_program_cb</a> (void *param)</td></tr>
+<tr class="memdesc:a56c80832be2d5db2086f7454527b83b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback ejecutado de forma segura para borrar y programar una página en Flash.  <br /></td></tr>
+<tr class="memitem:ae8588cb26d6cc747d20834725eaf87a0" id="r_ae8588cb26d6cc747d20834725eaf87a0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae8588cb26d6cc747d20834725eaf87a0">flash_erase_cb</a> (void *param)</td></tr>
+<tr class="memdesc:ae8588cb26d6cc747d20834725eaf87a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback ejecutado de forma segura para borrar el sector de credenciales en Flash.  <br /></td></tr>
+<tr class="memitem:a9165b8ab2e63e1a2184ee2c34d9f81ac" id="r_a9165b8ab2e63e1a2184ee2c34d9f81ac"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a9165b8ab2e63e1a2184ee2c34d9f81ac">save_credentials_safe</a> (const <a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> *creds)</td></tr>
+<tr class="memdesc:a9165b8ab2e63e1a2184ee2c34d9f81ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Almacena las credenciales Wi-Fi en Flash utilizando <code>flash_safe_execute</code>.  <br /></td></tr>
+<tr class="memitem:ae663a19c68b7fc470908d18a0f75c18a" id="r_ae663a19c68b7fc470908d18a0f75c18a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae663a19c68b7fc470908d18a0f75c18a">wifi_nodered_reset_credentials</a> (void)</td></tr>
+<tr class="memdesc:ae663a19c68b7fc470908d18a0f75c18a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borra las credenciales Wi-Fi almacenadas en Flash y reinicia la Raspberry Pi Pico W.  <br /></td></tr>
+<tr class="memitem:a5c78474ffb0fe543067c1ae161617f3e" id="r_a5c78474ffb0fe543067c1ae161617f3e"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a5c78474ffb0fe543067c1ae161617f3e">url_decode</a> (char *dst, const char *src, size_t max_len)</td></tr>
+<tr class="memdesc:a5c78474ffb0fe543067c1ae161617f3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decodifica una cadena en formato URL-encoded (application/x-www-form-urlencoded).  <br /></td></tr>
+<tr class="memitem:ac0f82e69db8c24edff1dd57cc4ad4640" id="r_ac0f82e69db8c24edff1dd57cc4ad4640"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac0f82e69db8c24edff1dd57cc4ad4640">extract_form_field</a> (const char *body, const char *key, char *out, size_t out_size)</td></tr>
+<tr class="memdesc:ac0f82e69db8c24edff1dd57cc4ad4640"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extrae el valor crudo de un campo específico dentro del cuerpo de un formulario POST.  <br /></td></tr>
+<tr class="memitem:aea137553b09cc20b4d87f534ea76cb88" id="r_aea137553b09cc20b4d87f534ea76cb88"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#aea137553b09cc20b4d87f534ea76cb88">parse_content_length</a> (const char *headers, size_t hdr_len)</td></tr>
+<tr class="memdesc:aea137553b09cc20b4d87f534ea76cb88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Analiza las cabeceras HTTP para obtener el valor numérico de Content-Length.  <br /></td></tr>
+<tr class="memitem:aeba240d74fafb9d43a1ce0fabbb4484b" id="r_aeba240d74fafb9d43a1ce0fabbb4484b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aeba240d74fafb9d43a1ce0fabbb4484b">captive_dns_recv</a> (void *arg, struct udp_pcb *pcb, struct pbuf *p, const ip_addr_t *addr, u16_t port)</td></tr>
+<tr class="memdesc:aeba240d74fafb9d43a1ce0fabbb4484b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback UDP de lwIP que responde todas las consultas DNS tipo A apuntando a 192.168.4.1.  <br /></td></tr>
+<tr class="memitem:abf1ba1bea08e129488242ed1a75bdf76" id="r_abf1ba1bea08e129488242ed1a75bdf76"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#abf1ba1bea08e129488242ed1a75bdf76">ap_close_conn</a> (struct tcp_pcb *tpcb, <a class="el" href="structap__conn__t.html">ap_conn_t</a> *conn)</td></tr>
+<tr class="memdesc:abf1ba1bea08e129488242ed1a75bdf76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cierra de manera limpia una conexión TCP del portal cautivo y libera su contexto.  <br /></td></tr>
+<tr class="memitem:aa83675046db32b6ef69454731b1f0acd" id="r_aa83675046db32b6ef69454731b1f0acd"><td class="memItemLeft">static err_t&#160;</td><td class="memItemRight"><a class="el" href="#aa83675046db32b6ef69454731b1f0acd">ap_http_sent</a> (void *arg, struct tcp_pcb *tpcb, u16_t len)</td></tr>
+<tr class="memdesc:aa83675046db32b6ef69454731b1f0acd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback TCP invocado cuando los datos enviados al cliente han sido confirmados (ACK).  <br /></td></tr>
+<tr class="memitem:add585cebd9a0ce34585ba21ee6f30426" id="r_add585cebd9a0ce34585ba21ee6f30426"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#add585cebd9a0ce34585ba21ee6f30426">ap_http_err</a> (void *arg, err_t err)</td></tr>
+<tr class="memdesc:add585cebd9a0ce34585ba21ee6f30426"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback TCP invocado ante un error fatal o reinicio abrupto de la conexión.  <br /></td></tr>
+<tr class="memitem:a05b736f09855d3419592d6bbe9df6537" id="r_a05b736f09855d3419592d6bbe9df6537"><td class="memItemLeft">static err_t&#160;</td><td class="memItemRight"><a class="el" href="#a05b736f09855d3419592d6bbe9df6537">ap_http_poll</a> (void *arg, struct tcp_pcb *tpcb)</td></tr>
+<tr class="memdesc:a05b736f09855d3419592d6bbe9df6537"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback periódico TCP para cerrar conexiones inactivas del portal cautivo.  <br /></td></tr>
+<tr class="memitem:ac5e672628c44c015efe9aedccb1ea908" id="r_ac5e672628c44c015efe9aedccb1ea908"><td class="memItemLeft">static err_t&#160;</td><td class="memItemRight"><a class="el" href="#ac5e672628c44c015efe9aedccb1ea908">ap_http_recv</a> (void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t err)</td></tr>
+<tr class="memdesc:ac5e672628c44c015efe9aedccb1ea908"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback de recepción TCP que procesa peticiones GET y POST fragmentadas del portal cautivo.  <br /></td></tr>
+<tr class="memitem:a0471ec167da4f94c5fa1fd3cfc80d919" id="r_a0471ec167da4f94c5fa1fd3cfc80d919"><td class="memItemLeft">static err_t&#160;</td><td class="memItemRight"><a class="el" href="#a0471ec167da4f94c5fa1fd3cfc80d919">ap_http_accept</a> (void *arg, struct tcp_pcb *newpcb, err_t err)</td></tr>
+<tr class="memdesc:a0471ec167da4f94c5fa1fd3cfc80d919"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback de aceptación TCP para nuevas conexiones entrantes al servidor HTTP del AP.  <br /></td></tr>
+<tr class="memitem:a8047b434c2285495c65e31507676d392" id="r_a8047b434c2285495c65e31507676d392"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a8047b434c2285495c65e31507676d392">start_captive_portal</a> (bool has_saved_creds)</td></tr>
+<tr class="memdesc:a8047b434c2285495c65e31507676d392"><td class="mdescLeft">&#160;</td><td class="mdescRight">Levanta el modo Punto de Acceso (AP) con servidores DHCP, DNS cautivo y HTTP.  <br /></td></tr>
+<tr class="memitem:ae6d3b7a4e9420f01da8ccdc4e2a36588" id="r_ae6d3b7a4e9420f01da8ccdc4e2a36588"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ae6d3b7a4e9420f01da8ccdc4e2a36588">connect_sta</a> (const <a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> *creds, int attempts)</td></tr>
+<tr class="memdesc:ae6d3b7a4e9420f01da8ccdc4e2a36588"><td class="mdescLeft">&#160;</td><td class="mdescRight">Intenta conectar la Pico W a un punto de acceso Wi-Fi en modo estación (STA).  <br /></td></tr>
+<tr class="memitem:aaf0f205d8b2257131130e41533d1ad70" id="r_aaf0f205d8b2257131130e41533d1ad70"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aaf0f205d8b2257131130e41533d1ad70">wifi_nodered_init</a> (const char *server_host, int server_port, const char *endpoint_path)</td></tr>
+<tr class="memdesc:aaf0f205d8b2257131130e41533d1ad70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa el chip Wi-Fi, conecta con credenciales en Flash o inicia el Portal Cautivo.  <br /></td></tr>
+<tr class="memitem:a83102821d6ca785c0fa663e6683b4d63" id="r_a83102821d6ca785c0fa663e6683b4d63"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a83102821d6ca785c0fa663e6683b4d63">wifi_nodered_is_connected</a> (void)</td></tr>
+<tr class="memdesc:a83102821d6ca785c0fa663e6683b4d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica si la Raspberry Pi Pico W tiene enlace Wi-Fi activo en modo estación (STA).  <br /></td></tr>
+<tr class="memitem:ab058984afe85bcae5853b95bee8f4f94" id="r_ab058984afe85bcae5853b95bee8f4f94"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ab058984afe85bcae5853b95bee8f4f94">dns_found_cb</a> (const char *name, const ip_addr_t *ipaddr, void *arg)</td></tr>
+<tr class="memdesc:ab058984afe85bcae5853b95bee8f4f94"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback invocado por lwIP al completarse una resolución de nombre DNS.  <br /></td></tr>
+<tr class="memitem:a923c3f38f8037392e35fcc4df054e273" id="r_a923c3f38f8037392e35fcc4df054e273"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a923c3f38f8037392e35fcc4df054e273">resolve_host</a> (const char *host, ip_addr_t *out_ip)</td></tr>
+<tr class="memdesc:a923c3f38f8037392e35fcc4df054e273"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convierte una cadena IP literal o resuelve un nombre de dominio mediante DNS.  <br /></td></tr>
+<tr class="memitem:a50a5de817cea0e6038f22827a75026cf" id="r_a50a5de817cea0e6038f22827a75026cf"><td class="memItemLeft">static err_t&#160;</td><td class="memItemRight"><a class="el" href="#a50a5de817cea0e6038f22827a75026cf">post_recv_cb</a> (void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t err)</td></tr>
+<tr class="memdesc:a50a5de817cea0e6038f22827a75026cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback de recepción TCP que evalúa el código de estado HTTP devuelto por Node-RED.  <br /></td></tr>
+<tr class="memitem:ab39cd5b9fb7a7a3ad87570295186058e" id="r_ab39cd5b9fb7a7a3ad87570295186058e"><td class="memItemLeft">static err_t&#160;</td><td class="memItemRight"><a class="el" href="#ab39cd5b9fb7a7a3ad87570295186058e">post_connected_cb</a> (void *arg, struct tcp_pcb *tpcb, err_t err)</td></tr>
+<tr class="memdesc:ab39cd5b9fb7a7a3ad87570295186058e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback TCP invocado cuando se establece la conexión con el servidor Node-RED.  <br /></td></tr>
+<tr class="memitem:a1823366948ad3e8dd4452cd57954d68d" id="r_a1823366948ad3e8dd4452cd57954d68d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a1823366948ad3e8dd4452cd57954d68d">post_err_cb</a> (void *arg, err_t err)</td></tr>
+<tr class="memdesc:a1823366948ad3e8dd4452cd57954d68d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback TCP invocado si ocurre un error en la conexión saliente hacia Node-RED.  <br /></td></tr>
+<tr class="memitem:af2ee4378157e319d1021388442fc846b" id="r_af2ee4378157e319d1021388442fc846b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af2ee4378157e319d1021388442fc846b">wifi_nodered_send_json</a> (const char *json_payload)</td></tr>
+<tr class="memdesc:af2ee4378157e319d1021388442fc846b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Envía una cadena en formato JSON mediante una petición HTTP POST a Node-RED.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a4963f9ce32de88271741c46eb3f1f910" id="r_a4963f9ce32de88271741c46eb3f1f910"><td class="memItemLeft">static char&#160;</td><td class="memItemRight"><a class="el" href="#a4963f9ce32de88271741c46eb3f1f910">g_server_host</a> [128]</td></tr>
+<tr class="memdesc:a4963f9ce32de88271741c46eb3f1f910"><td class="mdescLeft">&#160;</td><td class="mdescRight">Host o dirección IP del servidor Node-RED destino.  <br /></td></tr>
+<tr class="memitem:a22f042e41768c6c94f338e26af1855d5" id="r_a22f042e41768c6c94f338e26af1855d5"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a22f042e41768c6c94f338e26af1855d5">g_server_port</a> = 1880</td></tr>
+<tr class="memdesc:a22f042e41768c6c94f338e26af1855d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puerto TCP del servidor Node-RED destino.  <br /></td></tr>
+<tr class="memitem:a1e3b7ebd016a953c967109bdfa5a2bd9" id="r_a1e3b7ebd016a953c967109bdfa5a2bd9"><td class="memItemLeft">static char&#160;</td><td class="memItemRight"><a class="el" href="#a1e3b7ebd016a953c967109bdfa5a2bd9">g_endpoint_path</a> [128]</td></tr>
+<tr class="memdesc:a1e3b7ebd016a953c967109bdfa5a2bd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ruta URL del endpoint HTTP en Node-RED.  <br /></td></tr>
+<tr class="memitem:adc661c47dd1f46bba27facf533af601b" id="r_adc661c47dd1f46bba27facf533af601b"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#adc661c47dd1f46bba27facf533af601b">g_cyw43_ready</a> = false</td></tr>
+<tr class="memdesc:adc661c47dd1f46bba27facf533af601b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si el subsistema inalámbrico CYW43 ha sido inicializado.  <br /></td></tr>
+<tr class="memitem:ac9aec167378c071112049d5761c825c3" id="r_ac9aec167378c071112049d5761c825c3"><td class="memItemLeft">static <a class="el" href="structwifi__creds__t.html">wifi_creds_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac9aec167378c071112049d5761c825c3">g_active_creds</a></td></tr>
+<tr class="memdesc:ac9aec167378c071112049d5761c825c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Credenciales Wi-Fi activas cargadas desde Flash.  <br /></td></tr>
+<tr class="memitem:a10ff7fa829e17fbf322faa5ffb6b6a90" id="r_a10ff7fa829e17fbf322faa5ffb6b6a90"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a10ff7fa829e17fbf322faa5ffb6b6a90">g_has_active_creds</a> = false</td></tr>
+<tr class="memdesc:a10ff7fa829e17fbf322faa5ffb6b6a90"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si existen credenciales válidas cargadas en g_active_creds.  <br /></td></tr>
+<tr class="memitem:a0c67721dbe6f791ceb7d8c2c5bad7aa3" id="r_a0c67721dbe6f791ceb7d8c2c5bad7aa3"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a0c67721dbe6f791ceb7d8c2c5bad7aa3">g_creds_received</a> = false</td></tr>
+<tr class="memdesc:a0c67721dbe6f791ceb7d8c2c5bad7aa3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bandera volátil que señala la recepción de nuevas credenciales desde el portal cautivo.  <br /></td></tr>
+<tr class="memitem:a43d7e683eeca6c5444278213aa667f1b" id="r_a43d7e683eeca6c5444278213aa667f1b"><td class="memItemLeft">static <a class="el" href="structwifi__creds__t.html">wifi_creds_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a43d7e683eeca6c5444278213aa667f1b">g_pending_creds</a></td></tr>
+<tr class="memdesc:a43d7e683eeca6c5444278213aa667f1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Credenciales temporales recibidas del formulario web antes de escribirse en Flash.  <br /></td></tr>
+<tr class="memitem:ae8cd6dae80089b381c1a737e65863af2" id="r_ae8cd6dae80089b381c1a737e65863af2"><td class="memItemLeft">static const char&#160;</td><td class="memItemRight"><a class="el" href="#ae8cd6dae80089b381c1a737e65863af2">PORTAL_HTML</a> []</td></tr>
+<tr class="memdesc:ae8cd6dae80089b381c1a737e65863af2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Respuesta HTTP 200 con la página HTML del formulario de configuración Wi-Fi.  <br /></td></tr>
+<tr class="memitem:a96bddca15391dd206c8d1ded0846b502" id="r_a96bddca15391dd206c8d1ded0846b502"><td class="memItemLeft">static const char&#160;</td><td class="memItemRight"><a class="el" href="#a96bddca15391dd206c8d1ded0846b502">SAVED_HTML</a> []</td></tr>
+<tr class="memdesc:a96bddca15391dd206c8d1ded0846b502"><td class="mdescLeft">&#160;</td><td class="mdescRight">Respuesta HTTP 200 de confirmación tras guardar las credenciales Wi-Fi.  <br /></td></tr>
+<tr class="memitem:adfa565bebf37202e4c20315122b46f0e" id="r_adfa565bebf37202e4c20315122b46f0e"><td class="memItemLeft">static const char&#160;</td><td class="memItemRight"><a class="el" href="#adfa565bebf37202e4c20315122b46f0e">REDIRECT_HTTP</a> []</td></tr>
+<tr class="memdesc:adfa565bebf37202e4c20315122b46f0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Respuesta HTTP 302 para redirigir las sondas de portal cautivo hacia 192.168.4.1.  <br /></td></tr>
+<tr class="memitem:a9d5f03801e202d478bffffb9b5af1bed" id="r_a9d5f03801e202d478bffffb9b5af1bed"><td class="memItemLeft">static <a class="el" href="structdns__state__t.html">dns_state_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9d5f03801e202d478bffffb9b5af1bed">g_dns_state</a></td></tr>
+<tr class="memdesc:a9d5f03801e202d478bffffb9b5af1bed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instancia global del estado de resolución DNS.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de conectividad Wi-Fi, portal cautivo DNS/HTTP, almacenamiento en Flash y cliente HTTP POST. </p>
+<p>Gestiona el ciclo completo de red en la Raspberry Pi Pico W usando lwIP y Pico SDK 2.x: lectura/escritura segura en memoria Flash, servidor DHCP/DNS/HTTP para configuración mediante portal cautivo, conexión en modo estación (STA) y envío de telemetría JSON hacia Node-RED.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a85d4dac148bc7ac5dc9a716085308335" name="a85d4dac148bc7ac5dc9a716085308335"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85d4dac148bc7ac5dc9a716085308335">&#9670;&#160;</a></span>AP_PASS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define AP_PASS&#160;&#160;&#160;&quot;12345678&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Contraseña WPA2 del punto de acceso del portal cautivo. </p>
+
+</div>
+</div>
+<a id="a4ca303c5834469a22f3139621d362b28" name="a4ca303c5834469a22f3139621d362b28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ca303c5834469a22f3139621d362b28">&#9670;&#160;</a></span>AP_RX_BUF_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define AP_RX_BUF_SIZE&#160;&#160;&#160;1024</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tamaño máximo del búfer de recepción HTTP en modo punto de acceso. </p>
+
+</div>
+</div>
+<a id="a56ee34255f5306176ee8fea2137397d4" name="a56ee34255f5306176ee8fea2137397d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56ee34255f5306176ee8fea2137397d4">&#9670;&#160;</a></span>AP_SSID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define AP_SSID&#160;&#160;&#160;&quot;PicoW-Meteo&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nombre de red (SSID) del punto de acceso del portal cautivo. </p>
+
+</div>
+</div>
+<a id="a8b9bbbe5a9acb6506ed76b759ed5e9b9" name="a8b9bbbe5a9acb6506ed76b759ed5e9b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b9bbbe5a9acb6506ed76b759ed5e9b9">&#9670;&#160;</a></span>DNS_TIMEOUT_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DNS_TIMEOUT_MS&#160;&#160;&#160;5000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tiempo máximo de espera (en milisegundos) para la resolución DNS. </p>
+
+</div>
+</div>
+<a id="a21df7978a7e635eaa5037d4c853cd15d" name="a21df7978a7e635eaa5037d4c853cd15d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21df7978a7e635eaa5037d4c853cd15d">&#9670;&#160;</a></span>FLASH_TARGET_OFFSET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FLASH_TARGET_OFFSET&#160;&#160;&#160;(PICO_FLASH_SIZE_BYTES - FLASH_SECTOR_SIZE)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Desplazamiento del último sector de Flash reservado para credenciales Wi-Fi. </p>
+
+</div>
+</div>
+<a id="ab9d5c777142e0536e4f7a0f36c434c2a" name="ab9d5c777142e0536e4f7a0f36c434c2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9d5c777142e0536e4f7a0f36c434c2a">&#9670;&#160;</a></span>HTTP_REQ_BUF_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HTTP_REQ_BUF_SIZE&#160;&#160;&#160;1536</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tamaño máximo del búfer para construir la petición HTTP POST saliente. </p>
+
+</div>
+</div>
+<a id="a58600366f7ec174bce804ce67b664d71" name="a58600366f7ec174bce804ce67b664d71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58600366f7ec174bce804ce67b664d71">&#9670;&#160;</a></span>HTTP_TIMEOUT_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define HTTP_TIMEOUT_MS&#160;&#160;&#160;10000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tiempo máximo de espera (en milisegundos) para la respuesta HTTP de Node-RED. </p>
+
+</div>
+</div>
+<a id="a9d472c6376f60d9ce4840cf1154f41f8" name="a9d472c6376f60d9ce4840cf1154f41f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d472c6376f60d9ce4840cf1154f41f8">&#9670;&#160;</a></span>PORTAL_TIMEOUT_MS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PORTAL_TIMEOUT_MS&#160;&#160;&#160;300000u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tiempo máximo de permanencia en el portal cautivo (5 min) si ya existían credenciales previas. </p>
+
+</div>
+</div>
+<a id="aaa15d953e9c8a228fc4dbad05ccd103b" name="aaa15d953e9c8a228fc4dbad05ccd103b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa15d953e9c8a228fc4dbad05ccd103b">&#9670;&#160;</a></span>WIFI_MAGIC_NUMBER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define WIFI_MAGIC_NUMBER&#160;&#160;&#160;0x57494649u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Número mágico ("WIFI" en ASCII) para validar la integridad de las credenciales en Flash. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="abf1ba1bea08e129488242ed1a75bdf76" name="abf1ba1bea08e129488242ed1a75bdf76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf1ba1bea08e129488242ed1a75bdf76">&#9670;&#160;</a></span>ap_close_conn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ap_close_conn </td>
+          <td>(</td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>tpcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structap__conn__t.html">ap_conn_t</a> *</td>          <td class="paramname"><span class="paramname"><em>conn</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cierra de manera limpia una conexión TCP del portal cautivo y libera su contexto. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">tpcb</td><td>Bloque de control de protocolo TCP de lwIP. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">conn</td><td>Estructura de estado de la conexión a liberar. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0471ec167da4f94c5fa1fd3cfc80d919" name="a0471ec167da4f94c5fa1fd3cfc80d919"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0471ec167da4f94c5fa1fd3cfc80d919">&#9670;&#160;</a></span>ap_http_accept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t ap_http_accept </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>newpcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback de aceptación TCP para nuevas conexiones entrantes al servidor HTTP del AP. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Argumento de usuario (no utilizado). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">newpcb</td><td>Nuevo bloque de control de protocolo TCP asignado al cliente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">err</td><td>Código de estado de aceptación de lwIP. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>ERR_OK</code> si se aceptó correctamente, o código de error lwIP en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="add585cebd9a0ce34585ba21ee6f30426" name="add585cebd9a0ce34585ba21ee6f30426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add585cebd9a0ce34585ba21ee6f30426">&#9670;&#160;</a></span>ap_http_err()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ap_http_err </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback TCP invocado ante un error fatal o reinicio abrupto de la conexión. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structap__conn__t.html" title="ap_conn_t">ap_conn_t</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">err</td><td>Código de error reportado por lwIP. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a05b736f09855d3419592d6bbe9df6537" name="a05b736f09855d3419592d6bbe9df6537"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05b736f09855d3419592d6bbe9df6537">&#9670;&#160;</a></span>ap_http_poll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t ap_http_poll </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>tpcb</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback periódico TCP para cerrar conexiones inactivas del portal cautivo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structap__conn__t.html" title="ap_conn_t">ap_conn_t</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">tpcb</td><td>Bloque de control de protocolo TCP. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de estado lwIP (<code>ERR_OK</code>). </dd></dl>
+
+</div>
+</div>
+<a id="ac5e672628c44c015efe9aedccb1ea908" name="ac5e672628c44c015efe9aedccb1ea908"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5e672628c44c015efe9aedccb1ea908">&#9670;&#160;</a></span>ap_http_recv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t ap_http_recv </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>tpcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct pbuf *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback de recepción TCP que procesa peticiones GET y POST fragmentadas del portal cautivo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structap__conn__t.html" title="ap_conn_t">ap_conn_t</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">tpcb</td><td>Bloque de control de protocolo TCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Búfer de paquete recibido (NULL si el cliente cerró la conexión). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">err</td><td>Código de error de recepción de lwIP. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de estado lwIP (<code>ERR_OK</code>). </dd></dl>
+
+</div>
+</div>
+<a id="aa83675046db32b6ef69454731b1f0acd" name="aa83675046db32b6ef69454731b1f0acd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa83675046db32b6ef69454731b1f0acd">&#9670;&#160;</a></span>ap_http_sent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t ap_http_sent </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>tpcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">u16_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback TCP invocado cuando los datos enviados al cliente han sido confirmados (ACK). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structap__conn__t.html" title="ap_conn_t">ap_conn_t</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">tpcb</td><td>Bloque de control de protocolo TCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Cantidad de bytes confirmados. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de estado lwIP (<code>ERR_OK</code>). </dd></dl>
+
+</div>
+</div>
+<a id="aeba240d74fafb9d43a1ce0fabbb4484b" name="aeba240d74fafb9d43a1ce0fabbb4484b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba240d74fafb9d43a1ce0fabbb4484b">&#9670;&#160;</a></span>captive_dns_recv()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void captive_dns_recv </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct udp_pcb *</td>          <td class="paramname"><span class="paramname"><em>pcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct pbuf *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>addr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">u16_t</td>          <td class="paramname"><span class="paramname"><em>port</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback UDP de lwIP que responde todas las consultas DNS tipo A apuntando a 192.168.4.1. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Argumento de usuario (no utilizado). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">pcb</td><td>Bloque de control de protocolo UDP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Búfer de paquete recibido con la consulta DNS. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">addr</td><td>Dirección IP del cliente que realizó la consulta. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">port</td><td>Puerto UDP origen del cliente. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae6d3b7a4e9420f01da8ccdc4e2a36588" name="ae6d3b7a4e9420f01da8ccdc4e2a36588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6d3b7a4e9420f01da8ccdc4e2a36588">&#9670;&#160;</a></span>connect_sta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool connect_sta </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> *</td>          <td class="paramname"><span class="paramname"><em>creds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>attempts</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Intenta conectar la Pico W a un punto de acceso Wi-Fi en modo estación (STA). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">creds</td><td>Credenciales Wi-Fi (SSID y contraseña) a utilizar. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">attempts</td><td>Número máximo de intentos de conexión antes de desistir. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si se estableció la conexión y se obtuvo dirección IP. </dd>
+<dd>
+false Si fallaron todos los intentos de conexión. </dd></dl>
+
+</div>
+</div>
+<a id="ab058984afe85bcae5853b95bee8f4f94" name="ab058984afe85bcae5853b95bee8f4f94"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab058984afe85bcae5853b95bee8f4f94">&#9670;&#160;</a></span>dns_found_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dns_found_cb </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>ipaddr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback invocado por lwIP al completarse una resolución de nombre DNS. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>Nombre de dominio consultado (no utilizado). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ipaddr</td><td>Dirección IP resultante (NULL si falló la resolución). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Identificador de petición (<code>req_id</code>) convertido a puntero. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac0f82e69db8c24edff1dd57cc4ad4640" name="ac0f82e69db8c24edff1dd57cc4ad4640"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0f82e69db8c24edff1dd57cc4ad4640">&#9670;&#160;</a></span>extract_form_field()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void extract_form_field </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>body</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>out_size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Extrae el valor crudo de un campo específico dentro del cuerpo de un formulario POST. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">body</td><td>Cuerpo de la petición HTTP POST. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">key</td><td>Nombre de la clave seguida de '=' (por ejemplo, "ssid="). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Búfer donde se almacenará el valor extraído. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">out_size</td><td>Capacidad máxima del búfer <code class="param">out</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae8588cb26d6cc747d20834725eaf87a0" name="ae8588cb26d6cc747d20834725eaf87a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8588cb26d6cc747d20834725eaf87a0">&#9670;&#160;</a></span>flash_erase_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void flash_erase_cb </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>param</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback ejecutado de forma segura para borrar el sector de credenciales en Flash. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">param</td><td>Parámetro no utilizado. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a56c80832be2d5db2086f7454527b83b4" name="a56c80832be2d5db2086f7454527b83b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56c80832be2d5db2086f7454527b83b4">&#9670;&#160;</a></span>flash_program_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void flash_program_cb </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>param</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback ejecutado de forma segura para borrar y programar una página en Flash. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">param</td><td>Puntero al búfer alineado de tamaño <code>FLASH_PAGE_SIZE</code> a escribir. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1ce2e9a5509fe6ad368e978714fe49d2" name="a1ce2e9a5509fe6ad368e978714fe49d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ce2e9a5509fe6ad368e978714fe49d2">&#9670;&#160;</a></span>load_credentials()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool load_credentials </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> *</td>          <td class="paramname"><span class="paramname"><em>creds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee y valida las credenciales Wi-Fi almacenadas en la memoria Flash mapeada (XIP). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">creds</td><td>Puntero a la estructura donde se copiarán las credenciales válidas. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el número mágico coincide y el SSID no está vacío. </dd>
+<dd>
+false Si no hay credenciales válidas almacenadas. </dd></dl>
+
+</div>
+</div>
+<a id="aea137553b09cc20b4d87f534ea76cb88" name="aea137553b09cc20b4d87f534ea76cb88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea137553b09cc20b4d87f534ea76cb88">&#9670;&#160;</a></span>parse_content_length()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int parse_content_length </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>headers</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>hdr_len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Analiza las cabeceras HTTP para obtener el valor numérico de Content-Length. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">headers</td><td>Puntero al inicio de las cabeceras HTTP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">hdr_len</td><td>Longitud total del bloque de cabeceras. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Valor entero de Content-Length, o 0 si no está presente. </dd></dl>
+
+</div>
+</div>
+<a id="ab39cd5b9fb7a7a3ad87570295186058e" name="ab39cd5b9fb7a7a3ad87570295186058e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab39cd5b9fb7a7a3ad87570295186058e">&#9670;&#160;</a></span>post_connected_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t post_connected_cb </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>tpcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback TCP invocado cuando se establece la conexión con el servidor Node-RED. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structhttp__post__state__t.html" title="http_post_state_t">http_post_state_t</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">tpcb</td><td>Bloque de control de protocolo TCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">err</td><td>Código de estado de la conexión TCP. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>ERR_OK</code> si la petición se encoló correctamente, o código de error lwIP. </dd></dl>
+
+</div>
+</div>
+<a id="a1823366948ad3e8dd4452cd57954d68d" name="a1823366948ad3e8dd4452cd57954d68d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1823366948ad3e8dd4452cd57954d68d">&#9670;&#160;</a></span>post_err_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void post_err_cb </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback TCP invocado si ocurre un error en la conexión saliente hacia Node-RED. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structhttp__post__state__t.html" title="http_post_state_t">http_post_state_t</a>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">err</td><td>Código de error reportado por lwIP. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a50a5de817cea0e6038f22827a75026cf" name="a50a5de817cea0e6038f22827a75026cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50a5de817cea0e6038f22827a75026cf">&#9670;&#160;</a></span>post_recv_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">err_t post_recv_cb </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct tcp_pcb *</td>          <td class="paramname"><span class="paramname"><em>tpcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct pbuf *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">err_t</td>          <td class="paramname"><span class="paramname"><em>err</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback de recepción TCP que evalúa el código de estado HTTP devuelto por Node-RED. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero al contexto <a class="el" href="structhttp__post__state__t.html" title="http_post_state_t">http_post_state_t</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">tpcb</td><td>Bloque de control de protocolo TCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Búfer de paquete con la respuesta HTTP del servidor. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">err</td><td>Código de error de recepción de lwIP. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de estado lwIP (<code>ERR_OK</code>). </dd></dl>
+
+</div>
+</div>
+<a id="a923c3f38f8037392e35fcc4df054e273" name="a923c3f38f8037392e35fcc4df054e273"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a923c3f38f8037392e35fcc4df054e273">&#9670;&#160;</a></span>resolve_host()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool resolve_host </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>out_ip</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convierte una cadena IP literal o resuelve un nombre de dominio mediante DNS. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">host</td><td>Cadena con la dirección IP o nombre de dominio. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out_ip</td><td>Puntero donde se almacenará la dirección IP resuelta. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si se obtuvo una dirección IP válida dentro del tiempo límite. </dd>
+<dd>
+false Si falló la consulta DNS o expiró <a class="el" href="#a8b9bbbe5a9acb6506ed76b759ed5e9b9" title="DNS_TIMEOUT_MS">DNS_TIMEOUT_MS</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a9165b8ab2e63e1a2184ee2c34d9f81ac" name="a9165b8ab2e63e1a2184ee2c34d9f81ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9165b8ab2e63e1a2184ee2c34d9f81ac">&#9670;&#160;</a></span>save_credentials_safe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void save_credentials_safe </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> *</td>          <td class="paramname"><span class="paramname"><em>creds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Almacena las credenciales Wi-Fi en Flash utilizando <code>flash_safe_execute</code>. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">creds</td><td>Puntero a las credenciales que se desean persistir. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8047b434c2285495c65e31507676d392" name="a8047b434c2285495c65e31507676d392"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8047b434c2285495c65e31507676d392">&#9670;&#160;</a></span>start_captive_portal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void start_captive_portal </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>has_saved_creds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Levanta el modo Punto de Acceso (AP) con servidores DHCP, DNS cautivo y HTTP. </p>
+<p>Bloquea la ejecución hasta que el usuario ingrese nuevas credenciales mediante la interfaz web o hasta que expire <a class="el" href="#a9d472c6376f60d9ce4840cf1154f41f8" title="PORTAL_TIMEOUT_MS">PORTAL_TIMEOUT_MS</a> (si ya existía una red guardada). Al finalizar, guarda las credenciales en Flash si se recibieron y reinicia el sistema.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">has_saved_creds</td><td>Indica si existían credenciales previas para habilitar el timeout. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5c78474ffb0fe543067c1ae161617f3e" name="a5c78474ffb0fe543067c1ae161617f3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c78474ffb0fe543067c1ae161617f3e">&#9670;&#160;</a></span>url_decode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void url_decode </td>
+          <td>(</td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>dst</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>src</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>max_len</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Decodifica una cadena en formato URL-encoded (application/x-www-form-urlencoded). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">dst</td><td>Búfer de destino para la cadena decodificada. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">src</td><td>Cadena de origen codificada. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">max_len</td><td>Tamaño máximo del búfer de destino incluyendo el terminador nulo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaf0f205d8b2257131130e41533d1ad70" name="aaf0f205d8b2257131130e41533d1ad70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf0f205d8b2257131130e41533d1ad70">&#9670;&#160;</a></span>wifi_nodered_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wifi_nodered_init </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>server_host</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>server_port</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>endpoint_path</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa el chip Wi-Fi, conecta con credenciales en Flash o inicia el Portal Cautivo. </p>
+<p>Configura la arquitectura CYW43 y verifica si existen credenciales válidas almacenadas en la memoria Flash. Si las encuentra, intenta conectarse en modo estación (STA). De lo contrario, levanta un punto de acceso (AP) con portal cautivo para su configuración.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">server_host</td><td>Dirección IP o nombre de dominio del servidor Node-RED. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">server_port</td><td>Puerto TCP del servidor Node-RED (por ejemplo, 1880). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">endpoint_path</td><td>Ruta del endpoint HTTP donde se recibirán los datos (por ejemplo, "/meteo"). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si logró conectarse exitosamente a la red Wi-Fi en modo STA. </dd>
+<dd>
+false Si ocurrió un error de inicialización del hardware Wi-Fi. </dd></dl>
+
+</div>
+</div>
+<a id="a83102821d6ca785c0fa663e6683b4d63" name="a83102821d6ca785c0fa663e6683b4d63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83102821d6ca785c0fa663e6683b4d63">&#9670;&#160;</a></span>wifi_nodered_is_connected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wifi_nodered_is_connected </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica si la Raspberry Pi Pico W tiene enlace Wi-Fi activo en modo estación (STA). </p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el módulo CYW43 está inicializado y posee enlace de red e IP activa. </dd>
+<dd>
+false Si el módulo no está inicializado o no hay conexión activa. </dd></dl>
+
+</div>
+</div>
+<a id="ae663a19c68b7fc470908d18a0f75c18a" name="ae663a19c68b7fc470908d18a0f75c18a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae663a19c68b7fc470908d18a0f75c18a">&#9670;&#160;</a></span>wifi_nodered_reset_credentials()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void wifi_nodered_reset_credentials </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Borra las credenciales Wi-Fi almacenadas en Flash y reinicia la Raspberry Pi Pico W. </p>
+<p>Desinicializa el controlador CYW43, borra el sector de memoria Flash asignado a las credenciales de forma segura y fuerza un reinicio por hardware mediante el Watchdog. </p>
+
+</div>
+</div>
+<a id="af2ee4378157e319d1021388442fc846b" name="af2ee4378157e319d1021388442fc846b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2ee4378157e319d1021388442fc846b">&#9670;&#160;</a></span>wifi_nodered_send_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool wifi_nodered_send_json </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>json_payload</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Envía una cadena en formato JSON mediante una petición HTTP POST a Node-RED. </p>
+<p>Comprueba el estado de la conexión Wi-Fi (intentando reconectar si se perdió el enlace), resuelve el host por DNS si es necesario y realiza una transacción TCP/HTTP POST.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">json_payload</td><td>Cadena de texto terminada en nulo con el cuerpo JSON a transmitir. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el servidor respondió con un código de estado HTTP 2xx. </dd>
+<dd>
+false Si falló la conexión, la resolución DNS, el envío TCP o expiró el tiempo de espera. </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="ac9aec167378c071112049d5761c825c3" name="ac9aec167378c071112049d5761c825c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9aec167378c071112049d5761c825c3">&#9670;&#160;</a></span>g_active_creds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> g_active_creds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Credenciales Wi-Fi activas cargadas desde Flash. </p>
+
+</div>
+</div>
+<a id="a0c67721dbe6f791ceb7d8c2c5bad7aa3" name="a0c67721dbe6f791ceb7d8c2c5bad7aa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c67721dbe6f791ceb7d8c2c5bad7aa3">&#9670;&#160;</a></span>g_creds_received</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool g_creds_received = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bandera volátil que señala la recepción de nuevas credenciales desde el portal cautivo. </p>
+
+</div>
+</div>
+<a id="adc661c47dd1f46bba27facf533af601b" name="adc661c47dd1f46bba27facf533af601b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc661c47dd1f46bba27facf533af601b">&#9670;&#160;</a></span>g_cyw43_ready</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool g_cyw43_ready = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica si el subsistema inalámbrico CYW43 ha sido inicializado. </p>
+
+</div>
+</div>
+<a id="a9d5f03801e202d478bffffb9b5af1bed" name="a9d5f03801e202d478bffffb9b5af1bed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d5f03801e202d478bffffb9b5af1bed">&#9670;&#160;</a></span>g_dns_state</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structdns__state__t.html">dns_state_t</a> g_dns_state</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Instancia global del estado de resolución DNS. </p>
+
+</div>
+</div>
+<a id="a1e3b7ebd016a953c967109bdfa5a2bd9" name="a1e3b7ebd016a953c967109bdfa5a2bd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e3b7ebd016a953c967109bdfa5a2bd9">&#9670;&#160;</a></span>g_endpoint_path</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char g_endpoint_path[128]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ruta URL del endpoint HTTP en Node-RED. </p>
+
+</div>
+</div>
+<a id="a10ff7fa829e17fbf322faa5ffb6b6a90" name="a10ff7fa829e17fbf322faa5ffb6b6a90"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10ff7fa829e17fbf322faa5ffb6b6a90">&#9670;&#160;</a></span>g_has_active_creds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool g_has_active_creds = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Indica si existen credenciales válidas cargadas en g_active_creds. </p>
+
+</div>
+</div>
+<a id="a43d7e683eeca6c5444278213aa667f1b" name="a43d7e683eeca6c5444278213aa667f1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43d7e683eeca6c5444278213aa667f1b">&#9670;&#160;</a></span>g_pending_creds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structwifi__creds__t.html">wifi_creds_t</a> g_pending_creds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Credenciales temporales recibidas del formulario web antes de escribirse en Flash. </p>
+
+</div>
+</div>
+<a id="a4963f9ce32de88271741c46eb3f1f910" name="a4963f9ce32de88271741c46eb3f1f910"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4963f9ce32de88271741c46eb3f1f910">&#9670;&#160;</a></span>g_server_host</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char g_server_host[128]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Host o dirección IP del servidor Node-RED destino. </p>
+
+</div>
+</div>
+<a id="a22f042e41768c6c94f338e26af1855d5" name="a22f042e41768c6c94f338e26af1855d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22f042e41768c6c94f338e26af1855d5">&#9670;&#160;</a></span>g_server_port</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int g_server_port = 1880</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Puerto TCP del servidor Node-RED destino. </p>
+
+</div>
+</div>
+<a id="ae8cd6dae80089b381c1a737e65863af2" name="ae8cd6dae80089b381c1a737e65863af2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8cd6dae80089b381c1a737e65863af2">&#9670;&#160;</a></span>PORTAL_HTML</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char PORTAL_HTML[]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                          =</div>
+<div class="line"><span class="stringliteral">&quot;HTTP/1.1 200 OK\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Content-Type: text/html; charset=utf-8\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Connection: close\r\n\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta name=&#39;viewport&#39; content=&#39;width=device-width,initial-scale=1&#39;&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;title&gt;Configurar Pico W&lt;/title&gt;&lt;/head&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;body style=&#39;font-family:sans-serif;max-width:400px;margin:40px auto;padding:20px;&#39;&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;h2&gt;Configurar Wi-Fi&lt;/h2&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;form method=&#39;POST&#39; action=&#39;/save&#39;&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;label&gt;Nombre de Red (SSID):&lt;/label&gt;&lt;br&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;input type=&#39;text&#39; name=&#39;ssid&#39; maxlength=&#39;63&#39; style=&#39;width:100%;padding:8px;margin:8px 0;box-sizing:border-box;&#39; required&gt;&lt;br&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;label&gt;Contraseña (dejar vacía si es abierta):&lt;/label&gt;&lt;br&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;input type=&#39;password&#39; name=&#39;pass&#39; maxlength=&#39;63&#39; style=&#39;width:100%;padding:8px;margin:8px 0;box-sizing:border-box;&#39;&gt;&lt;br&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;button type=&#39;submit&#39; style=&#39;width:100%;padding:10px;background:#007bff;color:white;border:none;margin-top:10px;&#39;&gt;Guardar y Conectar&lt;/button&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;/form&gt;&lt;/body&gt;&lt;/html&gt;&quot;</span></div>
+</div><!-- fragment -->
+<p>Respuesta HTTP 200 con la página HTML del formulario de configuración Wi-Fi. </p>
+
+</div>
+</div>
+<a id="adfa565bebf37202e4c20315122b46f0e" name="adfa565bebf37202e4c20315122b46f0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfa565bebf37202e4c20315122b46f0e">&#9670;&#160;</a></span>REDIRECT_HTTP</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char REDIRECT_HTTP[]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                            =</div>
+<div class="line"><span class="stringliteral">&quot;HTTP/1.1 302 Found\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Location: http://192.168.4.1/\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Content-Length: 0\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Connection: close\r\n\r\n&quot;</span></div>
+</div><!-- fragment -->
+<p>Respuesta HTTP 302 para redirigir las sondas de portal cautivo hacia 192.168.4.1. </p>
+
+</div>
+</div>
+<a id="a96bddca15391dd206c8d1ded0846b502" name="a96bddca15391dd206c8d1ded0846b502"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96bddca15391dd206c8d1ded0846b502">&#9670;&#160;</a></span>SAVED_HTML</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char SAVED_HTML[]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Valor inicial:</b><div class="fragment"><div class="line">                         =</div>
+<div class="line"><span class="stringliteral">&quot;HTTP/1.1 200 OK\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Content-Type: text/html; charset=utf-8\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;Connection: close\r\n\r\n&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body style=&#39;font-family:sans-serif;text-align:center;margin-top:50px;&#39;&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;h2&gt;¡Datos guardados!&lt;/h2&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;p&gt;La Pico W se está reiniciando para conectarse a tu red...&lt;/p&gt;&quot;</span></div>
+<div class="line"><span class="stringliteral">&quot;&lt;/body&gt;&lt;/html&gt;&quot;</span></div>
+</div><!-- fragment -->
+<p>Respuesta HTTP 200 de confirmación tras guardar las credenciales Wi-Fi. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_70f20ecf11358dff00a0daf546d3147e.html">storage</a></li><li class="navelem"><a href="wifi__nodered_8c.html">wifi_nodered.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

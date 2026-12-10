@@ -1,0 +1,336 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo storage/logger_sd.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('logger__sd_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo logger_sd.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del registrador de datos en formato CSV sobre FatFs y soporte de reloj FAT.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="logger__sd_8h_source.html">logger_sd.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="ff_8h_source.html">ff.h</a>&quot;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:ac275e9c3431712bace63d74be0112b2a" id="r_ac275e9c3431712bace63d74be0112b2a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac275e9c3431712bace63d74be0112b2a">ARCHIVO_CSV</a>&#160;&#160;&#160;&quot;datos.csv&quot;</td></tr>
+<tr class="memdesc:ac275e9c3431712bace63d74be0112b2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre del archivo CSV donde se almacenan los registros meteorológicos.  <br /></td></tr>
+<tr class="memitem:ac000a0ef8abcf0e81d7237b75f1f68dc" id="r_ac000a0ef8abcf0e81d7237b75f1f68dc"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac000a0ef8abcf0e81d7237b75f1f68dc">ENCABEZADO</a></td></tr>
+<tr class="memdesc:ac000a0ef8abcf0e81d7237b75f1f68dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Línea de encabezados de columna escrita al crear un archivo CSV nuevo.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a94432ccf350db50e765d527a134bea0a" id="r_a94432ccf350db50e765d527a134bea0a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a94432ccf350db50e765d527a134bea0a">logger_sd_init</a> (void)</td></tr>
+<tr class="memdesc:a94432ccf350db50e765d527a134bea0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Monta el sistema de archivos FatFs en la tarjeta microSD y prepara el archivo CSV.  <br /></td></tr>
+<tr class="memitem:a51bfb0e083d81b7c8711d2912d86c7d8" id="r_a51bfb0e083d81b7c8711d2912d86c7d8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a51bfb0e083d81b7c8711d2912d86c7d8">logger_sd_guardar</a> (const <a class="el" href="structregistro__meteo__t.html">registro_meteo_t</a> *r)</td></tr>
+<tr class="memdesc:a51bfb0e083d81b7c8711d2912d86c7d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formatea y guarda un registro meteorológico como una nueva fila en el archivo CSV.  <br /></td></tr>
+<tr class="memitem:af58b536abfd30f77213f4ecaf2ac52f5" id="r_af58b536abfd30f77213f4ecaf2ac52f5"><td class="memItemLeft"><a class="el" href="ff_8h.html#ad342ac907eb044443153a22f964bf0af">DWORD</a>&#160;</td><td class="memItemRight"><a class="el" href="#af58b536abfd30f77213f4ecaf2ac52f5">get_fattime</a> (void)</td></tr>
+<tr class="memdesc:af58b536abfd30f77213f4ecaf2ac52f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Proporciona la fecha y hora actual empaquetada en formato DOS/FAT para FatFs.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a3a9793cb5256318167ec4ef4c4f0e851" id="r_a3a9793cb5256318167ec4ef4c4f0e851"><td class="memItemLeft">static <a class="el" href="struct_f_a_t_f_s.html">FATFS</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3a9793cb5256318167ec4ef4c4f0e851">g_fs</a></td></tr>
+<tr class="memdesc:a3a9793cb5256318167ec4ef4c4f0e851"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instancia global del objeto de sistema de archivos FatFs.  <br /></td></tr>
+<tr class="memitem:a504406f2618a5b9e1d4853948d0f334b" id="r_a504406f2618a5b9e1d4853948d0f334b"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a504406f2618a5b9e1d4853948d0f334b">g_sd_montada</a> = false</td></tr>
+<tr class="memdesc:a504406f2618a5b9e1d4853948d0f334b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bandera que indica si la unidad microSD se encuentra montada correctamente.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del registrador de datos en formato CSV sobre FatFs y soporte de reloj FAT. </p>
+<p>Gestiona el montaje de la partición FAT en la microSD, el formateo de registros meteorológicos hacia <code>datos.csv</code> y provee el hook <code><a class="el" href="#af58b536abfd30f77213f4ecaf2ac52f5" title="Proporciona la fecha y hora actual empaquetada en formato DOS/FAT para FatFs.">get_fattime()</a></code> requerido por la librería FatFs para estampar fechas reales desde el RTC DS3231 en los metadatos de los archivos.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="ac275e9c3431712bace63d74be0112b2a" name="ac275e9c3431712bace63d74be0112b2a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac275e9c3431712bace63d74be0112b2a">&#9670;&#160;</a></span>ARCHIVO_CSV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ARCHIVO_CSV&#160;&#160;&#160;&quot;datos.csv&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nombre del archivo CSV donde se almacenan los registros meteorológicos. </p>
+
+</div>
+</div>
+<a id="ac000a0ef8abcf0e81d7237b75f1f68dc" name="ac000a0ef8abcf0e81d7237b75f1f68dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac000a0ef8abcf0e81d7237b75f1f68dc">&#9670;&#160;</a></span>ENCABEZADO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ENCABEZADO</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valor:</b><div class="fragment"><div class="line"><span class="stringliteral">&quot;fecha,uv,lluvia_pct,viento_ms,rafaga_ms,beaufort,&quot;</span> \</div>
+<div class="line"><span class="stringliteral">&quot;dir_deg,dir_cardinal,temp_c,hum_pct,pres_hpa\r\n&quot;</span></div>
+</div><!-- fragment -->
+<p>Línea de encabezados de columna escrita al crear un archivo CSV nuevo. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="af58b536abfd30f77213f4ecaf2ac52f5" name="af58b536abfd30f77213f4ecaf2ac52f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af58b536abfd30f77213f4ecaf2ac52f5">&#9670;&#160;</a></span>get_fattime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="ff_8h.html#ad342ac907eb044443153a22f964bf0af">DWORD</a> get_fattime </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Proporciona la fecha y hora actual empaquetada en formato DOS/FAT para FatFs. </p>
+<p>Función de enlace (hook) invocada automáticamente por FatFs cada vez que se crea o modifica un archivo en la tarjeta microSD. Consulta el RTC DS3231 y, en caso de fallo o año inválido, retorna una marca de tiempo de respaldo correspondiente al 1 de enero de 2025.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>Marca de tiempo de 32 bits en formato estándar FAT (bits 31:25 año desde 1980, bits 24:21 mes, bits 20:16 día, bits 15:11 hora, bits 10:5 minutos, bits 4:0 segundos/2). </dd></dl>
+
+</div>
+</div>
+<a id="a51bfb0e083d81b7c8711d2912d86c7d8" name="a51bfb0e083d81b7c8711d2912d86c7d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51bfb0e083d81b7c8711d2912d86c7d8">&#9670;&#160;</a></span>logger_sd_guardar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logger_sd_guardar </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structregistro__meteo__t.html">registro_meteo_t</a> *</td>          <td class="paramname"><span class="paramname"><em>r</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Formatea y guarda un registro meteorológico como una nueva fila en el archivo CSV. </p>
+<p>Construye una línea CSV con los datos disponibles (dejando campos vacíos si algún sensor reportó fallo mediante su bandera <code>_ok</code>), la añade al final de <code>datos.csv</code> y cierra el archivo para garantizar el vaciado de caché en la tabla FAT.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">r</td><td>Puntero constante a la estructura <a class="el" href="structregistro__meteo__t.html" title="registro_meteo_t">registro_meteo_t</a> con los datos a registrar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la línea se formateó, escribió y cerró correctamente en la tarjeta SD. </dd>
+<dd>
+false Si la SD no está montada, <code class="param">r</code> es NULL o ocurrió un error de escritura FatFs. </dd></dl>
+
+</div>
+</div>
+<a id="a94432ccf350db50e765d527a134bea0a" name="a94432ccf350db50e765d527a134bea0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94432ccf350db50e765d527a134bea0a">&#9670;&#160;</a></span>logger_sd_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool logger_sd_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Monta el sistema de archivos FatFs en la tarjeta microSD y prepara el archivo CSV. </p>
+<p>Realiza el montaje inmediato de la unidad lógica, abre o crea el archivo <code>datos.csv</code> en modo escritura al final y escribe la fila de encabezados si el archivo está vacío.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el sistema de archivos se montó y el archivo CSV quedó listo para escribir. </dd>
+<dd>
+false Si falló el montaje de la tarjeta SD o la apertura/escritura inicial del archivo. </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a3a9793cb5256318167ec4ef4c4f0e851" name="a3a9793cb5256318167ec4ef4c4f0e851"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a9793cb5256318167ec4ef4c4f0e851">&#9670;&#160;</a></span>g_fs</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_f_a_t_f_s.html">FATFS</a> g_fs</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Instancia global del objeto de sistema de archivos FatFs. </p>
+
+</div>
+</div>
+<a id="a504406f2618a5b9e1d4853948d0f334b" name="a504406f2618a5b9e1d4853948d0f334b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a504406f2618a5b9e1d4853948d0f334b">&#9670;&#160;</a></span>g_sd_montada</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool g_sd_montada = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bandera que indica si la unidad microSD se encuentra montada correctamente. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_70f20ecf11358dff00a0daf546d3147e.html">storage</a></li><li class="navelem"><a href="logger__sd_8c.html">logger_sd.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

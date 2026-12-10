@@ -1,0 +1,498 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo drivers/I2C_driver.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_i2_c__driver_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo I2C_driver.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Driver maestro I2C no bloqueante (polling + IRQs) para i2c0 e i2c1 en RP2040.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;hardware/i2c.h&quot;</code><br />
+</div>
+<p><a href="_i2_c__driver_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:i2c_5Fdrv_5Fstats_5Ft" id="r_i2c_5Fdrv_5Fstats_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structi2c__drv__stats__t.html">i2c_drv_stats_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Métricas de diagnóstico e instrumentación por bus I2C.  <a href="structi2c__drv__stats__t.html#details">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+typedefs</h2></td></tr>
+<tr class="memitem:ac1a52f01be543f7441c75e34bbc986af" id="r_ac1a52f01be543f7441c75e34bbc986af"><td class="memItemLeft">typedef void(*)&#160;</td><td class="memItemRight"><a class="el" href="#ac1a52f01be543f7441c75e34bbc986af">i2c_drv_cb_t</a>(<a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> status)</td></tr>
+<tr class="memdesc:ac1a52f01be543f7441c75e34bbc986af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback invocado desde la ISR al finalizar una transferencia.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:aaf348d38756088ce2db1e6d33347aa17" id="r_aaf348d38756088ce2db1e6d33347aa17"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> { <a class="el" href="#aaf348d38756088ce2db1e6d33347aa17a8e956a49e1d28fb951d957b910f66469">I2C_DRV_OK</a> = 0
+, <a class="el" href="#aaf348d38756088ce2db1e6d33347aa17a25844abbf7582c23bf893df9817e2329">I2C_DRV_BUSY</a>
+, <a class="el" href="#aaf348d38756088ce2db1e6d33347aa17ac26aba47080ac8e8ffad8504667dc0e0">I2C_DRV_INVALID</a>
+, <a class="el" href="#aaf348d38756088ce2db1e6d33347aa17a25fcc1318f6bd909236b833af1081d3d">I2C_DRV_ERROR</a>
+ }</td></tr>
+<tr class="memdesc:aaf348d38756088ce2db1e6d33347aa17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Códigos de estado retornados por las operaciones del driver I2C.  <a href="#aaf348d38756088ce2db1e6d33347aa17">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a44677befce638c0f145080c6bf5e6eb0" id="r_a44677befce638c0f145080c6bf5e6eb0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a44677befce638c0f145080c6bf5e6eb0">i2c_drv_init</a> (i2c_inst_t *i2c, uint sda_pin, uint scl_pin, uint32_t baud_hz)</td></tr>
+<tr class="memdesc:a44677befce638c0f145080c6bf5e6eb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa un bus I2C físico (i2c0 o i2c1), sus pines GPIO y su interrupción.  <br /></td></tr>
+<tr class="memitem:a1173ddbdb3d1887ab281c422be9cd774" id="r_a1173ddbdb3d1887ab281c422be9cd774"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1173ddbdb3d1887ab281c422be9cd774">i2c_drv_is_busy</a> (i2c_inst_t *i2c)</td></tr>
+<tr class="memdesc:a1173ddbdb3d1887ab281c422be9cd774"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta si el bus especificado tiene una transacción en curso.  <br /></td></tr>
+<tr class="memitem:aa721de4fc5f1461f66ad9e250aa36ac0" id="r_aa721de4fc5f1461f66ad9e250aa36ac0"><td class="memItemLeft"><a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa721de4fc5f1461f66ad9e250aa36ac0">i2c_drv_write</a> (i2c_inst_t *i2c, uint8_t addr, const uint8_t *tx_buf, size_t len, <a class="el" href="#ac1a52f01be543f7441c75e34bbc986af">i2c_drv_cb_t</a> cb)</td></tr>
+<tr class="memdesc:aa721de4fc5f1461f66ad9e250aa36ac0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia de forma no bloqueante una escritura I2C de longitud arbitraria.  <br /></td></tr>
+<tr class="memitem:a339a0a68fb7c1bdc5ec4724d080cdb9b" id="r_a339a0a68fb7c1bdc5ec4724d080cdb9b"><td class="memItemLeft"><a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a339a0a68fb7c1bdc5ec4724d080cdb9b">i2c_drv_read_reg</a> (i2c_inst_t *i2c, uint8_t addr, uint8_t reg, uint8_t *rx_buf, uint8_t len, <a class="el" href="#ac1a52f01be543f7441c75e34bbc986af">i2c_drv_cb_t</a> cb)</td></tr>
+<tr class="memdesc:a339a0a68fb7c1bdc5ec4724d080cdb9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia de forma no bloqueante la lectura de 1 a 15 bytes desde un registro con Repeated START.  <br /></td></tr>
+<tr class="memitem:a66066c233a14ce747ffa74f8b051cfe7" id="r_a66066c233a14ce747ffa74f8b051cfe7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a66066c233a14ce747ffa74f8b051cfe7">i2c_drv_get_stats</a> (i2c_inst_t *i2c, <a class="el" href="structi2c__drv__stats__t.html">i2c_drv_stats_t</a> *out)</td></tr>
+<tr class="memdesc:a66066c233a14ce747ffa74f8b051cfe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene una copia atómica de las estadísticas de diagnóstico del bus.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Driver maestro I2C no bloqueante (polling + IRQs) para i2c0 e i2c1 en RP2040. </p>
+<p>Define los códigos de estado de transferencia, estructuras de diagnóstico e instrumentación por bus, el tipo de callback de finalización en contexto de interrupción y la API pública para inicializar buses I2C y ejecutar escrituras/lecturas no bloqueantes mediante las FIFOs de hardware del RP2040.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Documentación de «typedef»</h2>
+<a id="ac1a52f01be543f7441c75e34bbc986af" name="ac1a52f01be543f7441c75e34bbc986af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1a52f01be543f7441c75e34bbc986af">&#9670;&#160;</a></span>i2c_drv_cb_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef void(*) i2c_drv_cb_t(<a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> status)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Callback invocado desde la ISR al finalizar una transferencia. </p>
+<dl class="section warning"><dt>Atención</dt><dd>Se ejecuta en contexto de interrupción: mantenerlo estrictamente acotado (levantar banderas o guardar muestras), sin cálculos pesados ni esperas activas.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">status</td><td>Resultado final de la transacción (I2C_DRV_OK o I2C_DRV_ERROR). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Documentación de enumeraciones</h2>
+<a id="aaf348d38756088ce2db1e6d33347aa17" name="aaf348d38756088ce2db1e6d33347aa17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf348d38756088ce2db1e6d33347aa17">&#9670;&#160;</a></span>i2c_drv_status_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Códigos de estado retornados por las operaciones del driver I2C. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="aaf348d38756088ce2db1e6d33347aa17a8e956a49e1d28fb951d957b910f66469" name="aaf348d38756088ce2db1e6d33347aa17a8e956a49e1d28fb951d957b910f66469"></a>I2C_DRV_OK&#160;</td><td class="fielddoc"><p>Operación aceptada o finalizada correctamente. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaf348d38756088ce2db1e6d33347aa17a25844abbf7582c23bf893df9817e2329" name="aaf348d38756088ce2db1e6d33347aa17a25844abbf7582c23bf893df9817e2329"></a>I2C_DRV_BUSY&#160;</td><td class="fielddoc"><p>Bus ocupado atendiendo otra transferencia. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaf348d38756088ce2db1e6d33347aa17ac26aba47080ac8e8ffad8504667dc0e0" name="aaf348d38756088ce2db1e6d33347aa17ac26aba47080ac8e8ffad8504667dc0e0"></a>I2C_DRV_INVALID&#160;</td><td class="fielddoc"><p>Parámetro inválido, puntero nulo o bus no inicializado. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aaf348d38756088ce2db1e6d33347aa17a25fcc1318f6bd909236b833af1081d3d" name="aaf348d38756088ce2db1e6d33347aa17a25fcc1318f6bd909236b833af1081d3d"></a>I2C_DRV_ERROR&#160;</td><td class="fielddoc"><p>Error de hardware en el bus (NACK / TX_ABRT / lectura incompleta). </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a66066c233a14ce747ffa74f8b051cfe7" name="a66066c233a14ce747ffa74f8b051cfe7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66066c233a14ce747ffa74f8b051cfe7">&#9670;&#160;</a></span>i2c_drv_get_stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void i2c_drv_get_stats </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *</td>          <td class="paramname"><span class="paramname"><em>i2c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structi2c__drv__stats__t.html">i2c_drv_stats_t</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene una copia atómica de las estadísticas de diagnóstico del bus. </p>
+<p>Obtiene una copia coherente de las métricas de diagnóstico del bus.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Puntero a la estructura donde se copiarán las métricas.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Obtiene una copia atómica de las estadísticas de diagnóstico del bus.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Estructura destino donde se copian las estadísticas. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a44677befce638c0f145080c6bf5e6eb0" name="a44677befce638c0f145080c6bf5e6eb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44677befce638c0f145080c6bf5e6eb0">&#9670;&#160;</a></span>i2c_drv_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool i2c_drv_init </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *</td>          <td class="paramname"><span class="paramname"><em>i2c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>sda_pin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>scl_pin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>baud_hz</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa un bus I2C físico (i2c0 o i2c1), sus pines GPIO y su interrupción. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sda_pin</td><td>Número de GPIO para la línea SDA. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">scl_pin</td><td>Número de GPIO para la línea SCL. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">baud_hz</td><td>Frecuencia del reloj I2C en Hz (ej. 400000). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el bus se inicializó correctamente; false si algún parámetro es inválido.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sda_pin</td><td>Número de GPIO para SDA. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">scl_pin</td><td>Número de GPIO para SCL. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">baud_hz</td><td>Frecuencia del reloj I2C en Hz (ej. 400000). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si se inicializó correctamente; false si los argumentos son inválidos. </dd></dl>
+
+</div>
+</div>
+<a id="a1173ddbdb3d1887ab281c422be9cd774" name="a1173ddbdb3d1887ab281c422be9cd774"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1173ddbdb3d1887ab281c422be9cd774">&#9670;&#160;</a></span>i2c_drv_is_busy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool i2c_drv_is_busy </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *</td>          <td class="paramname"><span class="paramname"><em>i2c</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta si el bus especificado tiene una transacción en curso. </p>
+<p>Consulta si el bus especificado tiene una transferencia activa.</p>
+<dl class="section note"><dt>Nota</dt><dd>Útil para verificar inactividad del bus antes de encadenar envíos o entrar en bajo consumo.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el bus está ocupado; false si está libre o no inicializado.</dd></dl>
+<p>Consulta si el bus especificado tiene una transacción en curso.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true si el bus está ocupado; false si está libre o no inicializado. </dd></dl>
+
+</div>
+</div>
+<a id="a339a0a68fb7c1bdc5ec4724d080cdb9b" name="a339a0a68fb7c1bdc5ec4724d080cdb9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a339a0a68fb7c1bdc5ec4724d080cdb9b">&#9670;&#160;</a></span>i2c_drv_read_reg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> i2c_drv_read_reg </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *</td>          <td class="paramname"><span class="paramname"><em>i2c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>addr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>rx_buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ac1a52f01be543f7441c75e34bbc986af">i2c_drv_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicia de forma no bloqueante la lectura de 1 a 15 bytes desde un registro con Repeated START. </p>
+<dl class="section note"><dt>Nota</dt><dd>El buffer <code class="param">rx_buf</code> debe permanecer válido en memoria hasta que se invoque <code class="param">cb</code>.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">addr</td><td>Dirección esclava de 7 bits. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Dirección del primer registro interno a leer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">rx_buf</td><td>Buffer persistente donde la ISR depositará los bytes leídos. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Cantidad de bytes a leer (rango válido: 1 a 15). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cb</td><td>Callback opcional invocado al terminar (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>I2C_DRV_OK si se lanzó; I2C_DRV_BUSY si estaba ocupado; I2C_DRV_INVALID si hay error de argumentos.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">addr</td><td>Dirección esclava de 7 bits. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Dirección del registro inicial a leer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">rx_buf</td><td>Buffer persistente de destino. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Número de bytes a leer (1 a 15). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cb</td><td>Callback opcional al concluir (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>I2C_DRV_OK si arrancó; I2C_DRV_BUSY si estaba ocupado; I2C_DRV_INVALID si hay error de argumentos. </dd></dl>
+
+</div>
+</div>
+<a id="aa721de4fc5f1461f66ad9e250aa36ac0" name="aa721de4fc5f1461f66ad9e250aa36ac0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa721de4fc5f1461f66ad9e250aa36ac0">&#9670;&#160;</a></span>i2c_drv_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> i2c_drv_write </td>
+          <td>(</td>
+          <td class="paramtype">i2c_inst_t *</td>          <td class="paramname"><span class="paramname"><em>i2c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>addr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>tx_buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#ac1a52f01be543f7441c75e34bbc986af">i2c_drv_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicia de forma no bloqueante una escritura I2C de longitud arbitraria. </p>
+<dl class="section note"><dt>Nota</dt><dd>Sirve tanto para configurar registros ({reg, val}) como para enviar framebuffers de pantalla ({0x40, pixel_0, ...}). El buffer <code class="param">tx_buf</code> debe permanecer válido en memoria hasta que se invoque <code class="param">cb</code>.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">addr</td><td>Dirección esclava de 7 bits. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tx_buf</td><td>Puntero al buffer persistente de datos a transmitir. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Cantidad de bytes a enviar (&gt; 0). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cb</td><td>Callback opcional invocado al terminar (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>I2C_DRV_OK si se lanzó; I2C_DRV_BUSY si estaba ocupado; I2C_DRV_INVALID si hay error de argumentos.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia de hardware (i2c0 o i2c1). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">addr</td><td>Dirección esclava de 7 bits. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tx_buf</td><td>Puntero al buffer persistente de datos a transmitir. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Cantidad de bytes a enviar (&gt; 0). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cb</td><td>Callback opcional al concluir (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>I2C_DRV_OK si arrancó; I2C_DRV_BUSY si estaba ocupado; I2C_DRV_INVALID si hay error de argumentos. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="_i2_c__driver_8h.html">I2C_driver.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

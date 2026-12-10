@@ -1,0 +1,277 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo devices/modulo_MH_RD.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('modulo___m_h___r_d_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo modulo_MH_RD.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interfaz del controlador de lectura para el sensor analógico de lluvia/humedad superficial MH-RD.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+</div>
+<p><a href="modulo___m_h___r_d_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a9ff53b6544e89e5223df6801b5dc228c" id="r_a9ff53b6544e89e5223df6801b5dc228c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9ff53b6544e89e5223df6801b5dc228c">LLUVIA_GPIO</a>&#160;&#160;&#160;27</td></tr>
+<tr class="memdesc:a9ff53b6544e89e5223df6801b5dc228c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pin GPIO de la Raspberry Pi Pico W conectado a la salida analógica (AO) del módulo MH-RD (GP27 = ADC1).  <br /></td></tr>
+<tr class="memitem:a6578bd138029f26a7eed54d78176a4ed" id="r_a6578bd138029f26a7eed54d78176a4ed"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6578bd138029f26a7eed54d78176a4ed">LLUVIA_CANAL</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a6578bd138029f26a7eed54d78176a4ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canal ADC correspondiente al pin <a class="el" href="#a9ff53b6544e89e5223df6801b5dc228c" title="LLUVIA_GPIO">LLUVIA_GPIO</a> (canal = GPIO - 26).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a1da07aa05a28f2bc2266aa61d8b970cc" id="r_a1da07aa05a28f2bc2266aa61d8b970cc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1da07aa05a28f2bc2266aa61d8b970cc">lluvia_init</a> (void)</td></tr>
+<tr class="memdesc:a1da07aa05a28f2bc2266aa61d8b970cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura el pin GPIO asignado al sensor de lluvia MH-RD en modo entrada analógica (ADC).  <br /></td></tr>
+<tr class="memitem:ad37eb714ee3b2b29ac4519f8b5ed6610" id="r_ad37eb714ee3b2b29ac4519f8b5ed6610"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#ad37eb714ee3b2b29ac4519f8b5ed6610">lluvia_leer_voltaje</a> (uint16_t muestras)</td></tr>
+<tr class="memdesc:ad37eb714ee3b2b29ac4519f8b5ed6610"><td class="mdescLeft">&#160;</td><td class="mdescRight">Realiza un promedio de lecturas del ADC y devuelve la tensión medida en voltios.  <br /></td></tr>
+<tr class="memitem:a459215e4adaffa4c64e68e1e4a7c6707" id="r_a459215e4adaffa4c64e68e1e4a7c6707"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a459215e4adaffa4c64e68e1e4a7c6707">lluvia_leer_porcentaje</a> (uint16_t muestras)</td></tr>
+<tr class="memdesc:a459215e4adaffa4c64e68e1e4a7c6707"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula el porcentaje estimado de intensidad de lluvia o humedad en la superficie del sensor.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Interfaz del controlador de lectura para el sensor analógico de lluvia/humedad superficial MH-RD. </p>
+<p>Define el pin GPIO y el canal ADC asignados en la Raspberry Pi Pico W, junto con las funciones públicas para inicializar la entrada analógica, medir la tensión de salida de la placa detectora y calcular el porcentaje estimado de presencia de lluvia o humedad.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a6578bd138029f26a7eed54d78176a4ed" name="a6578bd138029f26a7eed54d78176a4ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6578bd138029f26a7eed54d78176a4ed">&#9670;&#160;</a></span>LLUVIA_CANAL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LLUVIA_CANAL&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Canal ADC correspondiente al pin <a class="el" href="#a9ff53b6544e89e5223df6801b5dc228c" title="LLUVIA_GPIO">LLUVIA_GPIO</a> (canal = GPIO - 26). </p>
+
+</div>
+</div>
+<a id="a9ff53b6544e89e5223df6801b5dc228c" name="a9ff53b6544e89e5223df6801b5dc228c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ff53b6544e89e5223df6801b5dc228c">&#9670;&#160;</a></span>LLUVIA_GPIO</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define LLUVIA_GPIO&#160;&#160;&#160;27</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pin GPIO de la Raspberry Pi Pico W conectado a la salida analógica (AO) del módulo MH-RD (GP27 = ADC1). </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a1da07aa05a28f2bc2266aa61d8b970cc" name="a1da07aa05a28f2bc2266aa61d8b970cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1da07aa05a28f2bc2266aa61d8b970cc">&#9670;&#160;</a></span>lluvia_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lluvia_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Configura el pin GPIO asignado al sensor de lluvia MH-RD en modo entrada analógica (ADC). </p>
+<dl class="section note"><dt>Nota</dt><dd>El periférico ADC global (<code>adc_init()</code>) debe haberse inicializado previamente. </dd></dl>
+
+</div>
+</div>
+<a id="a459215e4adaffa4c64e68e1e4a7c6707" name="a459215e4adaffa4c64e68e1e4a7c6707"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a459215e4adaffa4c64e68e1e4a7c6707">&#9670;&#160;</a></span>lluvia_leer_porcentaje()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float lluvia_leer_porcentaje </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>muestras</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula el porcentaje estimado de intensidad de lluvia o humedad en la superficie del sensor. </p>
+<p>Dado que el módulo MH-RD entrega un voltaje cercano a <code>VREF</code> cuando la placa está seca y disminuye hacia 0 V al aumentar la conductividad por gotas de agua, la función invierte y normaliza la lectura en el rango acotado de 0 % (completamente seco) a 100 % (totalmente mojado).</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">muestras</td><td>Cantidad de conversiones consecutivas del ADC a promediar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Porcentaje de humedad/lluvia comprendido entre <code>0.0f</code> y <code>100.0f</code>. </dd></dl>
+
+</div>
+</div>
+<a id="ad37eb714ee3b2b29ac4519f8b5ed6610" name="ad37eb714ee3b2b29ac4519f8b5ed6610"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad37eb714ee3b2b29ac4519f8b5ed6610">&#9670;&#160;</a></span>lluvia_leer_voltaje()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float lluvia_leer_voltaje </td>
+          <td>(</td>
+          <td class="paramtype">uint16_t</td>          <td class="paramname"><span class="paramname"><em>muestras</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Realiza un promedio de lecturas del ADC y devuelve la tensión medida en voltios. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">muestras</td><td>Cantidad de conversiones consecutivas del ADC a promediar. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Voltaje analógico promedio en la salida AO del sensor, expresado en voltios (V). </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_07b86ffc266b39efa5bbdc0e9fdb330a.html">devices</a></li><li class="navelem"><a href="modulo___m_h___r_d_8h.html">modulo_MH_RD.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

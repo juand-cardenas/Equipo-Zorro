@@ -1,0 +1,661 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo drivers/SPI_driver.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_s_p_i__driver_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo SPI_driver.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del driver maestro SPI no bloqueante dirigido por interrupciones para RP2040.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="_s_p_i__driver_8h_source.html">SPI_driver.h</a>&quot;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;hardware/irq.h&quot;</code><br />
+<code>#include &quot;hardware/regs/spi.h&quot;</code><br />
+<code>#include &quot;hardware/structs/spi.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &quot;hardware/timer.h&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:spi_5Fdrv_5Fbus_5Ft" id="r_spi_5Fdrv_5Fbus_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descriptor interno de estado para un controlador SPI físico (<code>spi0</code> o <code>spi1</code>).  <a href="structspi__drv__bus__t.html#details">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a87fe5deca32ee2870ad9ad17aff00d81" id="r_a87fe5deca32ee2870ad9ad17aff00d81"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a87fe5deca32ee2870ad9ad17aff00d81">SPI_FIFO_DEPTH</a>&#160;&#160;&#160;8u</td></tr>
+<tr class="memdesc:a87fe5deca32ee2870ad9ad17aff00d81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Profundidad física (en tramas de 8 bits) de las FIFOs TX y RX del periférico SPI del RP2040.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:aa6f14c619eceb4d06c2feaf2f5eea20c" id="r_aa6f14c619eceb4d06c2feaf2f5eea20c"><td class="memItemLeft">static <a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aa6f14c619eceb4d06c2feaf2f5eea20c">get_bus</a> (spi_inst_t *spi)</td></tr>
+<tr class="memdesc:aa6f14c619eceb4d06c2feaf2f5eea20c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valida la instancia SPI y devuelve su descriptor interno si está inicializado.  <br /></td></tr>
+<tr class="memitem:aab10599f75b1666b4072cfab243fb301" id="r_aab10599f75b1666b4072cfab243fb301"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aab10599f75b1666b4072cfab243fb301">flush_rx_fifo</a> (spi_hw_t *hw)</td></tr>
+<tr class="memdesc:aab10599f75b1666b4072cfab243fb301"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vacía y descarta cualquier byte residual presente en la FIFO de recepción.  <br /></td></tr>
+<tr class="memitem:a6a2fa04530e214554048267819d3d7dd" id="r_a6a2fa04530e214554048267819d3d7dd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a6a2fa04530e214554048267819d3d7dd">pump_tx_fifo</a> (<a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *b)</td></tr>
+<tr class="memdesc:a6a2fa04530e214554048267819d3d7dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Alimenta la FIFO de transmisión manteniendo como máximo <a class="el" href="#a87fe5deca32ee2870ad9ad17aff00d81" title="SPI_FIFO_DEPTH">SPI_FIFO_DEPTH</a> bytes en vuelo.  <br /></td></tr>
+<tr class="memitem:ad5ea4ff7a049db87f899f3f318a39178" id="r_ad5ea4ff7a049db87f899f3f318a39178"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad5ea4ff7a049db87f899f3f318a39178">finish_txn</a> (<a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *b, <a class="el" href="_s_p_i__driver_8h.html#aaa837ee3e1119a20cbba28e8dee878b5">spi_drv_status_t</a> st)</td></tr>
+<tr class="memdesc:ad5ea4ff7a049db87f899f3f318a39178"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finaliza la transacción actual, deshabilita interrupciones, libera CS e invoca el callback.  <br /></td></tr>
+<tr class="memitem:a7f61584d7876685ee0675a3a2679ec37" id="r_a7f61584d7876685ee0675a3a2679ec37"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a7f61584d7876685ee0675a3a2679ec37">spi_isr_common</a> (<a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *b)</td></tr>
+<tr class="memdesc:a7f61584d7876685ee0675a3a2679ec37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rutina común de servicio de interrupción para <code>spi0</code> y <code>spi1</code>.  <br /></td></tr>
+<tr class="memitem:a83346927e6280fb4c9b0da49a6bd3098" id="r_a83346927e6280fb4c9b0da49a6bd3098"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a83346927e6280fb4c9b0da49a6bd3098">spi0_irq_handler</a> (void)</td></tr>
+<tr class="memdesc:a83346927e6280fb4c9b0da49a6bd3098"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector de interrupción exclusivo asignado a <code>SPI0_IRQ</code>.  <br /></td></tr>
+<tr class="memitem:ac524b27b69f92954cb41e33fdb47c83d" id="r_ac524b27b69f92954cb41e33fdb47c83d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac524b27b69f92954cb41e33fdb47c83d">spi1_irq_handler</a> (void)</td></tr>
+<tr class="memdesc:ac524b27b69f92954cb41e33fdb47c83d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector de interrupción exclusivo asignado a <code>SPI1_IRQ</code>.  <br /></td></tr>
+<tr class="memitem:aec08380fc8de3e31379d9d53c1b8fd10" id="r_aec08380fc8de3e31379d9d53c1b8fd10"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aec08380fc8de3e31379d9d53c1b8fd10">spi_drv_init</a> (spi_inst_t *spi, uint sck_pin, uint mosi_pin, uint miso_pin, uint32_t baud_hz)</td></tr>
+<tr class="memdesc:aec08380fc8de3e31379d9d53c1b8fd10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa un bus SPI físico (<code>spi0</code> o <code>spi1</code>), sus pines GPIO y su interrupción.  <br /></td></tr>
+<tr class="memitem:a11b18a50fbf4d37416c894fa5f6357f9" id="r_a11b18a50fbf4d37416c894fa5f6357f9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a11b18a50fbf4d37416c894fa5f6357f9">spi_drv_cs_init</a> (uint cs_pin)</td></tr>
+<tr class="memdesc:a11b18a50fbf4d37416c894fa5f6357f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa un pin GPIO como salida digital para control de Chip Select (CS) activo en bajo.  <br /></td></tr>
+<tr class="memitem:ad6ef76e00c348f236ac58c8739cc15de" id="r_ad6ef76e00c348f236ac58c8739cc15de"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ad6ef76e00c348f236ac58c8739cc15de">spi_drv_is_busy</a> (spi_inst_t *spi)</td></tr>
+<tr class="memdesc:ad6ef76e00c348f236ac58c8739cc15de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta si el controlador SPI especificado tiene una transferencia en curso.  <br /></td></tr>
+<tr class="memitem:aca734fbfc8c140a41b6b035ceb5905fe" id="r_aca734fbfc8c140a41b6b035ceb5905fe"><td class="memItemLeft"><a class="el" href="_s_p_i__driver_8h.html#aaa837ee3e1119a20cbba28e8dee878b5">spi_drv_status_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aca734fbfc8c140a41b6b035ceb5905fe">spi_drv_transfer</a> (spi_inst_t *spi, uint cs_pin, const uint8_t *tx_buf, uint8_t *rx_buf, size_t len, <a class="el" href="_s_p_i__driver_8h.html#a44d1a8ed3eb880e680fd9c22355db54b">spi_drv_cb_t</a> cb)</td></tr>
+<tr class="memdesc:aca734fbfc8c140a41b6b035ceb5905fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia de forma no bloqueante una transferencia SPI full-duplex de longitud arbitraria.  <br /></td></tr>
+<tr class="memitem:aabe307b9814112934035f45525402514" id="r_aabe307b9814112934035f45525402514"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aabe307b9814112934035f45525402514">spi_drv_get_stats</a> (spi_inst_t *spi, <a class="el" href="structspi__drv__stats__t.html">spi_drv_stats_t</a> *out)</td></tr>
+<tr class="memdesc:aabe307b9814112934035f45525402514"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene una copia atómica de las estadísticas de diagnóstico del bus SPI.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a94c88b6c6a3bdcbd6aac3008a1476ba6" id="r_a94c88b6c6a3bdcbd6aac3008a1476ba6"><td class="memItemLeft">static <a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a94c88b6c6a3bdcbd6aac3008a1476ba6">g_spi_bus</a> [2] = {0}</td></tr>
+<tr class="memdesc:a94c88b6c6a3bdcbd6aac3008a1476ba6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arreglo estático con el estado de los dos controladores SPI del RP2040 (<code>spi0</code> y <code>spi1</code>).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del driver maestro SPI no bloqueante dirigido por interrupciones para RP2040. </p>
+<p>Gestiona los periféricos ARM PrimeCell SSP (PL022) correspondientes a <code>spi0</code> y <code>spi1</code> utilizando sus FIFOs de hardware de 8 entradas y las interrupciones <code>TXIM</code>, <code>RXIM</code>, <code>RTIM</code> y <code>RORIM</code>. Limita los bytes en vuelo a la profundidad de la FIFO para garantizar ausencia de desbordamientos de recepción en transferencias largas.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a87fe5deca32ee2870ad9ad17aff00d81" name="a87fe5deca32ee2870ad9ad17aff00d81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87fe5deca32ee2870ad9ad17aff00d81">&#9670;&#160;</a></span>SPI_FIFO_DEPTH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define SPI_FIFO_DEPTH&#160;&#160;&#160;8u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Profundidad física (en tramas de 8 bits) de las FIFOs TX y RX del periférico SPI del RP2040. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="ad5ea4ff7a049db87f899f3f318a39178" name="ad5ea4ff7a049db87f899f3f318a39178"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5ea4ff7a049db87f899f3f318a39178">&#9670;&#160;</a></span>finish_txn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void finish_txn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_s_p_i__driver_8h.html#aaa837ee3e1119a20cbba28e8dee878b5">spi_drv_status_t</a></td>          <td class="paramname"><span class="paramname"><em>st</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finaliza la transacción actual, deshabilita interrupciones, libera CS e invoca el callback. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">b</td><td>Puntero al descriptor interno del bus SPI. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">st</td><td>Código de estado final (<code>SPI_DRV_OK</code> o <code>SPI_DRV_ERROR</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aab10599f75b1666b4072cfab243fb301" name="aab10599f75b1666b4072cfab243fb301"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab10599f75b1666b4072cfab243fb301">&#9670;&#160;</a></span>flush_rx_fifo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void flush_rx_fifo </td>
+          <td>(</td>
+          <td class="paramtype">spi_hw_t *</td>          <td class="paramname"><span class="paramname"><em>hw</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Vacía y descarta cualquier byte residual presente en la FIFO de recepción. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">hw</td><td>Puntero a los registros de hardware del controlador SPI. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa6f14c619eceb4d06c2feaf2f5eea20c" name="aa6f14c619eceb4d06c2feaf2f5eea20c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6f14c619eceb4d06c2feaf2f5eea20c">&#9670;&#160;</a></span>get_bus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> * get_bus </td>
+          <td>(</td>
+          <td class="paramtype">spi_inst_t *</td>          <td class="paramname"><span class="paramname"><em>spi</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Valida la instancia SPI y devuelve su descriptor interno si está inicializado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi</td><td>Instancia de hardware del Pico SDK (<code>spi0</code> o <code>spi1</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Puntero a <a class="el" href="structspi__drv__bus__t.html" title="spi_drv_bus_t">spi_drv_bus_t</a> si es válido y activo; NULL en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="a6a2fa04530e214554048267819d3d7dd" name="a6a2fa04530e214554048267819d3d7dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a2fa04530e214554048267819d3d7dd">&#9670;&#160;</a></span>pump_tx_fifo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void pump_tx_fifo </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Alimenta la FIFO de transmisión manteniendo como máximo <a class="el" href="#a87fe5deca32ee2870ad9ad17aff00d81" title="SPI_FIFO_DEPTH">SPI_FIFO_DEPTH</a> bytes en vuelo. </p>
+<p>Restringir <code></code>(tx_sent - rx_rcvd) &lt; SPI_FIFO_DEPTH evita por construcción cualquier desbordamiento (overrun) en la FIFO de recepción incluso si la atención de la ISR se retrasa.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">b</td><td>Puntero al descriptor interno del bus SPI. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a83346927e6280fb4c9b0da49a6bd3098" name="a83346927e6280fb4c9b0da49a6bd3098"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83346927e6280fb4c9b0da49a6bd3098">&#9670;&#160;</a></span>spi0_irq_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spi0_irq_handler </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Vector de interrupción exclusivo asignado a <code>SPI0_IRQ</code>. </p>
+
+</div>
+</div>
+<a id="ac524b27b69f92954cb41e33fdb47c83d" name="ac524b27b69f92954cb41e33fdb47c83d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac524b27b69f92954cb41e33fdb47c83d">&#9670;&#160;</a></span>spi1_irq_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spi1_irq_handler </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Vector de interrupción exclusivo asignado a <code>SPI1_IRQ</code>. </p>
+
+</div>
+</div>
+<a id="a11b18a50fbf4d37416c894fa5f6357f9" name="a11b18a50fbf4d37416c894fa5f6357f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11b18a50fbf4d37416c894fa5f6357f9">&#9670;&#160;</a></span>spi_drv_cs_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spi_drv_cs_init </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>cs_pin</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa un pin GPIO como salida digital para control de Chip Select (CS) activo en bajo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cs_pin</td><td>Número de GPIO asignado a la línea Chip Select del dispositivo esclavo. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aabe307b9814112934035f45525402514" name="aabe307b9814112934035f45525402514"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabe307b9814112934035f45525402514">&#9670;&#160;</a></span>spi_drv_get_stats()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spi_drv_get_stats </td>
+          <td>(</td>
+          <td class="paramtype">spi_inst_t *</td>          <td class="paramname"><span class="paramname"><em>spi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structspi__drv__stats__t.html">spi_drv_stats_t</a> *</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene una copia atómica de las estadísticas de diagnóstico del bus SPI. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi</td><td>Instancia de hardware (<code>spi0</code> o <code>spi1</code>). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>Puntero a la estructura <a class="el" href="structspi__drv__stats__t.html" title="spi_drv_stats_t">spi_drv_stats_t</a> donde se copiarán las métricas. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aec08380fc8de3e31379d9d53c1b8fd10" name="aec08380fc8de3e31379d9d53c1b8fd10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec08380fc8de3e31379d9d53c1b8fd10">&#9670;&#160;</a></span>spi_drv_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool spi_drv_init </td>
+          <td>(</td>
+          <td class="paramtype">spi_inst_t *</td>          <td class="paramname"><span class="paramname"><em>spi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>sck_pin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>mosi_pin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>miso_pin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>baud_hz</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa un bus SPI físico (<code>spi0</code> o <code>spi1</code>), sus pines GPIO y su interrupción. </p>
+<p>Configura el periférico PL022 en modo maestro de 8 bits (SPI Modo 0: CPOL=0, CPHA=0, MSB primero), asigna las funciones alternas GPIO para SCK, MOSI y MISO, limpia las FIFOs y registra el manejador exclusivo de interrupción (<code>SPI0_IRQ</code> o <code>SPI1_IRQ</code>).</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi</td><td>Instancia de hardware (<code>spi0</code> o <code>spi1</code>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sck_pin</td><td>Número de GPIO para la señal de reloj SCK. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mosi_pin</td><td>Número de GPIO para la línea MOSI (Master Out Slave In). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">miso_pin</td><td>Número de GPIO para la línea MISO (Master In Slave Out). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">baud_hz</td><td>Frecuencia de reloj SPI deseada en Hz. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el controlador SPI se inicializó correctamente. </dd>
+<dd>
+false Si <code class="param">spi</code> no es una instancia válida o <code class="param">baud_hz</code> es 0. </dd></dl>
+
+</div>
+</div>
+<a id="ad6ef76e00c348f236ac58c8739cc15de" name="ad6ef76e00c348f236ac58c8739cc15de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6ef76e00c348f236ac58c8739cc15de">&#9670;&#160;</a></span>spi_drv_is_busy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool spi_drv_is_busy </td>
+          <td>(</td>
+          <td class="paramtype">spi_inst_t *</td>          <td class="paramname"><span class="paramname"><em>spi</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta si el controlador SPI especificado tiene una transferencia en curso. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi</td><td>Instancia de hardware (<code>spi0</code> o <code>spi1</code>). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el bus está ocupado; false Si está libre o no ha sido inicializado. </dd></dl>
+
+</div>
+</div>
+<a id="aca734fbfc8c140a41b6b035ceb5905fe" name="aca734fbfc8c140a41b6b035ceb5905fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca734fbfc8c140a41b6b035ceb5905fe">&#9670;&#160;</a></span>spi_drv_transfer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_s_p_i__driver_8h.html#aaa837ee3e1119a20cbba28e8dee878b5">spi_drv_status_t</a> spi_drv_transfer </td>
+          <td>(</td>
+          <td class="paramtype">spi_inst_t *</td>          <td class="paramname"><span class="paramname"><em>spi</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>cs_pin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>tx_buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>rx_buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="_s_p_i__driver_8h.html#a44d1a8ed3eb880e680fd9c22355db54b">spi_drv_cb_t</a></td>          <td class="paramname"><span class="paramname"><em>cb</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicia de forma no bloqueante una transferencia SPI full-duplex de longitud arbitraria. </p>
+<p>Si <code class="param">cs_pin</code> es distinto de <a class="el" href="_s_p_i__driver_8h.html#aa466cd7e33214f11e92e8ea874eb1deb" title="SPI_DRV_CS_NONE">SPI_DRV_CS_NONE</a>, el driver baja la línea CS antes de iniciar el envío y la vuelve a subir automáticamente al recibir el último byte. Si <code class="param">tx_buf</code> es NULL, transmite bytes dummy (<code>0xFF</code>); si <code class="param">rx_buf</code> es NULL, descarta los bytes recibidos.</p>
+<dl class="section note"><dt>Nota</dt><dd>Los búferes <code class="param">tx_buf</code> y <code class="param">rx_buf</code> (cuando no son NULL) deben permanecer válidos en memoria hasta que se ejecute el callback <code class="param">cb</code>.</dd></dl>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">spi</td><td>Instancia de hardware (<code>spi0</code> o <code>spi1</code>). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cs_pin</td><td>Pin GPIO del Chip Select, o <a class="el" href="_s_p_i__driver_8h.html#aa466cd7e33214f11e92e8ea874eb1deb" title="SPI_DRV_CS_NONE">SPI_DRV_CS_NONE</a> para control externo. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tx_buf</td><td>Puntero al búfer persistente de transmisión (puede ser NULL para solo lectura). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">rx_buf</td><td>Puntero al búfer persistente de recepción (puede ser NULL para solo escritura). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Cantidad total de bytes a transferir (&gt; 0). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cb</td><td>Callback opcional invocado desde la ISR al concluir (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd><code>SPI_DRV_OK</code> si arrancó; <code>SPI_DRV_BUSY</code> si estaba ocupado; <code>SPI_DRV_INVALID</code> si hay argumentos inválidos. </dd></dl>
+
+</div>
+</div>
+<a id="a7f61584d7876685ee0675a3a2679ec37" name="a7f61584d7876685ee0675a3a2679ec37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f61584d7876685ee0675a3a2679ec37">&#9670;&#160;</a></span>spi_isr_common()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spi_isr_common </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> *</td>          <td class="paramname"><span class="paramname"><em>b</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rutina común de servicio de interrupción para <code>spi0</code> y <code>spi1</code>. </p>
+<p>Gestiona errores de RX Overrun (<code>RORMIS</code>), drena los bytes recibidos en la RX FIFO, limpia el timeout de recepción (<code>RTMIS</code>), recarga la TX FIFO y mide la latencia máxima de ISR.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">b</td><td>Puntero al descriptor interno del bus que disparó la interrupción. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a94c88b6c6a3bdcbd6aac3008a1476ba6" name="a94c88b6c6a3bdcbd6aac3008a1476ba6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94c88b6c6a3bdcbd6aac3008a1476ba6">&#9670;&#160;</a></span>g_spi_bus</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structspi__drv__bus__t.html">spi_drv_bus_t</a> g_spi_bus[2] = {0}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Arreglo estático con el estado de los dos controladores SPI del RP2040 (<code>spi0</code> y <code>spi1</code>). </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_14bc92f4b96c8519b376567118ac28b3.html">drivers</a></li><li class="navelem"><a href="_s_p_i__driver_8c.html">SPI_driver.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

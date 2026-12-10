@@ -1,0 +1,824 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo terceros/diskio.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('diskio_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo diskio.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interfaz de bajo nivel de acceso a disco (Disk I/O) para la librería FatFs.  
+<a href="#details">Más...</a></p>
+
+<p><a href="diskio_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:abd6503c70d862b979a3f7080a59e9acd" id="r_abd6503c70d862b979a3f7080a59e9acd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abd6503c70d862b979a3f7080a59e9acd">STA_NOINIT</a>&#160;&#160;&#160;0x01</td></tr>
+<tr class="memdesc:abd6503c70d862b979a3f7080a59e9acd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit de estado: Unidad no inicializada.  <br /></td></tr>
+<tr class="memitem:aec625080763d6cf487e550a6c9a2dd19" id="r_aec625080763d6cf487e550a6c9a2dd19"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aec625080763d6cf487e550a6c9a2dd19">STA_NODISK</a>&#160;&#160;&#160;0x02</td></tr>
+<tr class="memdesc:aec625080763d6cf487e550a6c9a2dd19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit de estado: No hay medio físico insertado en la unidad.  <br /></td></tr>
+<tr class="memitem:a9ec6dc5f6620a33fabe388d3a111ca8c" id="r_a9ec6dc5f6620a33fabe388d3a111ca8c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9ec6dc5f6620a33fabe388d3a111ca8c">STA_PROTECT</a>&#160;&#160;&#160;0x04</td></tr>
+<tr class="memdesc:a9ec6dc5f6620a33fabe388d3a111ca8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bit de estado: Medio protegido contra escritura.  <br /></td></tr>
+<tr class="memitem:a1b3c492f9aec325f0655941b75256f3c" id="r_a1b3c492f9aec325f0655941b75256f3c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1b3c492f9aec325f0655941b75256f3c">CTRL_SYNC</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:a1b3c492f9aec325f0655941b75256f3c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Completa procesos de escritura pendientes y sincroniza caché.  <br /></td></tr>
+<tr class="memitem:a570216006f6a8fc4e1698b1bbb2d1dde" id="r_a570216006f6a8fc4e1698b1bbb2d1dde"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a570216006f6a8fc4e1698b1bbb2d1dde">GET_SECTOR_COUNT</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a570216006f6a8fc4e1698b1bbb2d1dde"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Obtiene el número total de sectores disponibles en el medio.  <br /></td></tr>
+<tr class="memitem:ac73b5cf2135cbd459d109b96c9aa346a" id="r_ac73b5cf2135cbd459d109b96c9aa346a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac73b5cf2135cbd459d109b96c9aa346a">GET_SECTOR_SIZE</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memdesc:ac73b5cf2135cbd459d109b96c9aa346a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Obtiene el tamaño en bytes de cada sector (512 bytes para SD).  <br /></td></tr>
+<tr class="memitem:aec3bb4dfe075d0ba2f3b07b300a95500" id="r_aec3bb4dfe075d0ba2f3b07b300a95500"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aec3bb4dfe075d0ba2f3b07b300a95500">GET_BLOCK_SIZE</a>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:aec3bb4dfe075d0ba2f3b07b300a95500"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Obtiene el tamaño de bloque de borrado en unidades de sector.  <br /></td></tr>
+<tr class="memitem:af09fd84bea8d4e889e272471f44d60d6" id="r_af09fd84bea8d4e889e272471f44d60d6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af09fd84bea8d4e889e272471f44d60d6">CTRL_TRIM</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:af09fd84bea8d4e889e272471f44d60d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Informa al dispositivo que un rango de sectores ya no se utiliza.  <br /></td></tr>
+<tr class="memitem:a345531a07462afbd999f414708e3b65b" id="r_a345531a07462afbd999f414708e3b65b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a345531a07462afbd999f414708e3b65b">CTRL_POWER</a>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:a345531a07462afbd999f414708e3b65b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Obtiene o establece el estado de energía del dispositivo.  <br /></td></tr>
+<tr class="memitem:af40e5cf3000553a978ff6e30dae70858" id="r_af40e5cf3000553a978ff6e30dae70858"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af40e5cf3000553a978ff6e30dae70858">CTRL_LOCK</a>&#160;&#160;&#160;6</td></tr>
+<tr class="memdesc:af40e5cf3000553a978ff6e30dae70858"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Bloquea o desbloquea la extracción física del medio.  <br /></td></tr>
+<tr class="memitem:a5e40e16d2d7ce196858950f070b9ec03" id="r_a5e40e16d2d7ce196858950f070b9ec03"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5e40e16d2d7ce196858950f070b9ec03">CTRL_EJECT</a>&#160;&#160;&#160;7</td></tr>
+<tr class="memdesc:a5e40e16d2d7ce196858950f070b9ec03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Expulsa el medio de almacenamiento.  <br /></td></tr>
+<tr class="memitem:add07021167069f5914211a2f8830fabb" id="r_add07021167069f5914211a2f8830fabb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#add07021167069f5914211a2f8830fabb">CTRL_FORMAT</a>&#160;&#160;&#160;8</td></tr>
+<tr class="memdesc:add07021167069f5914211a2f8830fabb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando genérico: Crea un formato físico en el medio.  <br /></td></tr>
+<tr class="memitem:aba3a81a9a47c7d1bf3ac7749bc72dcfd" id="r_aba3a81a9a47c7d1bf3ac7749bc72dcfd"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aba3a81a9a47c7d1bf3ac7749bc72dcfd">MMC_GET_TYPE</a>&#160;&#160;&#160;10</td></tr>
+<tr class="memdesc:aba3a81a9a47c7d1bf3ac7749bc72dcfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico MMC/SD: Obtiene el tipo de tarjeta.  <br /></td></tr>
+<tr class="memitem:ae3b858b81287929f7c7bea3b7aec3087" id="r_ae3b858b81287929f7c7bea3b7aec3087"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ae3b858b81287929f7c7bea3b7aec3087">MMC_GET_CSD</a>&#160;&#160;&#160;11</td></tr>
+<tr class="memdesc:ae3b858b81287929f7c7bea3b7aec3087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico MMC/SD: Lee el registro CSD (Card-Specific Data).  <br /></td></tr>
+<tr class="memitem:a17ad303dd18b19a4c90ab30a8a1c14c4" id="r_a17ad303dd18b19a4c90ab30a8a1c14c4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a17ad303dd18b19a4c90ab30a8a1c14c4">MMC_GET_CID</a>&#160;&#160;&#160;12</td></tr>
+<tr class="memdesc:a17ad303dd18b19a4c90ab30a8a1c14c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico MMC/SD: Lee el registro CID (Card Identification).  <br /></td></tr>
+<tr class="memitem:aff118ba6bd7a9fe7699cee049cff5d6c" id="r_aff118ba6bd7a9fe7699cee049cff5d6c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aff118ba6bd7a9fe7699cee049cff5d6c">MMC_GET_OCR</a>&#160;&#160;&#160;13</td></tr>
+<tr class="memdesc:aff118ba6bd7a9fe7699cee049cff5d6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico MMC/SD: Lee el registro OCR (Operation Conditions Register).  <br /></td></tr>
+<tr class="memitem:a5cc43c8449b872e16ea5ab42592f793e" id="r_a5cc43c8449b872e16ea5ab42592f793e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5cc43c8449b872e16ea5ab42592f793e">MMC_GET_SDSTAT</a>&#160;&#160;&#160;14</td></tr>
+<tr class="memdesc:a5cc43c8449b872e16ea5ab42592f793e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico MMC/SD: Obtiene el registro SD Status.  <br /></td></tr>
+<tr class="memitem:a9eb2d8ccc0b89299bc442396811f8723" id="r_a9eb2d8ccc0b89299bc442396811f8723"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9eb2d8ccc0b89299bc442396811f8723">ISDIO_READ</a>&#160;&#160;&#160;55</td></tr>
+<tr class="memdesc:a9eb2d8ccc0b89299bc442396811f8723"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico SD iSDIO: Lee datos de un registro iSDIO.  <br /></td></tr>
+<tr class="memitem:a9637dcd58e0f1f301edf0cccff9e3507" id="r_a9637dcd58e0f1f301edf0cccff9e3507"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9637dcd58e0f1f301edf0cccff9e3507">ISDIO_WRITE</a>&#160;&#160;&#160;56</td></tr>
+<tr class="memdesc:a9637dcd58e0f1f301edf0cccff9e3507"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico SD iSDIO: Escribe datos en un registro iSDIO.  <br /></td></tr>
+<tr class="memitem:aa79f4043470c49016d80558773e740a5" id="r_aa79f4043470c49016d80558773e740a5"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa79f4043470c49016d80558773e740a5">ISDIO_MRITE</a>&#160;&#160;&#160;57</td></tr>
+<tr class="memdesc:aa79f4043470c49016d80558773e740a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico SD iSDIO: Escribe datos con máscara en un registro iSDIO.  <br /></td></tr>
+<tr class="memitem:a23f5fff3341e98825ea1f7367fd09f1a" id="r_a23f5fff3341e98825ea1f7367fd09f1a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a23f5fff3341e98825ea1f7367fd09f1a">ATA_GET_REV</a>&#160;&#160;&#160;20</td></tr>
+<tr class="memdesc:a23f5fff3341e98825ea1f7367fd09f1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico ATA/CF: Obtiene la revisión de firmware.  <br /></td></tr>
+<tr class="memitem:a31f556ab98ab80c39058b38d9283865d" id="r_a31f556ab98ab80c39058b38d9283865d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a31f556ab98ab80c39058b38d9283865d">ATA_GET_MODEL</a>&#160;&#160;&#160;21</td></tr>
+<tr class="memdesc:a31f556ab98ab80c39058b38d9283865d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico ATA/CF: Obtiene el nombre del modelo.  <br /></td></tr>
+<tr class="memitem:a469c4f989757ee1ee404134fea3c74ba" id="r_a469c4f989757ee1ee404134fea3c74ba"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a469c4f989757ee1ee404134fea3c74ba">ATA_GET_SN</a>&#160;&#160;&#160;22</td></tr>
+<tr class="memdesc:a469c4f989757ee1ee404134fea3c74ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando específico ATA/CF: Obtiene el número de serie.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+typedefs</h2></td></tr>
+<tr class="memitem:adba6790898ce4029c20a34b898ce73c1" id="r_adba6790898ce4029c20a34b898ce73c1"><td class="memItemLeft">typedef <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a>&#160;</td><td class="memItemRight"><a class="el" href="#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a></td></tr>
+<tr class="memdesc:adba6790898ce4029c20a34b898ce73c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de dato que representa los bits de estado de una unidad física.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-enum-members" class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumeraciones</h2></td></tr>
+<tr class="memitem:aacdfef1dad6565f65c26d12fe0ea4b2b" id="r_aacdfef1dad6565f65c26d12fe0ea4b2b"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> { <br />
+&#160;&#160;<a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2ba2ea4b6ef3fffc17dd1d38ab5c2837737">RES_OK</a> = 0
+, <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2ba78011f5557679ec178fb40bd21e89840">RES_ERROR</a>
+, <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2ba442a6d4393dc404827067bc4e981b322">RES_WRPRT</a>
+, <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2baad64c27c69eb1ff39ae67c5f77bb2b1d">RES_NOTRDY</a>
+, <br />
+&#160;&#160;<a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2baf4dcc07fd46310b5495fa8025c89a9f3">RES_PARERR</a>
+<br />
+ }</td></tr>
+<tr class="memdesc:aacdfef1dad6565f65c26d12fe0ea4b2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Códigos de resultado devueltos por las operaciones de lectura, escritura y control de disco.  <a href="#aacdfef1dad6565f65c26d12fe0ea4b2b">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a09cdaa6f36fa409bdf002727bff98eb1" id="r_a09cdaa6f36fa409bdf002727bff98eb1"><td class="memItemLeft"><a class="el" href="#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#a09cdaa6f36fa409bdf002727bff98eb1">disk_initialize</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv)</td></tr>
+<tr class="memdesc:a09cdaa6f36fa409bdf002727bff98eb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la unidad de almacenamiento físico especificada.  <br /></td></tr>
+<tr class="memitem:a8348ac5ee6d709420c02e45c111f4793" id="r_a8348ac5ee6d709420c02e45c111f4793"><td class="memItemLeft"><a class="el" href="#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8348ac5ee6d709420c02e45c111f4793">disk_status</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv)</td></tr>
+<tr class="memdesc:a8348ac5ee6d709420c02e45c111f4793"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta el estado actual de la unidad de almacenamiento físico.  <br /></td></tr>
+<tr class="memitem:a0711b1d03b833e9d73b3be1a6397f461" id="r_a0711b1d03b833e9d73b3be1a6397f461"><td class="memItemLeft"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0711b1d03b833e9d73b3be1a6397f461">disk_read</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv, <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *buff, <a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a> sector, <a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a> count)</td></tr>
+<tr class="memdesc:a0711b1d03b833e9d73b3be1a6397f461"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee uno o varios sectores desde la unidad física hacia un búfer en RAM.  <br /></td></tr>
+<tr class="memitem:ac24448955ef914f54a499df1fb45689d" id="r_ac24448955ef914f54a499df1fb45689d"><td class="memItemLeft"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac24448955ef914f54a499df1fb45689d">disk_write</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv, const <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *buff, <a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a> sector, <a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a> count)</td></tr>
+<tr class="memdesc:ac24448955ef914f54a499df1fb45689d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe uno o varios sectores desde un búfer en RAM hacia la unidad física.  <br /></td></tr>
+<tr class="memitem:ab00fa450a811dbdabe3c655c1a36fab4" id="r_ab00fa450a811dbdabe3c655c1a36fab4"><td class="memItemLeft"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab00fa450a811dbdabe3c655c1a36fab4">disk_ioctl</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv, <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> cmd, void *buff)</td></tr>
+<tr class="memdesc:ab00fa450a811dbdabe3c655c1a36fab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ejecuta comandos de control y consulta de parámetros específicos del dispositivo.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Interfaz de bajo nivel de acceso a disco (Disk I/O) para la librería FatFs. </p>
+<p>Define los tipos de estado (<a class="el" href="#adba6790898ce4029c20a34b898ce73c1" title="DSTATUS">DSTATUS</a>), códigos de resultado (<a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>), comandos de control (<code>ioctl</code>) y prototipos de las funciones puente entre el sistema de archivos FatFs y el almacenamiento físico (tarjeta microSD). Basado en FatFs de ChaN (2025).</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a31f556ab98ab80c39058b38d9283865d" name="a31f556ab98ab80c39058b38d9283865d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31f556ab98ab80c39058b38d9283865d">&#9670;&#160;</a></span>ATA_GET_MODEL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATA_GET_MODEL&#160;&#160;&#160;21</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico ATA/CF: Obtiene el nombre del modelo. </p>
+
+</div>
+</div>
+<a id="a23f5fff3341e98825ea1f7367fd09f1a" name="a23f5fff3341e98825ea1f7367fd09f1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23f5fff3341e98825ea1f7367fd09f1a">&#9670;&#160;</a></span>ATA_GET_REV</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATA_GET_REV&#160;&#160;&#160;20</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico ATA/CF: Obtiene la revisión de firmware. </p>
+
+</div>
+</div>
+<a id="a469c4f989757ee1ee404134fea3c74ba" name="a469c4f989757ee1ee404134fea3c74ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a469c4f989757ee1ee404134fea3c74ba">&#9670;&#160;</a></span>ATA_GET_SN</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ATA_GET_SN&#160;&#160;&#160;22</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico ATA/CF: Obtiene el número de serie. </p>
+
+</div>
+</div>
+<a id="a5e40e16d2d7ce196858950f070b9ec03" name="a5e40e16d2d7ce196858950f070b9ec03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e40e16d2d7ce196858950f070b9ec03">&#9670;&#160;</a></span>CTRL_EJECT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_EJECT&#160;&#160;&#160;7</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Expulsa el medio de almacenamiento. </p>
+
+</div>
+</div>
+<a id="add07021167069f5914211a2f8830fabb" name="add07021167069f5914211a2f8830fabb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add07021167069f5914211a2f8830fabb">&#9670;&#160;</a></span>CTRL_FORMAT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_FORMAT&#160;&#160;&#160;8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Crea un formato físico en el medio. </p>
+
+</div>
+</div>
+<a id="af40e5cf3000553a978ff6e30dae70858" name="af40e5cf3000553a978ff6e30dae70858"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af40e5cf3000553a978ff6e30dae70858">&#9670;&#160;</a></span>CTRL_LOCK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_LOCK&#160;&#160;&#160;6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Bloquea o desbloquea la extracción física del medio. </p>
+
+</div>
+</div>
+<a id="a345531a07462afbd999f414708e3b65b" name="a345531a07462afbd999f414708e3b65b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a345531a07462afbd999f414708e3b65b">&#9670;&#160;</a></span>CTRL_POWER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_POWER&#160;&#160;&#160;5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Obtiene o establece el estado de energía del dispositivo. </p>
+
+</div>
+</div>
+<a id="a1b3c492f9aec325f0655941b75256f3c" name="a1b3c492f9aec325f0655941b75256f3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b3c492f9aec325f0655941b75256f3c">&#9670;&#160;</a></span>CTRL_SYNC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_SYNC&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Completa procesos de escritura pendientes y sincroniza caché. </p>
+
+</div>
+</div>
+<a id="af09fd84bea8d4e889e272471f44d60d6" name="af09fd84bea8d4e889e272471f44d60d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af09fd84bea8d4e889e272471f44d60d6">&#9670;&#160;</a></span>CTRL_TRIM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CTRL_TRIM&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Informa al dispositivo que un rango de sectores ya no se utiliza. </p>
+
+</div>
+</div>
+<a id="aec3bb4dfe075d0ba2f3b07b300a95500" name="aec3bb4dfe075d0ba2f3b07b300a95500"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec3bb4dfe075d0ba2f3b07b300a95500">&#9670;&#160;</a></span>GET_BLOCK_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GET_BLOCK_SIZE&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Obtiene el tamaño de bloque de borrado en unidades de sector. </p>
+
+</div>
+</div>
+<a id="a570216006f6a8fc4e1698b1bbb2d1dde" name="a570216006f6a8fc4e1698b1bbb2d1dde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a570216006f6a8fc4e1698b1bbb2d1dde">&#9670;&#160;</a></span>GET_SECTOR_COUNT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GET_SECTOR_COUNT&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Obtiene el número total de sectores disponibles en el medio. </p>
+
+</div>
+</div>
+<a id="ac73b5cf2135cbd459d109b96c9aa346a" name="ac73b5cf2135cbd459d109b96c9aa346a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac73b5cf2135cbd459d109b96c9aa346a">&#9670;&#160;</a></span>GET_SECTOR_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define GET_SECTOR_SIZE&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando genérico: Obtiene el tamaño en bytes de cada sector (512 bytes para SD). </p>
+
+</div>
+</div>
+<a id="aa79f4043470c49016d80558773e740a5" name="aa79f4043470c49016d80558773e740a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa79f4043470c49016d80558773e740a5">&#9670;&#160;</a></span>ISDIO_MRITE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ISDIO_MRITE&#160;&#160;&#160;57</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico SD iSDIO: Escribe datos con máscara en un registro iSDIO. </p>
+
+</div>
+</div>
+<a id="a9eb2d8ccc0b89299bc442396811f8723" name="a9eb2d8ccc0b89299bc442396811f8723"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9eb2d8ccc0b89299bc442396811f8723">&#9670;&#160;</a></span>ISDIO_READ</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ISDIO_READ&#160;&#160;&#160;55</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico SD iSDIO: Lee datos de un registro iSDIO. </p>
+
+</div>
+</div>
+<a id="a9637dcd58e0f1f301edf0cccff9e3507" name="a9637dcd58e0f1f301edf0cccff9e3507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9637dcd58e0f1f301edf0cccff9e3507">&#9670;&#160;</a></span>ISDIO_WRITE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ISDIO_WRITE&#160;&#160;&#160;56</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico SD iSDIO: Escribe datos en un registro iSDIO. </p>
+
+</div>
+</div>
+<a id="a17ad303dd18b19a4c90ab30a8a1c14c4" name="a17ad303dd18b19a4c90ab30a8a1c14c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17ad303dd18b19a4c90ab30a8a1c14c4">&#9670;&#160;</a></span>MMC_GET_CID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MMC_GET_CID&#160;&#160;&#160;12</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico MMC/SD: Lee el registro CID (Card Identification). </p>
+
+</div>
+</div>
+<a id="ae3b858b81287929f7c7bea3b7aec3087" name="ae3b858b81287929f7c7bea3b7aec3087"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3b858b81287929f7c7bea3b7aec3087">&#9670;&#160;</a></span>MMC_GET_CSD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MMC_GET_CSD&#160;&#160;&#160;11</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico MMC/SD: Lee el registro CSD (Card-Specific Data). </p>
+
+</div>
+</div>
+<a id="aff118ba6bd7a9fe7699cee049cff5d6c" name="aff118ba6bd7a9fe7699cee049cff5d6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff118ba6bd7a9fe7699cee049cff5d6c">&#9670;&#160;</a></span>MMC_GET_OCR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MMC_GET_OCR&#160;&#160;&#160;13</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico MMC/SD: Lee el registro OCR (Operation Conditions Register). </p>
+
+</div>
+</div>
+<a id="a5cc43c8449b872e16ea5ab42592f793e" name="a5cc43c8449b872e16ea5ab42592f793e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cc43c8449b872e16ea5ab42592f793e">&#9670;&#160;</a></span>MMC_GET_SDSTAT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MMC_GET_SDSTAT&#160;&#160;&#160;14</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico MMC/SD: Obtiene el registro SD Status. </p>
+
+</div>
+</div>
+<a id="aba3a81a9a47c7d1bf3ac7749bc72dcfd" name="aba3a81a9a47c7d1bf3ac7749bc72dcfd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba3a81a9a47c7d1bf3ac7749bc72dcfd">&#9670;&#160;</a></span>MMC_GET_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define MMC_GET_TYPE&#160;&#160;&#160;10</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando específico MMC/SD: Obtiene el tipo de tarjeta. </p>
+
+</div>
+</div>
+<a id="aec625080763d6cf487e550a6c9a2dd19" name="aec625080763d6cf487e550a6c9a2dd19"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec625080763d6cf487e550a6c9a2dd19">&#9670;&#160;</a></span>STA_NODISK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define STA_NODISK&#160;&#160;&#160;0x02</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bit de estado: No hay medio físico insertado en la unidad. </p>
+
+</div>
+</div>
+<a id="abd6503c70d862b979a3f7080a59e9acd" name="abd6503c70d862b979a3f7080a59e9acd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd6503c70d862b979a3f7080a59e9acd">&#9670;&#160;</a></span>STA_NOINIT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define STA_NOINIT&#160;&#160;&#160;0x01</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bit de estado: Unidad no inicializada. </p>
+
+</div>
+</div>
+<a id="a9ec6dc5f6620a33fabe388d3a111ca8c" name="a9ec6dc5f6620a33fabe388d3a111ca8c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ec6dc5f6620a33fabe388d3a111ca8c">&#9670;&#160;</a></span>STA_PROTECT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define STA_PROTECT&#160;&#160;&#160;0x04</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bit de estado: Medio protegido contra escritura. </p>
+
+</div>
+</div>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Documentación de «typedef»</h2>
+<a id="adba6790898ce4029c20a34b898ce73c1" name="adba6790898ce4029c20a34b898ce73c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adba6790898ce4029c20a34b898ce73c1">&#9670;&#160;</a></span>DSTATUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> <a class="el" href="#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de dato que representa los bits de estado de una unidad física. </p>
+
+</div>
+</div>
+<a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Documentación de enumeraciones</h2>
+<a id="aacdfef1dad6565f65c26d12fe0ea4b2b" name="aacdfef1dad6565f65c26d12fe0ea4b2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacdfef1dad6565f65c26d12fe0ea4b2b">&#9670;&#160;</a></span>DRESULT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Códigos de resultado devueltos por las operaciones de lectura, escritura y control de disco. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Valores de enumeraciones</th></tr><tr><td class="fieldname"><a id="aacdfef1dad6565f65c26d12fe0ea4b2ba2ea4b6ef3fffc17dd1d38ab5c2837737" name="aacdfef1dad6565f65c26d12fe0ea4b2ba2ea4b6ef3fffc17dd1d38ab5c2837737"></a>RES_OK&#160;</td><td class="fielddoc"><p>0: Operación completada con éxito. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aacdfef1dad6565f65c26d12fe0ea4b2ba78011f5557679ec178fb40bd21e89840" name="aacdfef1dad6565f65c26d12fe0ea4b2ba78011f5557679ec178fb40bd21e89840"></a>RES_ERROR&#160;</td><td class="fielddoc"><p>1: Error irrecuperable de lectura/escritura en el medio. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aacdfef1dad6565f65c26d12fe0ea4b2ba442a6d4393dc404827067bc4e981b322" name="aacdfef1dad6565f65c26d12fe0ea4b2ba442a6d4393dc404827067bc4e981b322"></a>RES_WRPRT&#160;</td><td class="fielddoc"><p>2: El medio físico está protegido contra escritura. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aacdfef1dad6565f65c26d12fe0ea4b2baad64c27c69eb1ff39ae67c5f77bb2b1d" name="aacdfef1dad6565f65c26d12fe0ea4b2baad64c27c69eb1ff39ae67c5f77bb2b1d"></a>RES_NOTRDY&#160;</td><td class="fielddoc"><p>3: La unidad no está inicializada o no está lista. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="aacdfef1dad6565f65c26d12fe0ea4b2baf4dcc07fd46310b5495fa8025c89a9f3" name="aacdfef1dad6565f65c26d12fe0ea4b2baf4dcc07fd46310b5495fa8025c89a9f3"></a>RES_PARERR&#160;</td><td class="fielddoc"><p>4: Parámetro inválido proporcionado a la función. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a09cdaa6f36fa409bdf002727bff98eb1" name="a09cdaa6f36fa409bdf002727bff98eb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09cdaa6f36fa409bdf002727bff98eb1">&#9670;&#160;</a></span>disk_initialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a> disk_initialize </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la unidad de almacenamiento físico especificada. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física (0 para la tarjeta microSD principal). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Máscara de estado <a class="el" href="#adba6790898ce4029c20a34b898ce73c1" title="DSTATUS">DSTATUS</a> (0 si la inicialización fue exitosa). </dd></dl>
+
+</div>
+</div>
+<a id="ab00fa450a811dbdabe3c655c1a36fab4" name="ab00fa450a811dbdabe3c655c1a36fab4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab00fa450a811dbdabe3c655c1a36fab4">&#9670;&#160;</a></span>disk_ioctl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> disk_ioctl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ejecuta comandos de control y consulta de parámetros específicos del dispositivo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>Código del comando de control (ej. <a class="el" href="#a1b3c492f9aec325f0655941b75256f3c" title="CTRL_SYNC">CTRL_SYNC</a>, <a class="el" href="#a570216006f6a8fc4e1698b1bbb2d1dde" title="GET_SECTOR_COUNT">GET_SECTOR_COUNT</a>). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">buff</td><td>Puntero genérico para entrada o salida de datos según el comando <code class="param">cmd</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de resultado <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a0711b1d03b833e9d73b3be1a6397f461" name="a0711b1d03b833e9d73b3be1a6397f461"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0711b1d03b833e9d73b3be1a6397f461">&#9670;&#160;</a></span>disk_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> disk_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a></td>          <td class="paramname"><span class="paramname"><em>sector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee uno o varios sectores desde la unidad física hacia un búfer en RAM. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>Puntero al búfer donde se almacenarán los datos leídos. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector</td><td>Dirección lógica inicial del sector (LBA). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">count</td><td>Cantidad de sectores consecutivos a leer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de resultado <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a8348ac5ee6d709420c02e45c111f4793" name="a8348ac5ee6d709420c02e45c111f4793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8348ac5ee6d709420c02e45c111f4793">&#9670;&#160;</a></span>disk_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a> disk_status </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta el estado actual de la unidad de almacenamiento físico. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física (0 para la tarjeta microSD principal). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Máscara de estado <a class="el" href="#adba6790898ce4029c20a34b898ce73c1" title="DSTATUS">DSTATUS</a> (0 si está lista, o bits <code>STA_*</code> en caso contrario). </dd></dl>
+
+</div>
+</div>
+<a id="ac24448955ef914f54a499df1fb45689d" name="ac24448955ef914f54a499df1fb45689d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac24448955ef914f54a499df1fb45689d">&#9670;&#160;</a></span>disk_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> disk_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a></td>          <td class="paramname"><span class="paramname"><em>sector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escribe uno o varios sectores desde un búfer en RAM hacia la unidad física. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">buff</td><td>Puntero al búfer con los datos a escribir. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector</td><td>Dirección lógica inicial del sector (LBA). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">count</td><td>Cantidad de sectores consecutivos a escribir. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de resultado <a class="el" href="#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_05bc14ed92c2cba8e0eca8efc71e3b68.html">terceros</a></li><li class="navelem"><a href="diskio_8h.html">diskio.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+var searchData=
+[
+  ['get_5fblock_5fsize_0',['GET_BLOCK_SIZE',['../diskio_8h.html#aec3bb4dfe075d0ba2f3b07b300a95500',1,'diskio.h']]],
+  ['get_5ffattime_1',['GET_FATTIME',['../ff_8c.html#a72589f5bbb514c0b222ab8b292764418',1,'ff.c']]],
+  ['get_5fsector_5fcount_2',['GET_SECTOR_COUNT',['../diskio_8h.html#a570216006f6a8fc4e1698b1bbb2d1dde',1,'diskio.h']]],
+  ['get_5fsector_5fsize_3',['GET_SECTOR_SIZE',['../diskio_8h.html#ac73b5cf2135cbd459d109b96c9aa346a',1,'diskio.h']]],
+  ['gpte_5fflags_4',['GPTE_Flags',['../ff_8c.html#ab27c352b8f3ec3f23ad2715630d8ebcd',1,'ff.c']]],
+  ['gpte_5ffstlba_5',['GPTE_FstLba',['../ff_8c.html#a25029670f9bc74da6eae5001fe4acdb4',1,'ff.c']]],
+  ['gpte_5flstlba_6',['GPTE_LstLba',['../ff_8c.html#a4f37e50e5eabcfb8353749dc8b8be4b4',1,'ff.c']]],
+  ['gpte_5fname_7',['GPTE_Name',['../ff_8c.html#a327bcf9a8000b94be389d8e22f1e3c5e',1,'ff.c']]],
+  ['gpte_5fptguid_8',['GPTE_PtGuid',['../ff_8c.html#a8e8517c1287b2d9c93d164bccc0133db',1,'ff.c']]],
+  ['gpte_5fupguid_9',['GPTE_UpGuid',['../ff_8c.html#a0b89556f11a98b5c3d893d92d7d32334',1,'ff.c']]],
+  ['gpth_5fbaklba_10',['GPTH_BakLba',['../ff_8c.html#ad65d7cc56b164352a9f487a69e3a1281',1,'ff.c']]],
+  ['gpth_5fbcc_11',['GPTH_Bcc',['../ff_8c.html#ac1a4c52079edc7bf25dddc7bf02e1882',1,'ff.c']]],
+  ['gpth_5fcurlba_12',['GPTH_CurLba',['../ff_8c.html#a985c526784a91120bec12f33f3169408',1,'ff.c']]],
+  ['gpth_5fdskguid_13',['GPTH_DskGuid',['../ff_8c.html#a32df4a198d3dc8acebd987be74c304ee',1,'ff.c']]],
+  ['gpth_5ffstlba_14',['GPTH_FstLba',['../ff_8c.html#a14df7c4b0d469d423e2c1b5f4f0ea02d',1,'ff.c']]],
+  ['gpth_5flstlba_15',['GPTH_LstLba',['../ff_8c.html#adaa930215faa1e6f51430b080130f9e5',1,'ff.c']]],
+  ['gpth_5fptbcc_16',['GPTH_PtBcc',['../ff_8c.html#a94ea6178d6f9e74b6b8eb4bb68eb4470',1,'ff.c']]],
+  ['gpth_5fptesize_17',['GPTH_PteSize',['../ff_8c.html#a16b1364aca6d6fc7991516ee883606ff',1,'ff.c']]],
+  ['gpth_5fptnum_18',['GPTH_PtNum',['../ff_8c.html#a950d43a4211a4bdcc19888bfc8fde5f9',1,'ff.c']]],
+  ['gpth_5fptofs_19',['GPTH_PtOfs',['../ff_8c.html#acf59802a11562c5dc1f0d99ae5a89946',1,'ff.c']]],
+  ['gpth_5frev_20',['GPTH_Rev',['../ff_8c.html#a2da96e2de03ca769426591b23fecdde9',1,'ff.c']]],
+  ['gpth_5fsign_21',['GPTH_Sign',['../ff_8c.html#afff5a1b885cf62ef3382022e6f2bf5c2',1,'ff.c']]],
+  ['gpth_5fsize_22',['GPTH_Size',['../ff_8c.html#a58237ab846855bf2b4a0ab750493e8a3',1,'ff.c']]],
+  ['guva_5fcanal_23',['GUVA_CANAL',['../_g_u_v_a-_s12_s_d_8h.html#a60d87bd3df7f068fa46910ea14159f6a',1,'GUVA-S12SD.h']]],
+  ['guva_5fgpio_24',['GUVA_GPIO',['../_g_u_v_a-_s12_s_d_8h.html#a402066a6746e6c708810cff529495b2d',1,'GUVA-S12SD.h']]]
+];

@@ -1,0 +1,22 @@
+var searchData=
+[
+  ['fatbase_0',['fatbase',['../struct_f_a_t_f_s.html#a2b362be374421351b72e68111b85907e',1,'FATFS']]],
+  ['fatfs_1',['FatFs',['../ff_8c.html#a0eeaf4cd8426fce14e6a07468c076f31',1,'ff.c']]],
+  ['fattrib_2',['fattrib',['../struct_f_i_l_i_n_f_o.html#a8d28e8b20d001f36bf6099d312384fbd',1,'FILINFO']]],
+  ['fdate_3',['fdate',['../struct_f_i_l_i_n_f_o.html#af49edeb97b10af8854cc15a05947a7d4',1,'FILINFO']]],
+  ['fecha_4',['fecha',['../structregistro__meteo__t.html#a5cbe0010d7f11a9155f181120ed0ae78',1,'registro_meteo_t']]],
+  ['file_5',['file',['../structdhcp__msg__t.html#a5c7003134e7a7486271d4f33c2e7b7de',1,'dhcp_msg_t']]],
+  ['flag_6',['flag',['../struct_f_i_l.html#abb2c49aaa8df55e1e1d8cb0c5e04a3bf',1,'FIL']]],
+  ['flags_7',['flags',['../structdhcp__msg__t.html#a1e87af3c18a2fd36c61faf89949bdc3f',1,'dhcp_msg_t']]],
+  ['fmt_8',['fmt',['../struct_m_k_f_s___p_a_r_m.html#a99c7ad8688218e64aa9bb410f1d7ef5c',1,'MKFS_PARM']]],
+  ['fn_9',['fn',['../struct_d_i_r.html#af8ec3b70fa852eecfc506e2c57e839fc',1,'DIR']]],
+  ['fname_10',['fname',['../struct_f_i_l_i_n_f_o.html#a66578754aef89828aa59eb227632f0fb',1,'FILINFO']]],
+  ['fptr_11',['fptr',['../struct_f_i_l.html#ac7923e0e9a1d6d361a8d60b403888ff5',1,'FIL']]],
+  ['free_5fclst_12',['free_clst',['../struct_f_a_t_f_s.html#a64676cdda06db7e4f32e6cf00c6d1d01',1,'FATFS']]],
+  ['fs_13',['fs',['../struct_f_f_o_b_j_i_d.html#ae363a794e38f3a9aa1d55b8e3c7fcee7',1,'FFOBJID']]],
+  ['fs_5ftype_14',['fs_type',['../struct_f_a_t_f_s.html#a3630ef0b29c45ef8e0c1de639efab754',1,'FATFS']]],
+  ['fsi_5fflag_15',['fsi_flag',['../struct_f_a_t_f_s.html#a66c4d8e68262d5542852e2aed6ce69b4',1,'FATFS']]],
+  ['fsid_16',['Fsid',['../ff_8c.html#a0b3f41d8c416222e9b1c16e36d66e18b',1,'ff.c']]],
+  ['fsize_17',['fsize',['../struct_f_a_t_f_s.html#af70a0afd16367837984d6205cbfca308',1,'FATFS::fsize'],['../struct_f_i_l_i_n_f_o.html#ad535f0f8e72bbd328a222cf5c9ef2155',1,'FILINFO::fsize']]],
+  ['ftime_18',['ftime',['../struct_f_i_l_i_n_f_o.html#adb685b4c58c087d1cd790afb710001cb',1,'FILINFO']]]
+];

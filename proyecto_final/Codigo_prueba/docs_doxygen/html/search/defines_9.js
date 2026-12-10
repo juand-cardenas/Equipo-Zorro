@@ -1,0 +1,24 @@
+var searchData=
+[
+  ['i2c_5ffifo_5fdepth_0',['I2C_FIFO_DEPTH',['../_i2_c__driver_8c.html#ab2c8ab2a4f1438202f08aa4e60ef0914',1,'I2C_driver.c']]],
+  ['i2c_5fmax_5flectura_1',['I2C_MAX_LECTURA',['../_c_a___b_m_e280__temp__hume_8c.html#a10e347daa4f9a74955149c687a9f3a9d',1,'I2C_MAX_LECTURA:&#160;CA_BME280_temp_hume.c'],['../i2c__sync_8c.html#a10e347daa4f9a74955149c687a9f3a9d',1,'I2C_MAX_LECTURA:&#160;i2c_sync.c']]],
+  ['i2c_5fmax_5fread_5flen_2',['I2C_MAX_READ_LEN',['../_i2_c__driver_8c.html#ab491591293232a0e97ca2fcff734b253',1,'I2C_driver.c']]],
+  ['i2c_5fscl_3',['I2C_SCL',['../_prueba__de__sensores_8c.html#a212ca328a6409c98f8c3dfbbe1ba561d',1,'Prueba_de_sensores.c']]],
+  ['i2c_5fsda_4',['I2C_SDA',['../_prueba__de__sensores_8c.html#a18aefd12ad84d4c33dc97923cb821e47',1,'Prueba_de_sensores.c']]],
+  ['i2c_5ftimeout_5fus_5',['I2C_TIMEOUT_US',['../_c_a___b_m_e280__temp__hume_8c.html#acb79280e71c8eac28a44cde16b6c81b4',1,'I2C_TIMEOUT_US:&#160;CA_BME280_temp_hume.c'],['../i2c__sync_8c.html#acb79280e71c8eac28a44cde16b6c81b4',1,'I2C_TIMEOUT_US:&#160;i2c_sync.c']]],
+  ['i2c_5ftx_5ffifo_5ftl_6',['I2C_TX_FIFO_TL',['../_i2_c__driver_8c.html#a7a7f07fb3e7a8560b60f8a936a321495',1,'I2C_driver.c']]],
+  ['i2c_5ftx_5fmax_7',['I2C_TX_MAX',['../i2c__sync_8c.html#ae2c5b2d06936438737546ad3d4f8c8d6',1,'i2c_sync.c']]],
+  ['init_5fnamebuff_8',['INIT_NAMEBUFF',['../ff_8c.html#ab9929615c47d4b9388b9ae6f5973cf88',1,'ff.c']]],
+  ['intervalo_5fs_9',['INTERVALO_S',['../_prueba__de__sensores_8c.html#a739307c2c18bfe3fd8c80446b7257d01',1,'Prueba_de_sensores.c']]],
+  ['isdigit_10',['IsDigit',['../ff_8c.html#a65dee564f69f2ec27f25b67a348018b9',1,'ff.c']]],
+  ['isdio_5fmrite_11',['ISDIO_MRITE',['../diskio_8h.html#aa79f4043470c49016d80558773e740a5',1,'diskio.h']]],
+  ['isdio_5fread_12',['ISDIO_READ',['../diskio_8h.html#a9eb2d8ccc0b89299bc442396811f8723',1,'diskio.h']]],
+  ['isdio_5fwrite_13',['ISDIO_WRITE',['../diskio_8h.html#a9637dcd58e0f1f301edf0cccff9e3507',1,'diskio.h']]],
+  ['islower_14',['IsLower',['../ff_8c.html#a4a9d454724926bd51a3aed589a97f08b',1,'ff.c']]],
+  ['isseparator_15',['IsSeparator',['../ff_8c.html#ad82f39ae601a5fa01233b70cf8a03080',1,'ff.c']]],
+  ['issurrogate_16',['IsSurrogate',['../ff_8c.html#a1678f40df73ed6cd30ed3e837b3558e7',1,'ff.c']]],
+  ['issurrogateh_17',['IsSurrogateH',['../ff_8c.html#ad148073d4a74bdff0f86f2b18284b569',1,'ff.c']]],
+  ['issurrogatel_18',['IsSurrogateL',['../ff_8c.html#a7a67adc6a71fa08dbbe481ad756849c4',1,'ff.c']]],
+  ['isterminator_19',['IsTerminator',['../ff_8c.html#a4f1355f5f96b054e17ef5883ab29863e',1,'ff.c']]],
+  ['isupper_20',['IsUpper',['../ff_8c.html#a89b2514198590e139dd064c5d534f302',1,'ff.c']]]
+];

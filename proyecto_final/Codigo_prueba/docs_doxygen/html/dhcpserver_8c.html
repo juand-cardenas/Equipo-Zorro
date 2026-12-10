@@ -1,0 +1,818 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo terceros/dhcpserver.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dhcpserver_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo dhcpserver.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del protocolo DHCP (RFC 2131) sobre UDP en lwIP para la Raspberry Pi Pico W.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="dhcpserver_8h_source.html">dhcpserver.h</a>&quot;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;pico/time.h&quot;</code><br />
+<code>#include &quot;lwip/ip.h&quot;</code><br />
+<code>#include &quot;lwip/netif.h&quot;</code><br />
+<code>#include &quot;lwip/udp.h&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:dhcp_5Fmsg_5Ft" id="r_dhcp_5Fmsg_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structdhcp__msg__t.html">dhcp_msg_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estructura binaria de la trama estándar BOOTP/DHCP (RFC 2131).  <a href="structdhcp__msg__t.html#details">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a7b9c465a07495c94a8fb63f7ff83d1b6" id="r_a7b9c465a07495c94a8fb63f7ff83d1b6"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7b9c465a07495c94a8fb63f7ff83d1b6">PORT_DHCP_SERVER</a>&#160;&#160;&#160;67</td></tr>
+<tr class="memdesc:a7b9c465a07495c94a8fb63f7ff83d1b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puerto UDP estándar de escucha del servidor DHCP (BOOTPS).  <br /></td></tr>
+<tr class="memitem:a2ec7c07582818f2f537eefe072fafe83" id="r_a2ec7c07582818f2f537eefe072fafe83"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2ec7c07582818f2f537eefe072fafe83">PORT_DHCP_CLIENT</a>&#160;&#160;&#160;68</td></tr>
+<tr class="memdesc:a2ec7c07582818f2f537eefe072fafe83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puerto UDP estándar de escucha del cliente DHCP (BOOTPC).  <br /></td></tr>
+<tr class="memitem:af6c333ed6910b1f294f4bf436945e244" id="r_af6c333ed6910b1f294f4bf436945e244"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af6c333ed6910b1f294f4bf436945e244">DHCP_OP_REQUEST</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:af6c333ed6910b1f294f4bf436945e244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Código de operación BOOTP/DHCP para peticiones enviadas por el cliente.  <br /></td></tr>
+<tr class="memitem:a4c1c0549302d446b953556e17dc18dcb" id="r_a4c1c0549302d446b953556e17dc18dcb"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4c1c0549302d446b953556e17dc18dcb">DHCP_OP_REPLY</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memdesc:a4c1c0549302d446b953556e17dc18dcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Código de operación BOOTP/DHCP para respuestas enviadas por el servidor.  <br /></td></tr>
+<tr class="memitem:a368aca81d0a71853aa3939f546cc25ae" id="r_a368aca81d0a71853aa3939f546cc25ae"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a368aca81d0a71853aa3939f546cc25ae">DHCP_DISCOVER</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a368aca81d0a71853aa3939f546cc25ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de mensaje DHCPDISCOVER (búsqueda de servidores disponibles).  <br /></td></tr>
+<tr class="memitem:a4649df4abbae20e28fe422d09decd450" id="r_a4649df4abbae20e28fe422d09decd450"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4649df4abbae20e28fe422d09decd450">DHCP_OFFER</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memdesc:a4649df4abbae20e28fe422d09decd450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de mensaje DHCPOFFER (oferta de dirección IP del servidor).  <br /></td></tr>
+<tr class="memitem:a98a346c53c91848070fd980a98fa77d1" id="r_a98a346c53c91848070fd980a98fa77d1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a98a346c53c91848070fd980a98fa77d1">DHCP_REQUEST</a>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:a98a346c53c91848070fd980a98fa77d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de mensaje DHCPREQUEST (solicitud o renovación de IP por parte del cliente).  <br /></td></tr>
+<tr class="memitem:a3cca70105d2c42c3381829f456446e0e" id="r_a3cca70105d2c42c3381829f456446e0e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3cca70105d2c42c3381829f456446e0e">DHCP_ACK</a>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:a3cca70105d2c42c3381829f456446e0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tipo de mensaje DHCPACK (confirmación definitiva de asignación de IP).  <br /></td></tr>
+<tr class="memitem:aa354818bbddd42c73d7ef5417ab7871e" id="r_aa354818bbddd42c73d7ef5417ab7871e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa354818bbddd42c73d7ef5417ab7871e">DHCP_OPT_PAD</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:aa354818bbddd42c73d7ef5417ab7871e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 0: Relleno (Padding) de un byte.  <br /></td></tr>
+<tr class="memitem:a79d405d643cf05eb25322eaa15a5525d" id="r_a79d405d643cf05eb25322eaa15a5525d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a79d405d643cf05eb25322eaa15a5525d">DHCP_OPT_SUBNET_MASK</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:a79d405d643cf05eb25322eaa15a5525d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 1: Máscara de subred (Subnet Mask).  <br /></td></tr>
+<tr class="memitem:a0f37562e3e0621ff04556abafba86af9" id="r_a0f37562e3e0621ff04556abafba86af9"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a0f37562e3e0621ff04556abafba86af9">DHCP_OPT_ROUTER</a>&#160;&#160;&#160;3</td></tr>
+<tr class="memdesc:a0f37562e3e0621ff04556abafba86af9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 3: Puerta de enlace predeterminada (Router).  <br /></td></tr>
+<tr class="memitem:a6e98920e343e20a214f685eebfd5a7e3" id="r_a6e98920e343e20a214f685eebfd5a7e3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6e98920e343e20a214f685eebfd5a7e3">DHCP_OPT_DNS</a>&#160;&#160;&#160;6</td></tr>
+<tr class="memdesc:a6e98920e343e20a214f685eebfd5a7e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 6: Servidor de nombres de dominio (DNS).  <br /></td></tr>
+<tr class="memitem:abb33da0f0698cb08c7a775454a80f208" id="r_abb33da0f0698cb08c7a775454a80f208"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#abb33da0f0698cb08c7a775454a80f208">DHCP_OPT_REQUESTED_IP</a>&#160;&#160;&#160;50</td></tr>
+<tr class="memdesc:abb33da0f0698cb08c7a775454a80f208"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 50: Dirección IP solicitada explícitamente por el cliente.  <br /></td></tr>
+<tr class="memitem:a73cfa5555565473342a2fc16615fa50a" id="r_a73cfa5555565473342a2fc16615fa50a"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a73cfa5555565473342a2fc16615fa50a">DHCP_OPT_LEASE_TIME</a>&#160;&#160;&#160;51</td></tr>
+<tr class="memdesc:a73cfa5555565473342a2fc16615fa50a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 51: Tiempo de duración del arrendamiento IP en segundos.  <br /></td></tr>
+<tr class="memitem:a54dcbea3b3601f3175a3b778a3f7ac7d" id="r_a54dcbea3b3601f3175a3b778a3f7ac7d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a54dcbea3b3601f3175a3b778a3f7ac7d">DHCP_OPT_MSG_TYPE</a>&#160;&#160;&#160;53</td></tr>
+<tr class="memdesc:a54dcbea3b3601f3175a3b778a3f7ac7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 53: Tipo de mensaje DHCP (Discover, Offer, Request, Ack).  <br /></td></tr>
+<tr class="memitem:af0c451518f58785ac4ab8f6944780d36" id="r_af0c451518f58785ac4ab8f6944780d36"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af0c451518f58785ac4ab8f6944780d36">DHCP_OPT_SERVER_ID</a>&#160;&#160;&#160;54</td></tr>
+<tr class="memdesc:af0c451518f58785ac4ab8f6944780d36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 54: Identificador (IP) del servidor DHCP.  <br /></td></tr>
+<tr class="memitem:aef904623b711662a8d3d96a64f0abd6e" id="r_aef904623b711662a8d3d96a64f0abd6e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aef904623b711662a8d3d96a64f0abd6e">DHCP_OPT_END</a>&#160;&#160;&#160;255</td></tr>
+<tr class="memdesc:aef904623b711662a8d3d96a64f0abd6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opción DHCP 255: Marcador de fin de opciones DHCP.  <br /></td></tr>
+<tr class="memitem:a1a8978b035276e2d6601bd55cdf35d53" id="r_a1a8978b035276e2d6601bd55cdf35d53"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1a8978b035276e2d6601bd55cdf35d53">DHCP_MIN_SIZE</a>&#160;&#160;&#160;240</td></tr>
+<tr class="memdesc:a1a8978b035276e2d6601bd55cdf35d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tamaño mínimo válido en bytes de un paquete DHCP (cabecera fija + magic cookie).  <br /></td></tr>
+<tr class="memitem:a60469053d22ff7787a431363392f1417" id="r_a60469053d22ff7787a431363392f1417"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a60469053d22ff7787a431363392f1417">DEFAULT_LEASE_TIME_S</a>&#160;&#160;&#160;(24u * 60u * 60u)</td></tr>
+<tr class="memdesc:a60469053d22ff7787a431363392f1417"><td class="mdescLeft">&#160;</td><td class="mdescRight">Duración predeterminada de la concesión de dirección IP (24 horas en segundos).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ab0621807dd1bb3b64267c9fa7130285d" id="r_ab0621807dd1bb3b64267c9fa7130285d"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#ab0621807dd1bb3b64267c9fa7130285d">now_seconds</a> (void)</td></tr>
+<tr class="memdesc:ab0621807dd1bb3b64267c9fa7130285d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene el tiempo transcurrido desde el arranque del microcontrolador en segundos.  <br /></td></tr>
+<tr class="memitem:a6437ae96aaba3298a3772a04c440c9a2" id="r_a6437ae96aaba3298a3772a04c440c9a2"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a6437ae96aaba3298a3772a04c440c9a2">opt_write_bytes</a> (uint8_t **opt, uint8_t code, uint8_t len, const void *data)</td></tr>
+<tr class="memdesc:a6437ae96aaba3298a3772a04c440c9a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe una opción DHCP con formato TLV (Tipo-Longitud-Valor) y avanza el puntero.  <br /></td></tr>
+<tr class="memitem:a755c8c25b66a51a7e2d4c709a3c03e54" id="r_a755c8c25b66a51a7e2d4c709a3c03e54"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a755c8c25b66a51a7e2d4c709a3c03e54">opt_write_u8</a> (uint8_t **opt, uint8_t code, uint8_t val)</td></tr>
+<tr class="memdesc:a755c8c25b66a51a7e2d4c709a3c03e54"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe una opción DHCP de 1 byte de longitud y avanza el puntero.  <br /></td></tr>
+<tr class="memitem:a222d6a028b612588dc35ac9f0828b39c" id="r_a222d6a028b612588dc35ac9f0828b39c"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#a222d6a028b612588dc35ac9f0828b39c">find_or_alloc_slot</a> (<a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *d, const uint8_t mac[6], int preferred_slot)</td></tr>
+<tr class="memdesc:a222d6a028b612588dc35ac9f0828b39c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Busca o asigna una ranura (slot) del pool de direcciones IP para una dirección MAC dada.  <br /></td></tr>
+<tr class="memitem:ad31b31a3355ba4aad9fc0f2d329072fd" id="r_ad31b31a3355ba4aad9fc0f2d329072fd"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ad31b31a3355ba4aad9fc0f2d329072fd">dhcp_server_process</a> (void *arg, struct udp_pcb *upcb, struct pbuf *p, const ip_addr_t *src_addr, u16_t src_port)</td></tr>
+<tr class="memdesc:ad31b31a3355ba4aad9fc0f2d329072fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback UDP de lwIP que procesa datagramas DHCP entrantes y envía respuestas OFFER/ACK.  <br /></td></tr>
+<tr class="memitem:a3930af518fd87ebe481a23453ae92512" id="r_a3930af518fd87ebe481a23453ae92512"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3930af518fd87ebe481a23453ae92512">dhcp_server_init</a> (<a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *d, ip_addr_t *ip, ip_addr_t *nm)</td></tr>
+<tr class="memdesc:a3930af518fd87ebe481a23453ae92512"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa y arranca el servidor DHCP en el puerto UDP 67.  <br /></td></tr>
+<tr class="memitem:a27131e768ca3069f5e0f92af4a6a31d7" id="r_a27131e768ca3069f5e0f92af4a6a31d7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a27131e768ca3069f5e0f92af4a6a31d7">dhcp_server_deinit</a> (<a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *d)</td></tr>
+<tr class="memdesc:a27131e768ca3069f5e0f92af4a6a31d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene el servidor DHCP y libera el socket UDP asociado.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del protocolo DHCP (RFC 2131) sobre UDP en lwIP para la Raspberry Pi Pico W. </p>
+<p>Procesa tramas DHCP DISCOVER y DHCP REQUEST recibidas en el puerto 67, gestiona la asignación y reutilización de direcciones IP en una tabla de arrendamientos (leases) y responde mediante broadcast UDP hacia el puerto 68 con las opciones de red (máscara, router, DNS y tiempo de concesión).</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a60469053d22ff7787a431363392f1417" name="a60469053d22ff7787a431363392f1417"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60469053d22ff7787a431363392f1417">&#9670;&#160;</a></span>DEFAULT_LEASE_TIME_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DEFAULT_LEASE_TIME_S&#160;&#160;&#160;(24u * 60u * 60u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Duración predeterminada de la concesión de dirección IP (24 horas en segundos). </p>
+
+</div>
+</div>
+<a id="a3cca70105d2c42c3381829f456446e0e" name="a3cca70105d2c42c3381829f456446e0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cca70105d2c42c3381829f456446e0e">&#9670;&#160;</a></span>DHCP_ACK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_ACK&#160;&#160;&#160;5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de mensaje DHCPACK (confirmación definitiva de asignación de IP). </p>
+
+</div>
+</div>
+<a id="a368aca81d0a71853aa3939f546cc25ae" name="a368aca81d0a71853aa3939f546cc25ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a368aca81d0a71853aa3939f546cc25ae">&#9670;&#160;</a></span>DHCP_DISCOVER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_DISCOVER&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de mensaje DHCPDISCOVER (búsqueda de servidores disponibles). </p>
+
+</div>
+</div>
+<a id="a1a8978b035276e2d6601bd55cdf35d53" name="a1a8978b035276e2d6601bd55cdf35d53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a8978b035276e2d6601bd55cdf35d53">&#9670;&#160;</a></span>DHCP_MIN_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_MIN_SIZE&#160;&#160;&#160;240</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tamaño mínimo válido en bytes de un paquete DHCP (cabecera fija + magic cookie). </p>
+
+</div>
+</div>
+<a id="a4649df4abbae20e28fe422d09decd450" name="a4649df4abbae20e28fe422d09decd450"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4649df4abbae20e28fe422d09decd450">&#9670;&#160;</a></span>DHCP_OFFER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OFFER&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de mensaje DHCPOFFER (oferta de dirección IP del servidor). </p>
+
+</div>
+</div>
+<a id="a4c1c0549302d446b953556e17dc18dcb" name="a4c1c0549302d446b953556e17dc18dcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c1c0549302d446b953556e17dc18dcb">&#9670;&#160;</a></span>DHCP_OP_REPLY</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OP_REPLY&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Código de operación BOOTP/DHCP para respuestas enviadas por el servidor. </p>
+
+</div>
+</div>
+<a id="af6c333ed6910b1f294f4bf436945e244" name="af6c333ed6910b1f294f4bf436945e244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c333ed6910b1f294f4bf436945e244">&#9670;&#160;</a></span>DHCP_OP_REQUEST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OP_REQUEST&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Código de operación BOOTP/DHCP para peticiones enviadas por el cliente. </p>
+
+</div>
+</div>
+<a id="a6e98920e343e20a214f685eebfd5a7e3" name="a6e98920e343e20a214f685eebfd5a7e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e98920e343e20a214f685eebfd5a7e3">&#9670;&#160;</a></span>DHCP_OPT_DNS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_DNS&#160;&#160;&#160;6</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 6: Servidor de nombres de dominio (DNS). </p>
+
+</div>
+</div>
+<a id="aef904623b711662a8d3d96a64f0abd6e" name="aef904623b711662a8d3d96a64f0abd6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef904623b711662a8d3d96a64f0abd6e">&#9670;&#160;</a></span>DHCP_OPT_END</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_END&#160;&#160;&#160;255</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 255: Marcador de fin de opciones DHCP. </p>
+
+</div>
+</div>
+<a id="a73cfa5555565473342a2fc16615fa50a" name="a73cfa5555565473342a2fc16615fa50a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73cfa5555565473342a2fc16615fa50a">&#9670;&#160;</a></span>DHCP_OPT_LEASE_TIME</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_LEASE_TIME&#160;&#160;&#160;51</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 51: Tiempo de duración del arrendamiento IP en segundos. </p>
+
+</div>
+</div>
+<a id="a54dcbea3b3601f3175a3b778a3f7ac7d" name="a54dcbea3b3601f3175a3b778a3f7ac7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54dcbea3b3601f3175a3b778a3f7ac7d">&#9670;&#160;</a></span>DHCP_OPT_MSG_TYPE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_MSG_TYPE&#160;&#160;&#160;53</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 53: Tipo de mensaje DHCP (Discover, Offer, Request, Ack). </p>
+
+</div>
+</div>
+<a id="aa354818bbddd42c73d7ef5417ab7871e" name="aa354818bbddd42c73d7ef5417ab7871e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa354818bbddd42c73d7ef5417ab7871e">&#9670;&#160;</a></span>DHCP_OPT_PAD</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_PAD&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 0: Relleno (Padding) de un byte. </p>
+
+</div>
+</div>
+<a id="abb33da0f0698cb08c7a775454a80f208" name="abb33da0f0698cb08c7a775454a80f208"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb33da0f0698cb08c7a775454a80f208">&#9670;&#160;</a></span>DHCP_OPT_REQUESTED_IP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_REQUESTED_IP&#160;&#160;&#160;50</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 50: Dirección IP solicitada explícitamente por el cliente. </p>
+
+</div>
+</div>
+<a id="a0f37562e3e0621ff04556abafba86af9" name="a0f37562e3e0621ff04556abafba86af9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f37562e3e0621ff04556abafba86af9">&#9670;&#160;</a></span>DHCP_OPT_ROUTER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_ROUTER&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 3: Puerta de enlace predeterminada (Router). </p>
+
+</div>
+</div>
+<a id="af0c451518f58785ac4ab8f6944780d36" name="af0c451518f58785ac4ab8f6944780d36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0c451518f58785ac4ab8f6944780d36">&#9670;&#160;</a></span>DHCP_OPT_SERVER_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_SERVER_ID&#160;&#160;&#160;54</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 54: Identificador (IP) del servidor DHCP. </p>
+
+</div>
+</div>
+<a id="a79d405d643cf05eb25322eaa15a5525d" name="a79d405d643cf05eb25322eaa15a5525d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79d405d643cf05eb25322eaa15a5525d">&#9670;&#160;</a></span>DHCP_OPT_SUBNET_MASK</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_OPT_SUBNET_MASK&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Opción DHCP 1: Máscara de subred (Subnet Mask). </p>
+
+</div>
+</div>
+<a id="a98a346c53c91848070fd980a98fa77d1" name="a98a346c53c91848070fd980a98fa77d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98a346c53c91848070fd980a98fa77d1">&#9670;&#160;</a></span>DHCP_REQUEST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCP_REQUEST&#160;&#160;&#160;3</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tipo de mensaje DHCPREQUEST (solicitud o renovación de IP por parte del cliente). </p>
+
+</div>
+</div>
+<a id="a2ec7c07582818f2f537eefe072fafe83" name="a2ec7c07582818f2f537eefe072fafe83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2ec7c07582818f2f537eefe072fafe83">&#9670;&#160;</a></span>PORT_DHCP_CLIENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PORT_DHCP_CLIENT&#160;&#160;&#160;68</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puerto UDP estándar de escucha del cliente DHCP (BOOTPC). </p>
+
+</div>
+</div>
+<a id="a7b9c465a07495c94a8fb63f7ff83d1b6" name="a7b9c465a07495c94a8fb63f7ff83d1b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b9c465a07495c94a8fb63f7ff83d1b6">&#9670;&#160;</a></span>PORT_DHCP_SERVER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PORT_DHCP_SERVER&#160;&#160;&#160;67</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puerto UDP estándar de escucha del servidor DHCP (BOOTPS). </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a27131e768ca3069f5e0f92af4a6a31d7" name="a27131e768ca3069f5e0f92af4a6a31d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27131e768ca3069f5e0f92af4a6a31d7">&#9670;&#160;</a></span>dhcp_server_deinit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dhcp_server_deinit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene el servidor DHCP y libera el socket UDP asociado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">d</td><td>Puntero a la instancia activa de <a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296" title="dhcp_server_t">dhcp_server_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3930af518fd87ebe481a23453ae92512" name="a3930af518fd87ebe481a23453ae92512"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3930af518fd87ebe481a23453ae92512">&#9670;&#160;</a></span>dhcp_server_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dhcp_server_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>ip</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>nm</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa y arranca el servidor DHCP en el puerto UDP 67. </p>
+<p>Reinicia la tabla de arrendamientos, configura la IP y máscara de subred del punto de acceso y registra el callback UDP de lwIP para atender mensajes DHCP DISCOVER y REQUEST.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">d</td><td>Puntero a la estructura de control <a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296" title="dhcp_server_t">dhcp_server_t</a> a inicializar. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ip</td><td>Puntero a la dirección IPv4 del servidor (puerta de enlace y DNS). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nm</td><td>Puntero a la máscara de subred de la red local. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad31b31a3355ba4aad9fc0f2d329072fd" name="ad31b31a3355ba4aad9fc0f2d329072fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad31b31a3355ba4aad9fc0f2d329072fd">&#9670;&#160;</a></span>dhcp_server_process()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dhcp_server_process </td>
+          <td>(</td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct udp_pcb *</td>          <td class="paramname"><span class="paramname"><em>upcb</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">struct pbuf *</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>src_addr</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">u16_t</td>          <td class="paramname"><span class="paramname"><em>src_port</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback UDP de lwIP que procesa datagramas DHCP entrantes y envía respuestas OFFER/ACK. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Puntero a la estructura <a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296" title="dhcp_server_t">dhcp_server_t</a>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">upcb</td><td>Bloque de control de protocolo UDP receptor. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p</td><td>Búfer de paquete lwIP con la trama DHCP recibida. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">src_addr</td><td>Dirección IP origen del datagrama (no utilizada). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">src_port</td><td>Puerto UDP origen del datagrama (no utilizado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a222d6a028b612588dc35ac9f0828b39c" name="a222d6a028b612588dc35ac9f0828b39c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a222d6a028b612588dc35ac9f0828b39c">&#9670;&#160;</a></span>find_or_alloc_slot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int find_or_alloc_slot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="dhcpserver_8h.html#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const uint8_t</td>          <td class="paramname"><span class="paramname"><em>mac</em></span>[6], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>preferred_slot</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Busca o asigna una ranura (slot) del pool de direcciones IP para una dirección MAC dada. </p>
+<p>Aplica cuatro criterios en orden de prioridad:</p><ol type="1">
+<li>Si el cliente solicitó una IP específica disponible o ya asignada a su MAC, la concede.</li>
+<li>Si la MAC ya tiene un registro previo en la tabla, reutiliza su misma IP.</li>
+<li>Asigna la primera ranura libre o cuyo arrendamiento haya expirado.</li>
+<li>Si el pool está lleno, recicla la ranura con el tiempo de expiración más antiguo.</li>
+</ol>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">d</td><td>Puntero a la instancia del servidor DHCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">mac</td><td>Dirección MAC de 6 bytes del cliente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">preferred_slot</td><td>Índice de ranura preferido (-1 si el cliente no pidió una IP válida). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Índice de ranura asignado dentro del rango <code></code>[0, DHCPS_MAX_IP - 1]. </dd></dl>
+
+</div>
+</div>
+<a id="ab0621807dd1bb3b64267c9fa7130285d" name="ab0621807dd1bb3b64267c9fa7130285d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0621807dd1bb3b64267c9fa7130285d">&#9670;&#160;</a></span>now_seconds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t now_seconds </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Obtiene el tiempo transcurrido desde el arranque del microcontrolador en segundos. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Segundos enteros desde el inicio del sistema. </dd></dl>
+
+</div>
+</div>
+<a id="a6437ae96aaba3298a3772a04c440c9a2" name="a6437ae96aaba3298a3772a04c440c9a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6437ae96aaba3298a3772a04c440c9a2">&#9670;&#160;</a></span>opt_write_bytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void opt_write_bytes </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t **</td>          <td class="paramname"><span class="paramname"><em>opt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>len</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const void *</td>          <td class="paramname"><span class="paramname"><em>data</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe una opción DHCP con formato TLV (Tipo-Longitud-Valor) y avanza el puntero. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">opt</td><td>Doble puntero a la posición actual dentro del arreglo de opciones DHCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">code</td><td>Código numérico de la opción DHCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Longitud en bytes de los datos de la opción. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Puntero a los bytes de valor de la opción. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a755c8c25b66a51a7e2d4c709a3c03e54" name="a755c8c25b66a51a7e2d4c709a3c03e54"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a755c8c25b66a51a7e2d4c709a3c03e54">&#9670;&#160;</a></span>opt_write_u8()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void opt_write_u8 </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t **</td>          <td class="paramname"><span class="paramname"><em>opt</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>code</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>val</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe una opción DHCP de 1 byte de longitud y avanza el puntero. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">opt</td><td>Doble puntero a la posición actual dentro del arreglo de opciones DHCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">code</td><td>Código numérico de la opción DHCP. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">val</td><td>Valor de 8 bits a escribir. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_05bc14ed92c2cba8e0eca8efc71e3b68.html">terceros</a></li><li class="navelem"><a href="dhcpserver_8c.html">dhcpserver.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo src/Prueba_de_sensores.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_prueba__de__sensores_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo Prueba_de_sensores.c</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;math.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &quot;pico/stdlib.h&quot;</code><br />
+<code>#include &quot;hardware/adc.h&quot;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="_g_u_v_a-_s12_s_d_8h_source.html">GUVA-S12SD.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="modulo___m_h___r_d_8h_source.html">modulo_MH_RD.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_c_a___b_m_e280__temp__hume_8h_source.html">CA_BME280_temp_hume.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_i2_c__driver_8h_source.html">I2C_driver.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="_d_s3231___reloj_8h_source.html">DS3231_Reloj.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="anemometro_8h_source.html">anemometro.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="veleta_8h_source.html">veleta.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="logger__sd_8h_source.html">logger_sd.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="wifi__nodered_8h_source.html">wifi_nodered.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a739307c2c18bfe3fd8c80446b7257d01" id="r_a739307c2c18bfe3fd8c80446b7257d01"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a739307c2c18bfe3fd8c80446b7257d01">INTERVALO_S</a>&#160;&#160;&#160;10</td></tr>
+<tr class="memdesc:a739307c2c18bfe3fd8c80446b7257d01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Período nominal de muestreo en segundos entre ciclos consecutivos de adquisición (debe superar el tiempo de medición + SD + Wi-Fi).  <br /></td></tr>
+<tr class="memitem:af15918bcf81ec4927800745cc963cf6c" id="r_af15918bcf81ec4927800745cc963cf6c"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#af15918bcf81ec4927800745cc963cf6c">FORZAR_PONER_HORA</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memdesc:af15918bcf81ec4927800745cc963cf6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bandera de compilación para forzar la sincronización inicial del RTC con la fecha/hora de compilación (<code>1</code> = forzar, <code>0</code> = solo si <code>OSF</code> está activo).  <br /></td></tr>
+<tr class="memitem:a18aefd12ad84d4c33dc97923cb821e47" id="r_a18aefd12ad84d4c33dc97923cb821e47"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a18aefd12ad84d4c33dc97923cb821e47">I2C_SDA</a>&#160;&#160;&#160;4</td></tr>
+<tr class="memdesc:a18aefd12ad84d4c33dc97923cb821e47"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pin GPIO de la Raspberry Pi Pico W asignado a la línea de datos SDA del bus <code>i2c0</code>.  <br /></td></tr>
+<tr class="memitem:a212ca328a6409c98f8c3dfbbe1ba561d" id="r_a212ca328a6409c98f8c3dfbbe1ba561d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a212ca328a6409c98f8c3dfbbe1ba561d">I2C_SCL</a>&#160;&#160;&#160;5</td></tr>
+<tr class="memdesc:a212ca328a6409c98f8c3dfbbe1ba561d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pin GPIO de la Raspberry Pi Pico W asignado a la línea de reloj SCL del bus <code>i2c0</code>.  <br /></td></tr>
+<tr class="memitem:a42d22741c707cc8efa7b8313c855fef2" id="r_a42d22741c707cc8efa7b8313c855fef2"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a42d22741c707cc8efa7b8313c855fef2">NODERED_HOST</a>&#160;&#160;&#160;&quot;tu-servidor-nodered.com&quot;</td></tr>
+<tr class="memdesc:a42d22741c707cc8efa7b8313c855fef2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nombre de dominio o dirección IP del servidor destino que aloja el flujo Node-RED.  <br /></td></tr>
+<tr class="memitem:a3b4827e4fa1e071e9abcf64e138fe310" id="r_a3b4827e4fa1e071e9abcf64e138fe310"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3b4827e4fa1e071e9abcf64e138fe310">NODERED_PORT</a>&#160;&#160;&#160;1880</td></tr>
+<tr class="memdesc:a3b4827e4fa1e071e9abcf64e138fe310"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puerto TCP del servicio HTTP de Node-RED.  <br /></td></tr>
+<tr class="memitem:a4c3f9f51677ac2c93820338fbae9e41f" id="r_a4c3f9f51677ac2c93820338fbae9e41f"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a4c3f9f51677ac2c93820338fbae9e41f">NODERED_PATH</a>&#160;&#160;&#160;&quot;/meteo&quot;</td></tr>
+<tr class="memdesc:a4c3f9f51677ac2c93820338fbae9e41f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ruta del endpoint HTTP POST en Node-RED donde se publican las tramas JSON meteorológicas.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:af75ffb08e2f02a36cb7367d1b22b6b0b" id="r_af75ffb08e2f02a36cb7367d1b22b6b0b"><td class="memItemLeft">static <a class="el" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#af75ffb08e2f02a36cb7367d1b22b6b0b">fecha_de_compilacion</a> (void)</td></tr>
+<tr class="memdesc:af75ffb08e2f02a36cb7367d1b22b6b0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la fecha y hora de compilación del firmware a partir de las macros estándar <code>__DATE__</code> y <code>__TIME__</code>.  <br /></td></tr>
+<tr class="memitem:a40f752e99c2c91d495226d9bc8a21bf7" id="r_a40f752e99c2c91d495226d9bc8a21bf7"><td class="memItemLeft">static const char *&#160;</td><td class="memItemRight"><a class="el" href="#a40f752e99c2c91d495226d9bc8a21bf7">grados_a_cardinal</a> (float deg)</td></tr>
+<tr class="memdesc:a40f752e99c2c91d495226d9bc8a21bf7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convierte un ángulo azimutal en grados [0°, 360°) al rumbo cardinal de 8 direcciones.  <br /></td></tr>
+<tr class="memitem:a0ca7e71d8450f785b7b41197b2e83700" id="r_a0ca7e71d8450f785b7b41197b2e83700"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a0ca7e71d8450f785b7b41197b2e83700">construir_json_meteo</a> (const <a class="el" href="structregistro__meteo__t.html">registro_meteo_t</a> *reg, char *buf, size_t buf_size)</td></tr>
+<tr class="memdesc:a0ca7e71d8450f785b7b41197b2e83700"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializa una muestra meteorológica completa (<a class="el" href="structregistro__meteo__t.html" title="registro_meteo_t">registro_meteo_t</a>) en una cadena JSON válida para Node-RED.  <br /></td></tr>
+<tr class="memitem:a4ae61ee451274a69211cb2482229f1dd" id="r_a4ae61ee451274a69211cb2482229f1dd"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a4ae61ee451274a69211cb2482229f1dd">leer_veleta</a> (<a class="el" href="structas5600__t.html">as5600_t</a> *dev, float *dir_deg)</td></tr>
+<tr class="memdesc:a4ae61ee451274a69211cb2482229f1dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ejecuta una lectura completa del sensor angular AS5600 esperando la interrupción I2C mediante <code>__wfi()</code>.  <br /></td></tr>
+<tr class="memitem:ae5729147686095204bbde964d6eb4f8d" id="r_ae5729147686095204bbde964d6eb4f8d"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ae5729147686095204bbde964d6eb4f8d">cb_gpio</a> (uint gpio, uint32_t eventos)</td></tr>
+<tr class="memdesc:ae5729147686095204bbde964d6eb4f8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rutina de callback de interrupción externa GPIO para la señal <code>INT/SQW</code> del DS3231.  <br /></td></tr>
+<tr class="memitem:a23d38fe3b246e11230958b9180825187" id="r_a23d38fe3b246e11230958b9180825187"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a23d38fe3b246e11230958b9180825187">dormir_hasta_alarma</a> (void)</td></tr>
+<tr class="memdesc:a23d38fe3b246e11230958b9180825187"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pone el microcontrolador en estado de reposo (<code>__wfi()</code>) hasta el flanco de bajada de la alarma del RTC.  <br /></td></tr>
+<tr class="memitem:a840291bc02cba5474a4cb46a9b9566fe" id="r_a840291bc02cba5474a4cb46a9b9566fe"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a840291bc02cba5474a4cb46a9b9566fe">main</a> (void)</td></tr>
+<tr class="memdesc:a840291bc02cba5474a4cb46a9b9566fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Función principal del firmware de la estación meteorológica Meteoro.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ac17203fec4b8849bd803669e48629491" id="r_ac17203fec4b8849bd803669e48629491"><td class="memItemLeft">static volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#ac17203fec4b8849bd803669e48629491">g_alarma</a> = false</td></tr>
+<tr class="memdesc:ac17203fec4b8849bd803669e48629491"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bandera volátil activada por la ISR del pin GPIO cuando dispara la alarma del RTC DS3231.  <br /></td></tr>
+</table>
+<a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="af15918bcf81ec4927800745cc963cf6c" name="af15918bcf81ec4927800745cc963cf6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af15918bcf81ec4927800745cc963cf6c">&#9670;&#160;</a></span>FORZAR_PONER_HORA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define FORZAR_PONER_HORA&#160;&#160;&#160;0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Bandera de compilación para forzar la sincronización inicial del RTC con la fecha/hora de compilación (<code>1</code> = forzar, <code>0</code> = solo si <code>OSF</code> está activo). </p>
+
+</div>
+</div>
+<a id="a212ca328a6409c98f8c3dfbbe1ba561d" name="a212ca328a6409c98f8c3dfbbe1ba561d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a212ca328a6409c98f8c3dfbbe1ba561d">&#9670;&#160;</a></span>I2C_SCL</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_SCL&#160;&#160;&#160;5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pin GPIO de la Raspberry Pi Pico W asignado a la línea de reloj SCL del bus <code>i2c0</code>. </p>
+
+</div>
+</div>
+<a id="a18aefd12ad84d4c33dc97923cb821e47" name="a18aefd12ad84d4c33dc97923cb821e47"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18aefd12ad84d4c33dc97923cb821e47">&#9670;&#160;</a></span>I2C_SDA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_SDA&#160;&#160;&#160;4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pin GPIO de la Raspberry Pi Pico W asignado a la línea de datos SDA del bus <code>i2c0</code>. </p>
+
+</div>
+</div>
+<a id="a739307c2c18bfe3fd8c80446b7257d01" name="a739307c2c18bfe3fd8c80446b7257d01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a739307c2c18bfe3fd8c80446b7257d01">&#9670;&#160;</a></span>INTERVALO_S</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define INTERVALO_S&#160;&#160;&#160;10</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Período nominal de muestreo en segundos entre ciclos consecutivos de adquisición (debe superar el tiempo de medición + SD + Wi-Fi). </p>
+
+</div>
+</div>
+<a id="a42d22741c707cc8efa7b8313c855fef2" name="a42d22741c707cc8efa7b8313c855fef2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42d22741c707cc8efa7b8313c855fef2">&#9670;&#160;</a></span>NODERED_HOST</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NODERED_HOST&#160;&#160;&#160;&quot;tu-servidor-nodered.com&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Nombre de dominio o dirección IP del servidor destino que aloja el flujo Node-RED. </p>
+
+</div>
+</div>
+<a id="a4c3f9f51677ac2c93820338fbae9e41f" name="a4c3f9f51677ac2c93820338fbae9e41f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c3f9f51677ac2c93820338fbae9e41f">&#9670;&#160;</a></span>NODERED_PATH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NODERED_PATH&#160;&#160;&#160;&quot;/meteo&quot;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ruta del endpoint HTTP POST en Node-RED donde se publican las tramas JSON meteorológicas. </p>
+
+</div>
+</div>
+<a id="a3b4827e4fa1e071e9abcf64e138fe310" name="a3b4827e4fa1e071e9abcf64e138fe310"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b4827e4fa1e071e9abcf64e138fe310">&#9670;&#160;</a></span>NODERED_PORT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define NODERED_PORT&#160;&#160;&#160;1880</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puerto TCP del servicio HTTP de Node-RED. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="ae5729147686095204bbde964d6eb4f8d" name="ae5729147686095204bbde964d6eb4f8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5729147686095204bbde964d6eb4f8d">&#9670;&#160;</a></span>cb_gpio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void cb_gpio </td>
+          <td>(</td>
+          <td class="paramtype">uint</td>          <td class="paramname"><span class="paramname"><em>gpio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>eventos</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Rutina de callback de interrupción externa GPIO para la señal <code>INT/SQW</code> del DS3231. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gpio</td><td>Número de pin GPIO que disparó la interrupción (no utilizado). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">eventos</td><td>Máscara de eventos de flanco detectados (no utilizado). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0ca7e71d8450f785b7b41197b2e83700" name="a0ca7e71d8450f785b7b41197b2e83700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ca7e71d8450f785b7b41197b2e83700">&#9670;&#160;</a></span>construir_json_meteo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool construir_json_meteo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structregistro__meteo__t.html">registro_meteo_t</a> *</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">char *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>buf_size</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Serializa una muestra meteorológica completa (<a class="el" href="structregistro__meteo__t.html" title="registro_meteo_t">registro_meteo_t</a>) en una cadena JSON válida para Node-RED. </p>
+<p>Formatea cada campo validando banderas de estado (<code>hora_ok</code>, <code>veleta_ok</code>, <code>bme_ok</code>) y finitud de punto flotante (<code>isfinite()</code>), sustituyendo por <code>null</code> cualquier magnitud inválida o no disponible.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Puntero al registro meteorológico con las mediciones adquiridas. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">buf</td><td>Búfer de destino donde se escribirá el objeto JSON terminado en carácter nulo. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">buf_size</td><td>Tamaño máximo en bytes del búfer <code class="param">buf</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el JSON se generó completamente sin truncamiento dentro de <code class="param">buf_size</code>. </dd>
+<dd>
+false Si ocurrió un error de formato o el búfer resultó insuficiente. </dd></dl>
+
+</div>
+</div>
+<a id="a23d38fe3b246e11230958b9180825187" name="a23d38fe3b246e11230958b9180825187"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23d38fe3b246e11230958b9180825187">&#9670;&#160;</a></span>dormir_hasta_alarma()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dormir_hasta_alarma </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Pone el microcontrolador en estado de reposo (<code>__wfi()</code>) hasta el flanco de bajada de la alarma del RTC. </p>
+<p>Habilita la interrupción por flanco de bajada en <a class="el" href="_d_s3231___reloj_8h.html#aede58e5a5043ee398b6a1dbb43e6c058" title="DS3231_Reloj_INT_GPIO">DS3231_Reloj_INT_GPIO</a>, comprueba si la línea ya se encontraba en nivel bajo para evitar condiciones de carrera y entra en un bucle atómico con <code>__wfi()</code> hasta que cb_gpio active g_alarma. </p>
+
+</div>
+</div>
+<a id="af75ffb08e2f02a36cb7367d1b22b6b0b" name="af75ffb08e2f02a36cb7367d1b22b6b0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af75ffb08e2f02a36cb7367d1b22b6b0b">&#9670;&#160;</a></span>fecha_de_compilacion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a> fecha_de_compilacion </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Obtiene la fecha y hora de compilación del firmware a partir de las macros estándar <code>__DATE__</code> y <code>__TIME__</code>. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>Estructura <a class="el" href="struct_d_s3231___reloj__fecha__t.html" title="DS3231_Reloj_fecha_t">DS3231_Reloj_fecha_t</a> inicializada con la marca temporal de compilación. </dd></dl>
+
+</div>
+</div>
+<a id="a40f752e99c2c91d495226d9bc8a21bf7" name="a40f752e99c2c91d495226d9bc8a21bf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40f752e99c2c91d495226d9bc8a21bf7">&#9670;&#160;</a></span>grados_a_cardinal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * grados_a_cardinal </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>deg</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Convierte un ángulo azimutal en grados [0°, 360°) al rumbo cardinal de 8 direcciones. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">deg</td><td>Dirección del viento en grados respecto al Norte geográfico. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Cadena constante con la abreviatura del punto cardinal ("N", "NE", "E", "SE", "S", "SO", "O" o "NO"). </dd></dl>
+
+</div>
+</div>
+<a id="a4ae61ee451274a69211cb2482229f1dd" name="a4ae61ee451274a69211cb2482229f1dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ae61ee451274a69211cb2482229f1dd">&#9670;&#160;</a></span>leer_veleta()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool leer_veleta </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structas5600__t.html">as5600_t</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>dir_deg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ejecuta una lectura completa del sensor angular AS5600 esperando la interrupción I2C mediante <code>__wfi()</code>. </p>
+<p>Dispara la transacción no bloqueante con <a class="el" href="veleta_8c.html#a9cec64302de49a181a8c03d8cbabd5a7" title="as5600_trigger_read">as5600_trigger_read</a>, suspende el núcleo con la instrucción ARM <code>__wfi()</code> hasta que la ISR I2C complete la trama (aplicando un timeout de 5 ms) y extrae el ángulo calibrado verificando que el campo magnético del imán esté en rango óptimo.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">dev</td><td>Puntero a la instancia del sensor <a class="el" href="structas5600__t.html" title="as5600_t">as5600_t</a>. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dir_deg</td><td>Puntero donde se almacenará la dirección del viento en grados [0.0°, 360.0°). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la lectura I2C finalizó con éxito y el imán fue detectado en rango (<code>magnet_ok</code> == true). </dd>
+<dd>
+false Si ocurrió error en el bus I2C, venció el tiempo de espera o el imán está fuera de rango. </dd></dl>
+
+</div>
+</div>
+<a id="a840291bc02cba5474a4cb46a9b9566fe" name="a840291bc02cba5474a4cb46a9b9566fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a840291bc02cba5474a4cb46a9b9566fe">&#9670;&#160;</a></span>main()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int main </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Función principal del firmware de la estación meteorológica Meteoro. </p>
+<p>Ejecuta la secuencia de arranque de hardware y subsistemas, sincroniza el reloj DS3231 si es necesario, establece la conectividad Wi-Fi (o inicia el portal cautivo de configuración) y entra en el lazo infinito de adquisición, almacenamiento en microSD, envío HTTP POST a Node-RED, diagnóstico por puerto serie y suspensión sincronizada por alarma RTC cada <a class="el" href="#a739307c2c18bfe3fd8c80446b7257d01" title="INTERVALO_S">INTERVALO_S</a> segundos.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>int Código de salida estándar (nunca retorna en operación normal). </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="ac17203fec4b8849bd803669e48629491" name="ac17203fec4b8849bd803669e48629491"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac17203fec4b8849bd803669e48629491">&#9670;&#160;</a></span>g_alarma</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool g_alarma = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bandera volátil activada por la ISR del pin GPIO cuando dispara la alarma del RTC DS3231. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_prueba__de__sensores_8c.html">Prueba_de_sensores.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

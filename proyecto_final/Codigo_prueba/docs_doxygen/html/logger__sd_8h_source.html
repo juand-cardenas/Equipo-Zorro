@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Archivo de código fuente storage/logger_sd.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('logger__sd_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">logger_sd.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="logger__sd_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifndef LOGGER_SD_H</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define LOGGER_SD_H</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="preprocessor">#include &quot;<a class="code" href="_d_s3231___reloj_8h.html">DS3231_Reloj.h</a>&quot;</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
+<div class="foldopen" id="foldopen00031" data-start="{" data-end="};">
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html">   31</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a5cbe0010d7f11a9155f181120ed0ae78">   32</a></span>    <a class="code hl_struct" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a> <a class="code hl_variable" href="structregistro__meteo__t.html#a5cbe0010d7f11a9155f181120ed0ae78">fecha</a>;     </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a4f2d1926b1bfbf5a8b19224a7d12217b">   33</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a4f2d1926b1bfbf5a8b19224a7d12217b">hora_ok</a>;                   </div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a47e42d97d7a8df9ca1d04df31a19eab7">   34</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a47e42d97d7a8df9ca1d04df31a19eab7">indice_uv</a>;                </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a80049bc2dfeba474cf9d0751376ab96d">   35</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a80049bc2dfeba474cf9d0751376ab96d">lluvia_pct</a>;               </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a13e74d2e4d1c11fb53a0afcf63560a2a">   36</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a13e74d2e4d1c11fb53a0afcf63560a2a">viento_ms</a>;                </div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a58ac6408c97873680879b003122b0661">   37</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a58ac6408c97873680879b003122b0661">rafaga_ms</a>;                </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a7cb3564bd296559f06cf72b0c64def8f">   38</a></span>    uint8_t <a class="code hl_variable" href="structregistro__meteo__t.html#a7cb3564bd296559f06cf72b0c64def8f">beaufort</a>;               </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#aa9b217323e62b5aeeea46547c584efbd">   39</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structregistro__meteo__t.html#aa9b217323e62b5aeeea46547c584efbd">veleta_ok</a>;                 </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a07e5bcbe9a51d26f9c69713e0f21caa6">   40</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a07e5bcbe9a51d26f9c69713e0f21caa6">direccion_deg</a>;            </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a677cabf1d544eaf14229d130151028be">   41</a></span>    <span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_variable" href="structregistro__meteo__t.html#a677cabf1d544eaf14229d130151028be">direccion_cardinal</a>; </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a37b90e577f35f45c0b60ebf422e44440">   42</a></span>    <span class="keywordtype">bool</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a37b90e577f35f45c0b60ebf422e44440">bme_ok</a>;                    </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a10aa9d025b4a09a420126fb30f37a8af">   43</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a10aa9d025b4a09a420126fb30f37a8af">temp_c</a>;                   </div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#a2828d8361481e51a88ed4c9fb006f724">   44</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#a2828d8361481e51a88ed4c9fb006f724">hum_pct</a>;                  </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="structregistro__meteo__t.html#aeabe9af7651d22af6fb177b8e5fbaead">   45</a></span>    <span class="keywordtype">float</span> <a class="code hl_variable" href="structregistro__meteo__t.html#aeabe9af7651d22af6fb177b8e5fbaead">pres_hpa</a>;                 </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>} <a class="code hl_struct" href="structregistro__meteo__t.html">registro_meteo_t</a>;</div>
+</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span><span class="keywordtype">bool</span> <a class="code hl_function" href="logger__sd_8c.html#a94432ccf350db50e765d527a134bea0a">logger_sd_init</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span></div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><span class="keywordtype">bool</span> <a class="code hl_function" href="logger__sd_8c.html#a51bfb0e083d81b7c8711d2912d86c7d8">logger_sd_guardar</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structregistro__meteo__t.html">registro_meteo_t</a> *r);</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span><span class="preprocessor">#endif </span><span class="comment">/* LOGGER_SD_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="a_d_s3231___reloj_8h_html"><div class="ttname"><a href="_d_s3231___reloj_8h.html">DS3231_Reloj.h</a></div><div class="ttdoc">Interfaz del controlador I2C para el reloj de tiempo real (RTC) Maxim DS3231.</div></div>
+<div class="ttc" id="alogger__sd_8c_html_a51bfb0e083d81b7c8711d2912d86c7d8"><div class="ttname"><a href="logger__sd_8c.html#a51bfb0e083d81b7c8711d2912d86c7d8">logger_sd_guardar</a></div><div class="ttdeci">bool logger_sd_guardar(const registro_meteo_t *r)</div><div class="ttdoc">Formatea y guarda un registro meteorológico como una nueva fila en el archivo CSV.</div><div class="ttdef"><b>Definición</b> logger_sd.c:65</div></div>
+<div class="ttc" id="alogger__sd_8c_html_a94432ccf350db50e765d527a134bea0a"><div class="ttname"><a href="logger__sd_8c.html#a94432ccf350db50e765d527a134bea0a">logger_sd_init</a></div><div class="ttdeci">bool logger_sd_init(void)</div><div class="ttdoc">Monta el sistema de archivos FatFs en la tarjeta microSD y prepara el archivo CSV.</div><div class="ttdef"><b>Definición</b> logger_sd.c:38</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a></div><div class="ttdoc">Estructura que representa una marca completa de fecha y hora calendario.</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:36</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html"><div class="ttname"><a href="structregistro__meteo__t.html">registro_meteo_t</a></div><div class="ttdoc">Estructura que agrupa una muestra completa de todos los sensores meteorológicos.</div><div class="ttdef"><b>Definición</b> logger_sd.h:31</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a07e5bcbe9a51d26f9c69713e0f21caa6"><div class="ttname"><a href="structregistro__meteo__t.html#a07e5bcbe9a51d26f9c69713e0f21caa6">registro_meteo_t::direccion_deg</a></div><div class="ttdeci">float direccion_deg</div><div class="ttdef"><b>Definición</b> logger_sd.h:40</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a10aa9d025b4a09a420126fb30f37a8af"><div class="ttname"><a href="structregistro__meteo__t.html#a10aa9d025b4a09a420126fb30f37a8af">registro_meteo_t::temp_c</a></div><div class="ttdeci">float temp_c</div><div class="ttdef"><b>Definición</b> logger_sd.h:43</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a13e74d2e4d1c11fb53a0afcf63560a2a"><div class="ttname"><a href="structregistro__meteo__t.html#a13e74d2e4d1c11fb53a0afcf63560a2a">registro_meteo_t::viento_ms</a></div><div class="ttdeci">float viento_ms</div><div class="ttdef"><b>Definición</b> logger_sd.h:36</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a2828d8361481e51a88ed4c9fb006f724"><div class="ttname"><a href="structregistro__meteo__t.html#a2828d8361481e51a88ed4c9fb006f724">registro_meteo_t::hum_pct</a></div><div class="ttdeci">float hum_pct</div><div class="ttdef"><b>Definición</b> logger_sd.h:44</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a37b90e577f35f45c0b60ebf422e44440"><div class="ttname"><a href="structregistro__meteo__t.html#a37b90e577f35f45c0b60ebf422e44440">registro_meteo_t::bme_ok</a></div><div class="ttdeci">bool bme_ok</div><div class="ttdef"><b>Definición</b> logger_sd.h:42</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a47e42d97d7a8df9ca1d04df31a19eab7"><div class="ttname"><a href="structregistro__meteo__t.html#a47e42d97d7a8df9ca1d04df31a19eab7">registro_meteo_t::indice_uv</a></div><div class="ttdeci">float indice_uv</div><div class="ttdef"><b>Definición</b> logger_sd.h:34</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a4f2d1926b1bfbf5a8b19224a7d12217b"><div class="ttname"><a href="structregistro__meteo__t.html#a4f2d1926b1bfbf5a8b19224a7d12217b">registro_meteo_t::hora_ok</a></div><div class="ttdeci">bool hora_ok</div><div class="ttdef"><b>Definición</b> logger_sd.h:33</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a58ac6408c97873680879b003122b0661"><div class="ttname"><a href="structregistro__meteo__t.html#a58ac6408c97873680879b003122b0661">registro_meteo_t::rafaga_ms</a></div><div class="ttdeci">float rafaga_ms</div><div class="ttdef"><b>Definición</b> logger_sd.h:37</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a5cbe0010d7f11a9155f181120ed0ae78"><div class="ttname"><a href="structregistro__meteo__t.html#a5cbe0010d7f11a9155f181120ed0ae78">registro_meteo_t::fecha</a></div><div class="ttdeci">DS3231_Reloj_fecha_t fecha</div><div class="ttdef"><b>Definición</b> logger_sd.h:32</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a677cabf1d544eaf14229d130151028be"><div class="ttname"><a href="structregistro__meteo__t.html#a677cabf1d544eaf14229d130151028be">registro_meteo_t::direccion_cardinal</a></div><div class="ttdeci">const char * direccion_cardinal</div><div class="ttdef"><b>Definición</b> logger_sd.h:41</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a7cb3564bd296559f06cf72b0c64def8f"><div class="ttname"><a href="structregistro__meteo__t.html#a7cb3564bd296559f06cf72b0c64def8f">registro_meteo_t::beaufort</a></div><div class="ttdeci">uint8_t beaufort</div><div class="ttdef"><b>Definición</b> logger_sd.h:38</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_a80049bc2dfeba474cf9d0751376ab96d"><div class="ttname"><a href="structregistro__meteo__t.html#a80049bc2dfeba474cf9d0751376ab96d">registro_meteo_t::lluvia_pct</a></div><div class="ttdeci">float lluvia_pct</div><div class="ttdef"><b>Definición</b> logger_sd.h:35</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_aa9b217323e62b5aeeea46547c584efbd"><div class="ttname"><a href="structregistro__meteo__t.html#aa9b217323e62b5aeeea46547c584efbd">registro_meteo_t::veleta_ok</a></div><div class="ttdeci">bool veleta_ok</div><div class="ttdef"><b>Definición</b> logger_sd.h:39</div></div>
+<div class="ttc" id="astructregistro__meteo__t_html_aeabe9af7651d22af6fb177b8e5fbaead"><div class="ttname"><a href="structregistro__meteo__t.html#aeabe9af7651d22af6fb177b8e5fbaead">registro_meteo_t::pres_hpa</a></div><div class="ttdeci">float pres_hpa</div><div class="ttdef"><b>Definición</b> logger_sd.h:45</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_70f20ecf11358dff00a0daf546d3147e.html">storage</a></li><li class="navelem"><a href="logger__sd_8h.html">logger_sd.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

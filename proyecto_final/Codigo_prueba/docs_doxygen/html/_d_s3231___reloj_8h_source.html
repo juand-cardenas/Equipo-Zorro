@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Archivo de código fuente devices/DS3231_Reloj.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_d_s3231___reloj_8h_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">DS3231_Reloj.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_d_s3231___reloj_8h.html">Ir a la documentación de este archivo.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#ifndef DS3231_Reloj_H</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#define DS3231_Reloj_H</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#include &lt;stdint.h&gt;</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="_d_s3231___reloj_8h.html#a28b84b70ed23b323a8a7aab6b11c908d">   27</a></span><span class="preprocessor">#define DS3231_Reloj_ADDR      0x68</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="_d_s3231___reloj_8h.html#aede58e5a5043ee398b6a1dbb43e6c058">   30</a></span><span class="preprocessor">#define DS3231_Reloj_INT_GPIO  6        </span><span class="comment">// pin SQW/INT del módulo</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span></div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="};">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html">   36</a></span><span class="keyword">typedef</span> <span class="keyword">struct </span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html#a13d6e839a0ca1fa90fe1d38cf2f73c1e">   37</a></span>    uint16_t <a class="code hl_variable" href="struct_d_s3231___reloj__fecha__t.html#a13d6e839a0ca1fa90fe1d38cf2f73c1e">anio</a>;   </div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html#a6b03af66cbece976ed09e25d7572bad5">   38</a></span>    uint8_t  <a class="code hl_variable" href="struct_d_s3231___reloj__fecha__t.html#a6b03af66cbece976ed09e25d7572bad5">mes</a>;    </div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html#a64df5016c940f7fe982c0ca496ef4d2d">   39</a></span>    uint8_t  <a class="code hl_variable" href="struct_d_s3231___reloj__fecha__t.html#a64df5016c940f7fe982c0ca496ef4d2d">dia</a>;    </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html#ab8bc5166a99bc3c384b2c1fa794a6e33">   40</a></span>    uint8_t  <a class="code hl_variable" href="struct_d_s3231___reloj__fecha__t.html#ab8bc5166a99bc3c384b2c1fa794a6e33">hora</a>;   </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html#ac9b481208b43f7c37ed25e446bdec692">   41</a></span>    uint8_t  <a class="code hl_variable" href="struct_d_s3231___reloj__fecha__t.html#ac9b481208b43f7c37ed25e446bdec692">min</a>;    </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="struct_d_s3231___reloj__fecha__t.html#aecec62830ade3f7ab11f2f68ae0448b6">   42</a></span>    uint8_t  <a class="code hl_variable" href="struct_d_s3231___reloj__fecha__t.html#aecec62830ade3f7ab11f2f68ae0448b6">seg</a>;    </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>} <a class="code hl_struct" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a>;</div>
+</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span></div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="comment">// Activa el oscilador y deja la línea INT en modo alarma 1. false si no responde.</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span><span class="keywordtype">bool</span> <a class="code hl_function" href="_d_s3231___reloj_8c.html#ae3553a34d5fff1a43723a5730705a36d">DS3231_Reloj_init</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="comment">// true si el reloj perdió la hora (pila agotada o primer uso).</span></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span><span class="keywordtype">bool</span> <a class="code hl_function" href="_d_s3231___reloj_8c.html#ad0136d4637a4dbb1306612181edd036e">DS3231_Reloj_hora_perdida</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span></div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span><span class="keywordtype">bool</span> <a class="code hl_function" href="_d_s3231___reloj_8c.html#a4c40d11923eb1e9a081e85bd9e51627d">DS3231_Reloj_set_fecha</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a> *f);</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="keywordtype">bool</span> <a class="code hl_function" href="_d_s3231___reloj_8c.html#ac7b9caef07c0a5f76010f739c9c3b85b">DS3231_Reloj_leer_fecha</a>(<a class="code hl_struct" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a> *f);</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span><span class="comment">// Programa la alarma para base + segundos (1..86399) y libera la línea INT.</span></div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span><span class="keywordtype">bool</span> <a class="code hl_function" href="_d_s3231___reloj_8c.html#a0bbcca11c87752ac06893e6c60c16230">DS3231_Reloj_programar_alarma</a>(<span class="keyword">const</span> <a class="code hl_struct" href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a> *base, uint32_t segundos);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="a_d_s3231___reloj_8c_html_a0bbcca11c87752ac06893e6c60c16230"><div class="ttname"><a href="_d_s3231___reloj_8c.html#a0bbcca11c87752ac06893e6c60c16230">DS3231_Reloj_programar_alarma</a></div><div class="ttdeci">bool DS3231_Reloj_programar_alarma(const DS3231_Reloj_fecha_t *base, uint32_t segundos)</div><div class="ttdoc">Programa la Alarma 1 del DS3231 para dispararse tras un intervalo de segundos dado.</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.c:195</div></div>
+<div class="ttc" id="a_d_s3231___reloj_8c_html_a4c40d11923eb1e9a081e85bd9e51627d"><div class="ttname"><a href="_d_s3231___reloj_8c.html#a4c40d11923eb1e9a081e85bd9e51627d">DS3231_Reloj_set_fecha</a></div><div class="ttdeci">bool DS3231_Reloj_set_fecha(const DS3231_Reloj_fecha_t *f)</div><div class="ttdoc">Establece la fecha y hora actuales en el RTC DS3231 y limpia las banderas de estado.</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.c:164</div></div>
+<div class="ttc" id="a_d_s3231___reloj_8c_html_ac7b9caef07c0a5f76010f739c9c3b85b"><div class="ttname"><a href="_d_s3231___reloj_8c.html#ac7b9caef07c0a5f76010f739c9c3b85b">DS3231_Reloj_leer_fecha</a></div><div class="ttdeci">bool DS3231_Reloj_leer_fecha(DS3231_Reloj_fecha_t *f)</div><div class="ttdoc">Lee la fecha y hora actuales desde los registros del RTC DS3231.</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.c:182</div></div>
+<div class="ttc" id="a_d_s3231___reloj_8c_html_ad0136d4637a4dbb1306612181edd036e"><div class="ttname"><a href="_d_s3231___reloj_8c.html#ad0136d4637a4dbb1306612181edd036e">DS3231_Reloj_hora_perdida</a></div><div class="ttdeci">bool DS3231_Reloj_hora_perdida(void)</div><div class="ttdoc">Verifica si el reloj perdió la sincronización de tiempo (bandera Oscillator Stop Flag).</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.c:158</div></div>
+<div class="ttc" id="a_d_s3231___reloj_8c_html_ae3553a34d5fff1a43723a5730705a36d"><div class="ttname"><a href="_d_s3231___reloj_8c.html#ae3553a34d5fff1a43723a5730705a36d">DS3231_Reloj_init</a></div><div class="ttdeci">bool DS3231_Reloj_init(void)</div><div class="ttdoc">Inicializa el RTC DS3231 habilitando su oscilador interno y la interrupción de Alarma 1.</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.c:152</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html">DS3231_Reloj_fecha_t</a></div><div class="ttdoc">Estructura que representa una marca completa de fecha y hora calendario.</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:36</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html_a13d6e839a0ca1fa90fe1d38cf2f73c1e"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html#a13d6e839a0ca1fa90fe1d38cf2f73c1e">DS3231_Reloj_fecha_t::anio</a></div><div class="ttdeci">uint16_t anio</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:37</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html_a64df5016c940f7fe982c0ca496ef4d2d"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html#a64df5016c940f7fe982c0ca496ef4d2d">DS3231_Reloj_fecha_t::dia</a></div><div class="ttdeci">uint8_t dia</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:39</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html_a6b03af66cbece976ed09e25d7572bad5"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html#a6b03af66cbece976ed09e25d7572bad5">DS3231_Reloj_fecha_t::mes</a></div><div class="ttdeci">uint8_t mes</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:38</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html_ab8bc5166a99bc3c384b2c1fa794a6e33"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html#ab8bc5166a99bc3c384b2c1fa794a6e33">DS3231_Reloj_fecha_t::hora</a></div><div class="ttdeci">uint8_t hora</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:40</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html_ac9b481208b43f7c37ed25e446bdec692"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html#ac9b481208b43f7c37ed25e446bdec692">DS3231_Reloj_fecha_t::min</a></div><div class="ttdeci">uint8_t min</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:41</div></div>
+<div class="ttc" id="astruct_d_s3231___reloj__fecha__t_html_aecec62830ade3f7ab11f2f68ae0448b6"><div class="ttname"><a href="struct_d_s3231___reloj__fecha__t.html#aecec62830ade3f7ab11f2f68ae0448b6">DS3231_Reloj_fecha_t::seg</a></div><div class="ttdeci">uint8_t seg</div><div class="ttdef"><b>Definición</b> DS3231_Reloj.h:42</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_07b86ffc266b39efa5bbdc0e9fdb330a.html">devices</a></li><li class="navelem"><a href="_d_s3231___reloj_8h.html">DS3231_Reloj.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

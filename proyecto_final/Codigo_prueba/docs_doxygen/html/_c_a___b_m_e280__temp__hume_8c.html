@@ -1,0 +1,1143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo devices/CA_BME280_temp_hume.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_c_a___b_m_e280__temp__hume_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo CA_BME280_temp_hume.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del driver del sensor Bosch BME280 sobre I2C síncrono.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="_c_a___b_m_e280__temp__hume_8h_source.html">CA_BME280_temp_hume.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="i2c__sync_8h_source.html">i2c_sync.h</a>&quot;</code><br />
+<code>#include &quot;hardware/i2c.h&quot;</code><br />
+<code>#include &quot;pico/stdlib.h&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a6a5519a581be5b22622feeecad263fdf" id="r_a6a5519a581be5b22622feeecad263fdf"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6a5519a581be5b22622feeecad263fdf">BME280_I2C</a>&#160;&#160;&#160;i2c0</td></tr>
+<tr class="memdesc:a6a5519a581be5b22622feeecad263fdf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instancia del periférico I2C hardware utilizada para el sensor BME280.  <br /></td></tr>
+<tr class="memitem:acb79280e71c8eac28a44cde16b6c81b4" id="r_acb79280e71c8eac28a44cde16b6c81b4"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#acb79280e71c8eac28a44cde16b6c81b4">I2C_TIMEOUT_US</a>&#160;&#160;&#160;50000</td></tr>
+<tr class="memdesc:acb79280e71c8eac28a44cde16b6c81b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tiempo máximo de espera por transferencia I2C en microsegundos (50 ms).  <br /></td></tr>
+<tr class="memitem:a10e347daa4f9a74955149c687a9f3a9d" id="r_a10e347daa4f9a74955149c687a9f3a9d"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a10e347daa4f9a74955149c687a9f3a9d">I2C_MAX_LECTURA</a>&#160;&#160;&#160;15</td></tr>
+<tr class="memdesc:a10e347daa4f9a74955149c687a9f3a9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cantidad máxima de bytes por transacción I2C del controlador subyacente.  <br /></td></tr>
+<tr class="memitem:a91339a8293cb53b81407c016bc41e2b1" id="r_a91339a8293cb53b81407c016bc41e2b1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a91339a8293cb53b81407c016bc41e2b1">REG_ID</a>&#160;&#160;&#160;0xD0</td></tr>
+<tr class="memdesc:a91339a8293cb53b81407c016bc41e2b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de identificación del dispositivo (Chip ID).  <br /></td></tr>
+<tr class="memitem:ad6a95c96a883b809b1bf9c16446d0735" id="r_ad6a95c96a883b809b1bf9c16446d0735"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ad6a95c96a883b809b1bf9c16446d0735">REG_RESET</a>&#160;&#160;&#160;0xE0</td></tr>
+<tr class="memdesc:ad6a95c96a883b809b1bf9c16446d0735"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de reinicio por software (escribir 0xB6 para reiniciar).  <br /></td></tr>
+<tr class="memitem:a35a180cecaeed7cbc9d43967175c27af" id="r_a35a180cecaeed7cbc9d43967175c27af"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a35a180cecaeed7cbc9d43967175c27af">REG_CTRL_HUM</a>&#160;&#160;&#160;0xF2</td></tr>
+<tr class="memdesc:a35a180cecaeed7cbc9d43967175c27af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de control de sobremuestreo de humedad.  <br /></td></tr>
+<tr class="memitem:a7b290e09b5d35e8b91b6870fa9f678b3" id="r_a7b290e09b5d35e8b91b6870fa9f678b3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a7b290e09b5d35e8b91b6870fa9f678b3">REG_CTRL_MEAS</a>&#160;&#160;&#160;0xF4</td></tr>
+<tr class="memdesc:a7b290e09b5d35e8b91b6870fa9f678b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de control de sobremuestreo de temperatura/presión y modo de operación.  <br /></td></tr>
+<tr class="memitem:a679325263fb326462f7410d3292171be" id="r_a679325263fb326462f7410d3292171be"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a679325263fb326462f7410d3292171be">REG_CONFIG</a>&#160;&#160;&#160;0xF5</td></tr>
+<tr class="memdesc:a679325263fb326462f7410d3292171be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro de configuración de tiempo de espera (standby) y filtro IIR.  <br /></td></tr>
+<tr class="memitem:aa0a68400e8cb14973c5245f3c8b76eac" id="r_aa0a68400e8cb14973c5245f3c8b76eac"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa0a68400e8cb14973c5245f3c8b76eac">REG_DATA</a>&#160;&#160;&#160;0xF7</td></tr>
+<tr class="memdesc:aa0a68400e8cb14973c5245f3c8b76eac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro inicial del bloque de datos crudos (presión, temperatura y humedad, 8 bytes).  <br /></td></tr>
+<tr class="memitem:aab7c15c25d02363c3251d90dd3733469" id="r_aab7c15c25d02363c3251d90dd3733469"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aab7c15c25d02363c3251d90dd3733469">REG_CALIB_1</a>&#160;&#160;&#160;0x88</td></tr>
+<tr class="memdesc:aab7c15c25d02363c3251d90dd3733469"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro inicial del primer bloque de calibración de fábrica (26 bytes: T1..T3, P1..P9, H1).  <br /></td></tr>
+<tr class="memitem:a6766a4898feb5ca5891dce43a1c2dce3" id="r_a6766a4898feb5ca5891dce43a1c2dce3"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6766a4898feb5ca5891dce43a1c2dce3">REG_CALIB_2</a>&#160;&#160;&#160;0xE1</td></tr>
+<tr class="memdesc:a6766a4898feb5ca5891dce43a1c2dce3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro inicial del segundo bloque de calibración de fábrica (7 bytes: H2..H6).  <br /></td></tr>
+<tr class="memitem:aa9471d8f9c99880c3b85360017908e6b" id="r_aa9471d8f9c99880c3b85360017908e6b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa9471d8f9c99880c3b85360017908e6b">BME280_CHIP_ID</a>&#160;&#160;&#160;0x60</td></tr>
+<tr class="memdesc:aa9471d8f9c99880c3b85360017908e6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Valor esperado en <a class="el" href="#a91339a8293cb53b81407c016bc41e2b1" title="REG_ID">REG_ID</a> para identificar un sensor BME280 auténtico.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:ac437a99c86fe52278ef49a699fe9c9be" id="r_ac437a99c86fe52278ef49a699fe9c9be"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#ac437a99c86fe52278ef49a699fe9c9be">escribir_reg</a> (uint8_t reg, uint8_t valor)</td></tr>
+<tr class="memdesc:ac437a99c86fe52278ef49a699fe9c9be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe un byte en un registro interno del sensor BME280 mediante I2C síncrono.  <br /></td></tr>
+<tr class="memitem:a1e8fa018e018262f73ff5540af796f87" id="r_a1e8fa018e018262f73ff5540af796f87"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a1e8fa018e018262f73ff5540af796f87">leer_regs</a> (uint8_t reg, uint8_t *dest, size_t n)</td></tr>
+<tr class="memdesc:a1e8fa018e018262f73ff5540af796f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee uno o más registros consecutivos del sensor BME280 mediante I2C síncrono.  <br /></td></tr>
+<tr class="memitem:af240dcfe32ea5aab39a8bd0b252d8647" id="r_af240dcfe32ea5aab39a8bd0b252d8647"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af240dcfe32ea5aab39a8bd0b252d8647">leer_calibracion</a> (void)</td></tr>
+<tr class="memdesc:af240dcfe32ea5aab39a8bd0b252d8647"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee y decodifica los coeficientes de calibración almacenados en la memoria NVM del BME280.  <br /></td></tr>
+<tr class="memitem:ab5de9491d05e317a478f0dc088f6bcc2" id="r_ab5de9491d05e317a478f0dc088f6bcc2"><td class="memItemLeft">static int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ab5de9491d05e317a478f0dc088f6bcc2">comp_temperatura</a> (int32_t adc_T)</td></tr>
+<tr class="memdesc:ab5de9491d05e317a478f0dc088f6bcc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compensa la lectura cruda de temperatura y actualiza la variable global t_fine.  <br /></td></tr>
+<tr class="memitem:a8318f130900ca6acbe27404bf0037eb2" id="r_a8318f130900ca6acbe27404bf0037eb2"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a8318f130900ca6acbe27404bf0037eb2">comp_presion</a> (int32_t adc_P)</td></tr>
+<tr class="memdesc:a8318f130900ca6acbe27404bf0037eb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compensa la lectura cruda de presión atmosférica usando t_fine.  <br /></td></tr>
+<tr class="memitem:aa2e3c5529abed42ee5cf2cbf9e6470a5" id="r_aa2e3c5529abed42ee5cf2cbf9e6470a5"><td class="memItemLeft">static uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#aa2e3c5529abed42ee5cf2cbf9e6470a5">comp_humedad</a> (int32_t adc_H)</td></tr>
+<tr class="memdesc:aa2e3c5529abed42ee5cf2cbf9e6470a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compensa la lectura cruda de humedad relativa usando t_fine.  <br /></td></tr>
+<tr class="memitem:a36189ff951d60cf682ffff1f49749eff" id="r_a36189ff951d60cf682ffff1f49749eff"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a36189ff951d60cf682ffff1f49749eff">bme280_init</a> (void)</td></tr>
+<tr class="memdesc:a36189ff951d60cf682ffff1f49749eff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica la presencia del sensor BME280, carga su calibración y lo configura en modo normal.  <br /></td></tr>
+<tr class="memitem:a4f1c2ec2fc2ed2d442552116c0e3cb9c" id="r_a4f1c2ec2fc2ed2d442552116c0e3cb9c"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4f1c2ec2fc2ed2d442552116c0e3cb9c">bme280_leer</a> (float *temperatura, float *humedad, float *presion)</td></tr>
+<tr class="memdesc:a4f1c2ec2fc2ed2d442552116c0e3cb9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee y compensa los valores actuales de temperatura, humedad relativa y presión atmosférica.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ae1eece397f9aa6c0553cb3c5f162af0e" id="r_ae1eece397f9aa6c0553cb3c5f162af0e"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#ae1eece397f9aa6c0553cb3c5f162af0e">T1</a></td></tr>
+<tr class="memdesc:ae1eece397f9aa6c0553cb3c5f162af0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficiente de calibración de temperatura T1 (sin signo).  <br /></td></tr>
+<tr class="memitem:ac846c26bb908c51b5dd651b013e14fd1" id="r_ac846c26bb908c51b5dd651b013e14fd1"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#ac846c26bb908c51b5dd651b013e14fd1">T2</a></td></tr>
+<tr class="memdesc:ac846c26bb908c51b5dd651b013e14fd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficientes de calibración de temperatura T2 y T3 (con signo).  <br /></td></tr>
+<tr class="memitem:ae81d8e64f8207807822e4516be5fd294" id="r_ae81d8e64f8207807822e4516be5fd294"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#ae81d8e64f8207807822e4516be5fd294">T3</a></td></tr>
+<tr class="memitem:aa5a0a62e3c8558bb4fb851941f4f3ff3" id="r_aa5a0a62e3c8558bb4fb851941f4f3ff3"><td class="memItemLeft">static uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#aa5a0a62e3c8558bb4fb851941f4f3ff3">P1</a></td></tr>
+<tr class="memdesc:aa5a0a62e3c8558bb4fb851941f4f3ff3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficiente de calibración de presión P1 (sin signo).  <br /></td></tr>
+<tr class="memitem:a258e716b3a32f4b76ddea96413f2ee0c" id="r_a258e716b3a32f4b76ddea96413f2ee0c"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a258e716b3a32f4b76ddea96413f2ee0c">P2</a></td></tr>
+<tr class="memdesc:a258e716b3a32f4b76ddea96413f2ee0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficientes de calibración de presión P2 a P9 (con signo).  <br /></td></tr>
+<tr class="memitem:a1f45fe2f47ce2e6a1da0ed08303da6cf" id="r_a1f45fe2f47ce2e6a1da0ed08303da6cf"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a1f45fe2f47ce2e6a1da0ed08303da6cf">P3</a></td></tr>
+<tr class="memitem:aee9be98f6811afa548f0b5b90f3df9b7" id="r_aee9be98f6811afa548f0b5b90f3df9b7"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#aee9be98f6811afa548f0b5b90f3df9b7">P4</a></td></tr>
+<tr class="memitem:ad473ffb639fab7054a7c3b5b7f91ccff" id="r_ad473ffb639fab7054a7c3b5b7f91ccff"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#ad473ffb639fab7054a7c3b5b7f91ccff">P5</a></td></tr>
+<tr class="memitem:a162d2864fcbb8d4f9f05c8899f417f50" id="r_a162d2864fcbb8d4f9f05c8899f417f50"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a162d2864fcbb8d4f9f05c8899f417f50">P6</a></td></tr>
+<tr class="memitem:a50df72582c7b893da8601f2c3d8fd4ac" id="r_a50df72582c7b893da8601f2c3d8fd4ac"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a50df72582c7b893da8601f2c3d8fd4ac">P7</a></td></tr>
+<tr class="memitem:a5106a0431562a07fb434cd3ee242195a" id="r_a5106a0431562a07fb434cd3ee242195a"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a5106a0431562a07fb434cd3ee242195a">P8</a></td></tr>
+<tr class="memitem:a2cb77e740af60ffbe2dc03099a012fe4" id="r_a2cb77e740af60ffbe2dc03099a012fe4"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a2cb77e740af60ffbe2dc03099a012fe4">P9</a></td></tr>
+<tr class="memitem:ace353cd00fb3119f28b6a5a17128f3a4" id="r_ace353cd00fb3119f28b6a5a17128f3a4"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ace353cd00fb3119f28b6a5a17128f3a4">H1</a></td></tr>
+<tr class="memdesc:ace353cd00fb3119f28b6a5a17128f3a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficientes de calibración de humedad H1 y H3 (sin signo).  <br /></td></tr>
+<tr class="memitem:ae5909a8fda301e32fb9580640d39b3ff" id="r_ae5909a8fda301e32fb9580640d39b3ff"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#ae5909a8fda301e32fb9580640d39b3ff">H3</a></td></tr>
+<tr class="memitem:aefedd78e3e29e0a4d2b0436c6a5d45bd" id="r_aefedd78e3e29e0a4d2b0436c6a5d45bd"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#aefedd78e3e29e0a4d2b0436c6a5d45bd">H2</a></td></tr>
+<tr class="memdesc:aefedd78e3e29e0a4d2b0436c6a5d45bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficientes de calibración de humedad H2, H4 y H5 (con signo).  <br /></td></tr>
+<tr class="memitem:a14faa534a5122e1645d0eb4651a2cbff" id="r_a14faa534a5122e1645d0eb4651a2cbff"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#a14faa534a5122e1645d0eb4651a2cbff">H4</a></td></tr>
+<tr class="memitem:af510aa52dd4b82fa48ca261725b483e1" id="r_af510aa52dd4b82fa48ca261725b483e1"><td class="memItemLeft">static int16_t&#160;</td><td class="memItemRight"><a class="el" href="#af510aa52dd4b82fa48ca261725b483e1">H5</a></td></tr>
+<tr class="memitem:ae48255ee0a44f15fcd3d49e15fad654b" id="r_ae48255ee0a44f15fcd3d49e15fad654b"><td class="memItemLeft">static int8_t&#160;</td><td class="memItemRight"><a class="el" href="#ae48255ee0a44f15fcd3d49e15fad654b">H6</a></td></tr>
+<tr class="memdesc:ae48255ee0a44f15fcd3d49e15fad654b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Coeficiente de calibración de humedad H6 (8 bits con signo).  <br /></td></tr>
+<tr class="memitem:ac1f0d71206317758c70cd96314b6fc02" id="r_ac1f0d71206317758c70cd96314b6fc02"><td class="memItemLeft">static int32_t&#160;</td><td class="memItemRight"><a class="el" href="#ac1f0d71206317758c70cd96314b6fc02">t_fine</a></td></tr>
+<tr class="memdesc:ac1f0d71206317758c70cd96314b6fc02"><td class="mdescLeft">&#160;</td><td class="mdescRight">Variable global interna de temperatura fina usada para compensar presión y humedad.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del driver del sensor Bosch BME280 sobre I2C síncrono. </p>
+<p>Contiene el mapa de registros internos, la lectura de los 33 bytes de coeficientes de calibración de fábrica (T1-T3, P1-P9, H1-H6) y las rutinas aritméticas de compensación de temperatura, presión y humedad definidas por el fabricante.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="aa9471d8f9c99880c3b85360017908e6b" name="aa9471d8f9c99880c3b85360017908e6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9471d8f9c99880c3b85360017908e6b">&#9670;&#160;</a></span>BME280_CHIP_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BME280_CHIP_ID&#160;&#160;&#160;0x60</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Valor esperado en <a class="el" href="#a91339a8293cb53b81407c016bc41e2b1" title="REG_ID">REG_ID</a> para identificar un sensor BME280 auténtico. </p>
+
+</div>
+</div>
+<a id="a6a5519a581be5b22622feeecad263fdf" name="a6a5519a581be5b22622feeecad263fdf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a5519a581be5b22622feeecad263fdf">&#9670;&#160;</a></span>BME280_I2C</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define BME280_I2C&#160;&#160;&#160;i2c0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Instancia del periférico I2C hardware utilizada para el sensor BME280. </p>
+
+</div>
+</div>
+<a id="a10e347daa4f9a74955149c687a9f3a9d" name="a10e347daa4f9a74955149c687a9f3a9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10e347daa4f9a74955149c687a9f3a9d">&#9670;&#160;</a></span>I2C_MAX_LECTURA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_MAX_LECTURA&#160;&#160;&#160;15</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cantidad máxima de bytes por transacción I2C del controlador subyacente. </p>
+
+</div>
+</div>
+<a id="acb79280e71c8eac28a44cde16b6c81b4" name="acb79280e71c8eac28a44cde16b6c81b4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb79280e71c8eac28a44cde16b6c81b4">&#9670;&#160;</a></span>I2C_TIMEOUT_US</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define I2C_TIMEOUT_US&#160;&#160;&#160;50000</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tiempo máximo de espera por transferencia I2C en microsegundos (50 ms). </p>
+
+</div>
+</div>
+<a id="aab7c15c25d02363c3251d90dd3733469" name="aab7c15c25d02363c3251d90dd3733469"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab7c15c25d02363c3251d90dd3733469">&#9670;&#160;</a></span>REG_CALIB_1</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CALIB_1&#160;&#160;&#160;0x88</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro inicial del primer bloque de calibración de fábrica (26 bytes: T1..T3, P1..P9, H1). </p>
+
+</div>
+</div>
+<a id="a6766a4898feb5ca5891dce43a1c2dce3" name="a6766a4898feb5ca5891dce43a1c2dce3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6766a4898feb5ca5891dce43a1c2dce3">&#9670;&#160;</a></span>REG_CALIB_2</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CALIB_2&#160;&#160;&#160;0xE1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro inicial del segundo bloque de calibración de fábrica (7 bytes: H2..H6). </p>
+
+</div>
+</div>
+<a id="a679325263fb326462f7410d3292171be" name="a679325263fb326462f7410d3292171be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a679325263fb326462f7410d3292171be">&#9670;&#160;</a></span>REG_CONFIG</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CONFIG&#160;&#160;&#160;0xF5</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro de configuración de tiempo de espera (standby) y filtro IIR. </p>
+
+</div>
+</div>
+<a id="a35a180cecaeed7cbc9d43967175c27af" name="a35a180cecaeed7cbc9d43967175c27af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35a180cecaeed7cbc9d43967175c27af">&#9670;&#160;</a></span>REG_CTRL_HUM</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CTRL_HUM&#160;&#160;&#160;0xF2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro de control de sobremuestreo de humedad. </p>
+
+</div>
+</div>
+<a id="a7b290e09b5d35e8b91b6870fa9f678b3" name="a7b290e09b5d35e8b91b6870fa9f678b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b290e09b5d35e8b91b6870fa9f678b3">&#9670;&#160;</a></span>REG_CTRL_MEAS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_CTRL_MEAS&#160;&#160;&#160;0xF4</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro de control de sobremuestreo de temperatura/presión y modo de operación. </p>
+
+</div>
+</div>
+<a id="aa0a68400e8cb14973c5245f3c8b76eac" name="aa0a68400e8cb14973c5245f3c8b76eac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0a68400e8cb14973c5245f3c8b76eac">&#9670;&#160;</a></span>REG_DATA</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_DATA&#160;&#160;&#160;0xF7</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro inicial del bloque de datos crudos (presión, temperatura y humedad, 8 bytes). </p>
+
+</div>
+</div>
+<a id="a91339a8293cb53b81407c016bc41e2b1" name="a91339a8293cb53b81407c016bc41e2b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91339a8293cb53b81407c016bc41e2b1">&#9670;&#160;</a></span>REG_ID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_ID&#160;&#160;&#160;0xD0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro de identificación del dispositivo (Chip ID). </p>
+
+</div>
+</div>
+<a id="ad6a95c96a883b809b1bf9c16446d0735" name="ad6a95c96a883b809b1bf9c16446d0735"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6a95c96a883b809b1bf9c16446d0735">&#9670;&#160;</a></span>REG_RESET</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define REG_RESET&#160;&#160;&#160;0xE0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Registro de reinicio por software (escribir 0xB6 para reiniciar). </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a36189ff951d60cf682ffff1f49749eff" name="a36189ff951d60cf682ffff1f49749eff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36189ff951d60cf682ffff1f49749eff">&#9670;&#160;</a></span>bme280_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool bme280_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Verifica la presencia del sensor BME280, carga su calibración y lo configura en modo normal. </p>
+<p>Comprueba que el registro de identificación devuelva <code>0x60</code>, ejecuta un reinicio por software, lee los coeficientes de compensación almacenados en memoria no volátil (NVM) y establece sobremuestreo x1 para temperatura, presión y humedad sin filtro IIR.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si el chip respondió correctamente y quedó configurado. </dd>
+<dd>
+false Si falló la comunicación I2C o el identificador del chip no corresponde a un BME280. </dd></dl>
+
+</div>
+</div>
+<a id="a4f1c2ec2fc2ed2d442552116c0e3cb9c" name="a4f1c2ec2fc2ed2d442552116c0e3cb9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f1c2ec2fc2ed2d442552116c0e3cb9c">&#9670;&#160;</a></span>bme280_leer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool bme280_leer </td>
+          <td>(</td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>temperatura</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>humedad</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>presion</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee y compensa los valores actuales de temperatura, humedad relativa y presión atmosférica. </p>
+<p>Adquiere en ráfaga los 8 bytes de datos crudos (ADC) desde el registro <code>0xF7</code> y aplica las fórmulas de compensación de punto fijo especificadas en la hoja de datos de Bosch.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">temperatura</td><td>Puntero donde se almacenará la temperatura en grados Celsius (°C). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">humedad</td><td>Puntero donde se almacenará la humedad relativa en porcentaje (HR). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">presion</td><td>Puntero donde se almacenará la presión atmosférica en hectopascales (hPa). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la lectura I2C y el cálculo de compensación se realizaron con éxito. </dd>
+<dd>
+false Si ocurrió un error de comunicación en el bus I2C. </dd></dl>
+
+</div>
+</div>
+<a id="aa2e3c5529abed42ee5cf2cbf9e6470a5" name="aa2e3c5529abed42ee5cf2cbf9e6470a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2e3c5529abed42ee5cf2cbf9e6470a5">&#9670;&#160;</a></span>comp_humedad()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t comp_humedad </td>
+          <td>(</td>
+          <td class="paramtype">int32_t</td>          <td class="paramname"><span class="paramname"><em>adc_H</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compensa la lectura cruda de humedad relativa usando t_fine. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">adc_H</td><td>Valor crudo de 16 bits leído del ADC de humedad del BME280. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Humedad relativa en HR en formato de punto fijo Q22.10 (dividir por 1024 para HR), saturada al rango válido [0 %, 100 %]. </dd></dl>
+
+</div>
+</div>
+<a id="a8318f130900ca6acbe27404bf0037eb2" name="a8318f130900ca6acbe27404bf0037eb2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8318f130900ca6acbe27404bf0037eb2">&#9670;&#160;</a></span>comp_presion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t comp_presion </td>
+          <td>(</td>
+          <td class="paramtype">int32_t</td>          <td class="paramname"><span class="paramname"><em>adc_P</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compensa la lectura cruda de presión atmosférica usando t_fine. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">adc_P</td><td>Valor crudo de 20 bits leído del ADC de presión del BME280. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Presión atmosférica en Pascales en formato de punto fijo Q24.8 (dividir por 256 para Pa), o 0 si se detecta división por cero. </dd></dl>
+
+</div>
+</div>
+<a id="ab5de9491d05e317a478f0dc088f6bcc2" name="ab5de9491d05e317a478f0dc088f6bcc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5de9491d05e317a478f0dc088f6bcc2">&#9670;&#160;</a></span>comp_temperatura()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t comp_temperatura </td>
+          <td>(</td>
+          <td class="paramtype">int32_t</td>          <td class="paramname"><span class="paramname"><em>adc_T</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compensa la lectura cruda de temperatura y actualiza la variable global t_fine. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">adc_T</td><td>Valor crudo de 20 bits leído del ADC de temperatura del BME280. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Temperatura compensada expresada en centésimas de grado Celsius (ej. 2534 = 25.34 °C). </dd></dl>
+
+</div>
+</div>
+<a id="ac437a99c86fe52278ef49a699fe9c9be" name="ac437a99c86fe52278ef49a699fe9c9be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac437a99c86fe52278ef49a699fe9c9be">&#9670;&#160;</a></span>escribir_reg()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool escribir_reg </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>valor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe un byte en un registro interno del sensor BME280 mediante I2C síncrono. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Dirección del registro interno destino. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">valor</td><td>Dato de 8 bits a escribir en el registro. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la escritura I2C finalizó correctamente. </dd>
+<dd>
+false Si ocurrió un error de bus o NACK. </dd></dl>
+
+</div>
+</div>
+<a id="af240dcfe32ea5aab39a8bd0b252d8647" name="af240dcfe32ea5aab39a8bd0b252d8647"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af240dcfe32ea5aab39a8bd0b252d8647">&#9670;&#160;</a></span>leer_calibracion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool leer_calibracion </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee y decodifica los coeficientes de calibración almacenados en la memoria NVM del BME280. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si ambos bloques de calibración (<a class="el" href="#aab7c15c25d02363c3251d90dd3733469" title="REG_CALIB_1">REG_CALIB_1</a> y <a class="el" href="#a6766a4898feb5ca5891dce43a1c2dce3" title="REG_CALIB_2">REG_CALIB_2</a>) se leyeron bien. </dd>
+<dd>
+false Si falló la lectura I2C de alguno de los bloques. </dd></dl>
+
+</div>
+</div>
+<a id="a1e8fa018e018262f73ff5540af796f87" name="a1e8fa018e018262f73ff5540af796f87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e8fa018e018262f73ff5540af796f87">&#9670;&#160;</a></span>leer_regs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool leer_regs </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>reg</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>dest</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee uno o más registros consecutivos del sensor BME280 mediante I2C síncrono. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">reg</td><td>Dirección del registro inicial a leer. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dest</td><td>Puntero al búfer donde se depositarán los bytes leídos. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Cantidad de bytes a leer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la lectura I2C se completó sin errores. </dd>
+<dd>
+false Si falló la transferencia I2C. </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="ace353cd00fb3119f28b6a5a17128f3a4" name="ace353cd00fb3119f28b6a5a17128f3a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace353cd00fb3119f28b6a5a17128f3a4">&#9670;&#160;</a></span>H1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t H1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficientes de calibración de humedad H1 y H3 (sin signo). </p>
+
+</div>
+</div>
+<a id="aefedd78e3e29e0a4d2b0436c6a5d45bd" name="aefedd78e3e29e0a4d2b0436c6a5d45bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefedd78e3e29e0a4d2b0436c6a5d45bd">&#9670;&#160;</a></span>H2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t H2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficientes de calibración de humedad H2, H4 y H5 (con signo). </p>
+
+</div>
+</div>
+<a id="ae5909a8fda301e32fb9580640d39b3ff" name="ae5909a8fda301e32fb9580640d39b3ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5909a8fda301e32fb9580640d39b3ff">&#9670;&#160;</a></span>H3</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t H3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a14faa534a5122e1645d0eb4651a2cbff" name="a14faa534a5122e1645d0eb4651a2cbff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14faa534a5122e1645d0eb4651a2cbff">&#9670;&#160;</a></span>H4</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t H4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af510aa52dd4b82fa48ca261725b483e1" name="af510aa52dd4b82fa48ca261725b483e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af510aa52dd4b82fa48ca261725b483e1">&#9670;&#160;</a></span>H5</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t H5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae48255ee0a44f15fcd3d49e15fad654b" name="ae48255ee0a44f15fcd3d49e15fad654b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae48255ee0a44f15fcd3d49e15fad654b">&#9670;&#160;</a></span>H6</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int8_t H6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficiente de calibración de humedad H6 (8 bits con signo). </p>
+
+</div>
+</div>
+<a id="aa5a0a62e3c8558bb4fb851941f4f3ff3" name="aa5a0a62e3c8558bb4fb851941f4f3ff3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a0a62e3c8558bb4fb851941f4f3ff3">&#9670;&#160;</a></span>P1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t P1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficiente de calibración de presión P1 (sin signo). </p>
+
+</div>
+</div>
+<a id="a258e716b3a32f4b76ddea96413f2ee0c" name="a258e716b3a32f4b76ddea96413f2ee0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a258e716b3a32f4b76ddea96413f2ee0c">&#9670;&#160;</a></span>P2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficientes de calibración de presión P2 a P9 (con signo). </p>
+
+</div>
+</div>
+<a id="a1f45fe2f47ce2e6a1da0ed08303da6cf" name="a1f45fe2f47ce2e6a1da0ed08303da6cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f45fe2f47ce2e6a1da0ed08303da6cf">&#9670;&#160;</a></span>P3</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aee9be98f6811afa548f0b5b90f3df9b7" name="aee9be98f6811afa548f0b5b90f3df9b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee9be98f6811afa548f0b5b90f3df9b7">&#9670;&#160;</a></span>P4</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad473ffb639fab7054a7c3b5b7f91ccff" name="ad473ffb639fab7054a7c3b5b7f91ccff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad473ffb639fab7054a7c3b5b7f91ccff">&#9670;&#160;</a></span>P5</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P5</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a162d2864fcbb8d4f9f05c8899f417f50" name="a162d2864fcbb8d4f9f05c8899f417f50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a162d2864fcbb8d4f9f05c8899f417f50">&#9670;&#160;</a></span>P6</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P6</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50df72582c7b893da8601f2c3d8fd4ac" name="a50df72582c7b893da8601f2c3d8fd4ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50df72582c7b893da8601f2c3d8fd4ac">&#9670;&#160;</a></span>P7</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P7</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5106a0431562a07fb434cd3ee242195a" name="a5106a0431562a07fb434cd3ee242195a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5106a0431562a07fb434cd3ee242195a">&#9670;&#160;</a></span>P8</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2cb77e740af60ffbe2dc03099a012fe4" name="a2cb77e740af60ffbe2dc03099a012fe4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cb77e740af60ffbe2dc03099a012fe4">&#9670;&#160;</a></span>P9</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t P9</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae1eece397f9aa6c0553cb3c5f162af0e" name="ae1eece397f9aa6c0553cb3c5f162af0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1eece397f9aa6c0553cb3c5f162af0e">&#9670;&#160;</a></span>T1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint16_t T1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficiente de calibración de temperatura T1 (sin signo). </p>
+
+</div>
+</div>
+<a id="ac846c26bb908c51b5dd651b013e14fd1" name="ac846c26bb908c51b5dd651b013e14fd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac846c26bb908c51b5dd651b013e14fd1">&#9670;&#160;</a></span>T2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t T2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Coeficientes de calibración de temperatura T2 y T3 (con signo). </p>
+
+</div>
+</div>
+<a id="ae81d8e64f8207807822e4516be5fd294" name="ae81d8e64f8207807822e4516be5fd294"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae81d8e64f8207807822e4516be5fd294">&#9670;&#160;</a></span>T3</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int16_t T3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac1f0d71206317758c70cd96314b6fc02" name="ac1f0d71206317758c70cd96314b6fc02"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac1f0d71206317758c70cd96314b6fc02">&#9670;&#160;</a></span>t_fine</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int32_t t_fine</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Variable global interna de temperatura fina usada para compensar presión y humedad. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_07b86ffc266b39efa5bbdc0e9fdb330a.html">devices</a></li><li class="navelem"><a href="_c_a___b_m_e280__temp__hume_8c.html">CA_BME280_temp_hume.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

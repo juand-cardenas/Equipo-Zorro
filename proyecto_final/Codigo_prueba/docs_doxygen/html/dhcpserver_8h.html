@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo terceros/dhcpserver.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('dhcpserver_8h.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo dhcpserver.h</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Interfaz del servidor DHCP ligero sobre UDP/lwIP para el modo Punto de Acceso (AP).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &quot;lwip/ip_addr.h&quot;</code><br />
+</div>
+<p><a href="dhcpserver_8h_source.html">Ir al código fuente de este archivo.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Estructuras de datos</h2></td></tr>
+<tr class="memitem:_5Fdhcp_5Fserver_5Flease_5Ft" id="r__5Fdhcp_5Fserver_5Flease_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct__dhcp__server__lease__t.html">_dhcp_server_lease_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registro individual de asignación (lease) de una dirección IP a una dirección MAC cliente.  <a href="struct__dhcp__server__lease__t.html#details">Más...</a><br /></td></tr>
+<tr class="memitem:_5Fdhcp_5Fserver_5Ft" id="r__5Fdhcp_5Fserver_5Ft"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct__dhcp__server__t.html">_dhcp_server_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Estructura de estado principal de una instancia del servidor DHCP.  <a href="struct__dhcp__server__t.html#details">Más...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a5edfa1c872a49ac1f41081f3a500fd8e" id="r_a5edfa1c872a49ac1f41081f3a500fd8e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a5edfa1c872a49ac1f41081f3a500fd8e">DHCPS_BASE_IP</a>&#160;&#160;&#160;(16)</td></tr>
+<tr class="memdesc:a5edfa1c872a49ac1f41081f3a500fd8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Último octeto de la primera dirección IPv4 asignable del pool DHCP (ej. 192.168.4.16).  <br /></td></tr>
+<tr class="memitem:a2f201a39731dd0f19b16f45a406f9849" id="r_a2f201a39731dd0f19b16f45a406f9849"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a2f201a39731dd0f19b16f45a406f9849">DHCPS_MAX_IP</a>&#160;&#160;&#160;(8)</td></tr>
+<tr class="memdesc:a2f201a39731dd0f19b16f45a406f9849"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cantidad máxima de clientes simultáneos soportados en la tabla de arrendamientos DHCP.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+typedefs</h2></td></tr>
+<tr class="memitem:a60742ff8ff4fa01f7ee1664daaf7ebf9" id="r_a60742ff8ff4fa01f7ee1664daaf7ebf9"><td class="memItemLeft">typedef struct <a class="el" href="struct__dhcp__server__lease__t.html">_dhcp_server_lease_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60742ff8ff4fa01f7ee1664daaf7ebf9">dhcp_server_lease_t</a></td></tr>
+<tr class="memitem:a3c756dbf16909c717382d580917d5296" id="r_a3c756dbf16909c717382d580917d5296"><td class="memItemLeft">typedef struct <a class="el" href="struct__dhcp__server__t.html">_dhcp_server_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a3930af518fd87ebe481a23453ae92512" id="r_a3930af518fd87ebe481a23453ae92512"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3930af518fd87ebe481a23453ae92512">dhcp_server_init</a> (<a class="el" href="#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *d, ip_addr_t *ip, ip_addr_t *nm)</td></tr>
+<tr class="memdesc:a3930af518fd87ebe481a23453ae92512"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa y arranca el servidor DHCP en el puerto UDP 67.  <br /></td></tr>
+<tr class="memitem:a27131e768ca3069f5e0f92af4a6a31d7" id="r_a27131e768ca3069f5e0f92af4a6a31d7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a27131e768ca3069f5e0f92af4a6a31d7">dhcp_server_deinit</a> (<a class="el" href="#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *d)</td></tr>
+<tr class="memdesc:a27131e768ca3069f5e0f92af4a6a31d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detiene el servidor DHCP y libera el socket UDP asociado.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Interfaz del servidor DHCP ligero sobre UDP/lwIP para el modo Punto de Acceso (AP). </p>
+<p>Define las estructuras de arrendamiento (leases) y las funciones públicas para inicializar y detener un servidor DHCP básico en la Raspberry Pi Pico W, permitiendo asignar direcciones IPv4 dinámicas a los clientes que se conectan al portal cautivo.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a5edfa1c872a49ac1f41081f3a500fd8e" name="a5edfa1c872a49ac1f41081f3a500fd8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5edfa1c872a49ac1f41081f3a500fd8e">&#9670;&#160;</a></span>DHCPS_BASE_IP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCPS_BASE_IP&#160;&#160;&#160;(16)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Último octeto de la primera dirección IPv4 asignable del pool DHCP (ej. 192.168.4.16). </p>
+
+</div>
+</div>
+<a id="a2f201a39731dd0f19b16f45a406f9849" name="a2f201a39731dd0f19b16f45a406f9849"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f201a39731dd0f19b16f45a406f9849">&#9670;&#160;</a></span>DHCPS_MAX_IP</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define DHCPS_MAX_IP&#160;&#160;&#160;(8)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cantidad máxima de clientes simultáneos soportados en la tabla de arrendamientos DHCP. </p>
+
+</div>
+</div>
+<a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Documentación de «typedef»</h2>
+<a id="a60742ff8ff4fa01f7ee1664daaf7ebf9" name="a60742ff8ff4fa01f7ee1664daaf7ebf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60742ff8ff4fa01f7ee1664daaf7ebf9">&#9670;&#160;</a></span>dhcp_server_lease_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__dhcp__server__lease__t.html">_dhcp_server_lease_t</a> <a class="el" href="#a60742ff8ff4fa01f7ee1664daaf7ebf9">dhcp_server_lease_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3c756dbf16909c717382d580917d5296" name="a3c756dbf16909c717382d580917d5296"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c756dbf16909c717382d580917d5296">&#9670;&#160;</a></span>dhcp_server_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="struct__dhcp__server__t.html">_dhcp_server_t</a> <a class="el" href="#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a27131e768ca3069f5e0f92af4a6a31d7" name="a27131e768ca3069f5e0f92af4a6a31d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27131e768ca3069f5e0f92af4a6a31d7">&#9670;&#160;</a></span>dhcp_server_deinit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dhcp_server_deinit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *</td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Detiene el servidor DHCP y libera el socket UDP asociado. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">d</td><td>Puntero a la instancia activa de <a class="el" href="#a3c756dbf16909c717382d580917d5296" title="dhcp_server_t">dhcp_server_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3930af518fd87ebe481a23453ae92512" name="a3930af518fd87ebe481a23453ae92512"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3930af518fd87ebe481a23453ae92512">&#9670;&#160;</a></span>dhcp_server_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void dhcp_server_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a3c756dbf16909c717382d580917d5296">dhcp_server_t</a> *</td>          <td class="paramname"><span class="paramname"><em>d</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>ip</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ip_addr_t *</td>          <td class="paramname"><span class="paramname"><em>nm</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa y arranca el servidor DHCP en el puerto UDP 67. </p>
+<p>Reinicia la tabla de arrendamientos, configura la IP y máscara de subred del punto de acceso y registra el callback UDP de lwIP para atender mensajes DHCP DISCOVER y REQUEST.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">d</td><td>Puntero a la estructura de control <a class="el" href="#a3c756dbf16909c717382d580917d5296" title="dhcp_server_t">dhcp_server_t</a> a inicializar. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ip</td><td>Puntero a la dirección IPv4 del servidor (puerta de enlace y DNS). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nm</td><td>Puntero a la máscara de subred de la red local. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_05bc14ed92c2cba8e0eca8efc71e3b68.html">terceros</a></li><li class="navelem"><a href="dhcpserver_8h.html">dhcpserver.h</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

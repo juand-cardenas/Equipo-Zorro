@@ -1,0 +1,335 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Campos de datos - Variables</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('functions_vars.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="contents">
+<div class="textblock">Lista de todas las variables con enlaces a las estructuras/uniones a las que pertenecen:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index_w">W</a><div class="alphasepar"></div><a class="qindex" href="#index_x">X</a><div class="alphasepar"></div><a class="qindex" href="#index_y">Y</a><div class="alphasepar"></div><a class="qindex" href="#index_z">Z</a></div>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>align&#160;:&#160;<a class="el" href="struct_m_k_f_s___p_a_r_m.html#a2265c73a61cf28715a3626cbb887caa3">MKFS_PARM</a></li>
+<li>anio&#160;:&#160;<a class="el" href="struct_d_s3231___reloj__fecha__t.html#a13d6e839a0ca1fa90fe1d38cf2f73c1e">DS3231_Reloj_fecha_t</a></li>
+<li>attr&#160;:&#160;<a class="el" href="struct_f_f_o_b_j_i_d.html#a4e1357280c48f41ff83ba39f49451aa1">FFOBJID</a></li>
+<li>au_size&#160;:&#160;<a class="el" href="struct_m_k_f_s___p_a_r_m.html#adc01a82072615a4faf8c7763bce95bf3">MKFS_PARM</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<li>beaufort&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a7cb3564bd296559f06cf72b0c64def8f">registro_meteo_t</a></li>
+<li>bme_ok&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a37b90e577f35f45c0b60ebf422e44440">registro_meteo_t</a></li>
+<li>buf&#160;:&#160;<a class="el" href="structap__conn__t.html#adede2480109190074bfca64254719230">ap_conn_t</a>, <a class="el" href="struct_f_i_l.html#aa4a9d0aedff1707145f0b9ba0a98ccaf">FIL</a></li>
+<li>busy&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a70e323088aaa8fc65f804e5c6a1def9f">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#a70e323088aaa8fc65f804e5c6a1def9f">spi_drv_bus_t</a></li>
+<li>busy_drop_count&#160;:&#160;<a class="el" href="structi2c__drv__stats__t.html#a0541c086759626a3fb92f2d869740971">i2c_drv_stats_t</a>, <a class="el" href="structspi__drv__stats__t.html#a0541c086759626a3fb92f2d869740971">spi_drv_stats_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>cb&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a6788ddfd7b845f5cfca04f617880fbfd">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#afffcdb4974c1a950379e4ef694b8d5b5">spi_drv_bus_t</a></li>
+<li>chaddr&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a985fe29677d6c749d7471514cb744904">dhcp_msg_t</a></li>
+<li>ciaddr&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a0a4ddb2fea0defc81a329f9472ad70ea">dhcp_msg_t</a></li>
+<li>clust&#160;:&#160;<a class="el" href="struct_d_i_r.html#ac134c1b4645be670eb5207032e714616">DIR</a>, <a class="el" href="struct_f_i_l.html#ac134c1b4645be670eb5207032e714616">FIL</a></li>
+<li>cs_pin&#160;:&#160;<a class="el" href="structspi__drv__bus__t.html#adbd55b6b403f3115633f5eb13e986ace">spi_drv_bus_t</a></li>
+<li>csize&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#ad50489f384526d830c4cf55c024d0653">FATFS</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
+<li>data_ready&#160;:&#160;<a class="el" href="structas5600__t.html#a435319bc08d13b6396ba5731efd19077">as5600_t</a></li>
+<li>database&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#ac1b36e783e4c52c2fefbd8a2aa7dd594">FATFS</a></li>
+<li>dia&#160;:&#160;<a class="el" href="struct_d_s3231___reloj__fecha__t.html#a64df5016c940f7fe982c0ca496ef4d2d">DS3231_Reloj_fecha_t</a></li>
+<li>dir&#160;:&#160;<a class="el" href="struct_d_i_r.html#a30fe34a14a6efb4c9c04a522f6cf3378">DIR</a></li>
+<li>dir_ptr&#160;:&#160;<a class="el" href="struct_f_i_l.html#a0071755a7d2cacd3bafbb1bf2dab98a0">FIL</a></li>
+<li>dir_sect&#160;:&#160;<a class="el" href="struct_f_i_l.html#a905f930aa39ef07f02cade9294da5f7f">FIL</a></li>
+<li>dirbase&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#af8f419b31b909fc974f607fb8565f437">FATFS</a></li>
+<li>direccion_cardinal&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a677cabf1d544eaf14229d130151028be">registro_meteo_t</a></li>
+<li>direccion_deg&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a07e5bcbe9a51d26f9c69713e0f21caa6">registro_meteo_t</a></li>
+<li>done&#160;:&#160;<a class="el" href="structdns__state__t.html#a3041fe08ed5976302158f2668249f8b2">dns_state_t</a>, <a class="el" href="structhttp__post__state__t.html#a3041fe08ed5976302158f2668249f8b2">http_post_state_t</a></li>
+<li>dptr&#160;:&#160;<a class="el" href="struct_d_i_r.html#ab0661fd15244799b5456940e2712dc8f">DIR</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>err&#160;:&#160;<a class="el" href="struct_f_i_l.html#a32b2a186af2cab58af8114c05386b9f6">FIL</a></li>
+<li>error_count&#160;:&#160;<a class="el" href="structi2c__drv__stats__t.html#aedd33235b875180b4a57e5bd210cadd3">i2c_drv_stats_t</a>, <a class="el" href="structspi__drv__stats__t.html#aedd33235b875180b4a57e5bd210cadd3">spi_drv_stats_t</a></li>
+<li>expiry&#160;:&#160;<a class="el" href="struct__dhcp__server__lease__t.html#a5dfe777cd23467255d7a3c5774ac6598">_dhcp_server_lease_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_f" name="index_f"></a>- f -</h3><ul>
+<li>fatbase&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a2b362be374421351b72e68111b85907e">FATFS</a></li>
+<li>fattrib&#160;:&#160;<a class="el" href="struct_f_i_l_i_n_f_o.html#a8d28e8b20d001f36bf6099d312384fbd">FILINFO</a></li>
+<li>fdate&#160;:&#160;<a class="el" href="struct_f_i_l_i_n_f_o.html#af49edeb97b10af8854cc15a05947a7d4">FILINFO</a></li>
+<li>fecha&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a5cbe0010d7f11a9155f181120ed0ae78">registro_meteo_t</a></li>
+<li>file&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a5c7003134e7a7486271d4f33c2e7b7de">dhcp_msg_t</a></li>
+<li>flag&#160;:&#160;<a class="el" href="struct_f_i_l.html#abb2c49aaa8df55e1e1d8cb0c5e04a3bf">FIL</a></li>
+<li>flags&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a1e87af3c18a2fd36c61faf89949bdc3f">dhcp_msg_t</a></li>
+<li>fmt&#160;:&#160;<a class="el" href="struct_m_k_f_s___p_a_r_m.html#a99c7ad8688218e64aa9bb410f1d7ef5c">MKFS_PARM</a></li>
+<li>fn&#160;:&#160;<a class="el" href="struct_d_i_r.html#af8ec3b70fa852eecfc506e2c57e839fc">DIR</a></li>
+<li>fname&#160;:&#160;<a class="el" href="struct_f_i_l_i_n_f_o.html#a66578754aef89828aa59eb227632f0fb">FILINFO</a></li>
+<li>fptr&#160;:&#160;<a class="el" href="struct_f_i_l.html#ac7923e0e9a1d6d361a8d60b403888ff5">FIL</a></li>
+<li>free_clst&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a64676cdda06db7e4f32e6cf00c6d1d01">FATFS</a></li>
+<li>fs&#160;:&#160;<a class="el" href="struct_f_f_o_b_j_i_d.html#ae363a794e38f3a9aa1d55b8e3c7fcee7">FFOBJID</a></li>
+<li>fs_type&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a3630ef0b29c45ef8e0c1de639efab754">FATFS</a></li>
+<li>fsi_flag&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a66c4d8e68262d5542852e2aed6ce69b4">FATFS</a></li>
+<li>fsize&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#af70a0afd16367837984d6205cbfca308">FATFS</a>, <a class="el" href="struct_f_i_l_i_n_f_o.html#ad535f0f8e72bbd328a222cf5c9ef2155">FILINFO</a></li>
+<li>ftime&#160;:&#160;<a class="el" href="struct_f_i_l_i_n_f_o.html#adb685b4c58c087d1cd790afb710001cb">FILINFO</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<li>giaddr&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a67ef6cddb4a301f73754d96830987888">dhcp_msg_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>hlen&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#aff25a69752648654e56c4ff3e0b1b226">dhcp_msg_t</a></li>
+<li>hops&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a2719bad26c6e7de2bc08439cea7111ce">dhcp_msg_t</a></li>
+<li>hora&#160;:&#160;<a class="el" href="struct_d_s3231___reloj__fecha__t.html#ab8bc5166a99bc3c384b2c1fa794a6e33">DS3231_Reloj_fecha_t</a></li>
+<li>hora_ok&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a4f2d1926b1bfbf5a8b19224a7d12217b">registro_meteo_t</a></li>
+<li>htype&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a0862156986a748f388949a7b22121f80">dhcp_msg_t</a></li>
+<li>hum_pct&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a2828d8361481e51a88ed4c9fb006f724">registro_meteo_t</a></li>
+<li>hw&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a6d22fefe8eed08e774abb3c2ac4e5e4c">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#a69133cd1a8caf02df396407018147c2f">spi_drv_bus_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>i2c&#160;:&#160;<a class="el" href="structas5600__t.html#ab604b368deeba7ee4331d5789ebe44b6">as5600_t</a></li>
+<li>id&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a7b7a6396b2c82ad46c6d8b2bf141a8dd">FATFS</a>, <a class="el" href="struct_f_f_o_b_j_i_d.html#a7b7a6396b2c82ad46c6d8b2bf141a8dd">FFOBJID</a></li>
+<li>indice_uv&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a47e42d97d7a8df9ca1d04df31a19eab7">registro_meteo_t</a></li>
+<li>ip&#160;:&#160;<a class="el" href="struct__dhcp__server__t.html#ac2089fd960061cf9c7676fa2ec8ea5f3">_dhcp_server_t</a>, <a class="el" href="structdns__state__t.html#ac2089fd960061cf9c7676fa2ec8ea5f3">dns_state_t</a></li>
+<li>is_read&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a8ee5fcf67bbc32487bc8d661b07e7811">i2c_drv_bus_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>last_clst&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a598fe0b19fe3addf60a77c0fdbc96038">FATFS</a></li>
+<li>last_error&#160;:&#160;<a class="el" href="structas5600__t.html#aedc860dee8865a2572b32cbb635c2a8e">as5600_t</a></li>
+<li>ldrv&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a68eaa21594da6e95f66915e788e7b31d">FATFS</a></li>
+<li>lease&#160;:&#160;<a class="el" href="struct__dhcp__server__t.html#abcb9c132e32da6bc5ec7a813f80bacd7">_dhcp_server_t</a></li>
+<li>len&#160;:&#160;<a class="el" href="structap__conn__t.html#a7360b55975153b822efc5217b7734e6a">ap_conn_t</a>, <a class="el" href="structhttp__post__state__t.html#a7360b55975153b822efc5217b7734e6a">http_post_state_t</a>, <a class="el" href="structspi__drv__bus__t.html#a7360b55975153b822efc5217b7734e6a">spi_drv_bus_t</a></li>
+<li>lluvia_pct&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a80049bc2dfeba474cf9d0751376ab96d">registro_meteo_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>mac&#160;:&#160;<a class="el" href="struct__dhcp__server__lease__t.html#a2f32c75fb4bc7ba39243ef4a9f8eacc1">_dhcp_server_lease_t</a></li>
+<li>magic&#160;:&#160;<a class="el" href="structwifi__creds__t.html#a57f54349f4fd1cbbb52058812e146af2">wifi_creds_t</a></li>
+<li>magnet_ok&#160;:&#160;<a class="el" href="structas5600__t.html#ad4aff3d57f10bd4c230db8a4fcef4d0c">as5600_t</a></li>
+<li>max_isr_us&#160;:&#160;<a class="el" href="structi2c__drv__stats__t.html#a5a8de4c89ce3077be219dd9b166c6e60">i2c_drv_stats_t</a>, <a class="el" href="structspi__drv__stats__t.html#a5a8de4c89ce3077be219dd9b166c6e60">spi_drv_stats_t</a></li>
+<li>mes&#160;:&#160;<a class="el" href="struct_d_s3231___reloj__fecha__t.html#a6b03af66cbece976ed09e25d7572bad5">DS3231_Reloj_fecha_t</a></li>
+<li>min&#160;:&#160;<a class="el" href="struct_d_s3231___reloj__fecha__t.html#ac9b481208b43f7c37ed25e446bdec692">DS3231_Reloj_fecha_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
+<li>n_fat&#160;:&#160;<a class="el" href="struct_m_k_f_s___p_a_r_m.html#a098e1620c19b5baa0b437f3630828319">MKFS_PARM</a></li>
+<li>n_fatent&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a388eb0fa0f3f1449a6ab88c6674e16fc">FATFS</a></li>
+<li>n_fats&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#af18fdbb9dec86b70abc6ee2a1217ac47">FATFS</a></li>
+<li>n_root&#160;:&#160;<a class="el" href="struct_m_k_f_s___p_a_r_m.html#ad3ed63f1dcae6daa2732a8ef2e593871">MKFS_PARM</a></li>
+<li>n_rootdir&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a22e74fc44cd5274ba7c3b18d5e357697">FATFS</a></li>
+<li>nm&#160;:&#160;<a class="el" href="struct__dhcp__server__t.html#a0c91362ad00decc418121e17af977720">_dhcp_server_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>obj&#160;:&#160;<a class="el" href="struct_d_i_r.html#aacc873274e0c5177609e1663ee2b19de">DIR</a>, <a class="el" href="struct_f_i_l.html#aacc873274e0c5177609e1663ee2b19de">FIL</a></li>
+<li>objsize&#160;:&#160;<a class="el" href="struct_f_f_o_b_j_i_d.html#ad9eb95d82b0375b8c5bcca67b5f98993">FFOBJID</a></li>
+<li>ok&#160;:&#160;<a class="el" href="structdns__state__t.html#a11f69a9e091708af233633b50d0a8b75">dns_state_t</a></li>
+<li>op&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a3fe410a28ee11b520d9dd574d2139f4b">dhcp_msg_t</a></li>
+<li>options&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a710b38ada6b761e7d019cb03373fae64">dhcp_msg_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
+<li>pass&#160;:&#160;<a class="el" href="structwifi__creds__t.html#a2cd225695fac3f2443b7a7a3f475cf7a">wifi_creds_t</a></li>
+<li>pcb&#160;:&#160;<a class="el" href="structhttp__post__state__t.html#a7d8c5f5eed3154f7848c3a2ac9a9863a">http_post_state_t</a></li>
+<li>pdrv&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a12cf63dd60e89915f91cc2e13ca1634e">FATFS</a></li>
+<li>pending&#160;:&#160;<a class="el" href="structas5600__t.html#afb6218f21939a1a63b968f97529c2241">as5600_t</a></li>
+<li>pres_hpa&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#aeabe9af7651d22af6fb177b8e5fbaead">registro_meteo_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>rafaga_ms&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a58ac6408c97873680879b003122b0661">registro_meteo_t</a></li>
+<li>raw_angle&#160;:&#160;<a class="el" href="structas5600__t.html#a6fb3ca61347c1db72b0f2f3e4e64aaa2">as5600_t</a></li>
+<li>req_id&#160;:&#160;<a class="el" href="structdns__state__t.html#a69d37c447ae471d22da0cc627286f04a">dns_state_t</a></li>
+<li>request&#160;:&#160;<a class="el" href="structhttp__post__state__t.html#a3abdb5edc3973721bff0dbe94ee69c78">http_post_state_t</a></li>
+<li>response_sent&#160;:&#160;<a class="el" href="structap__conn__t.html#ab99221ed7e601592ffad176655d30fd1">ap_conn_t</a></li>
+<li>rx_buf&#160;:&#160;<a class="el" href="structas5600__t.html#a5e11e4d39867fff3d852c935eda2aa78">as5600_t</a>, <a class="el" href="structi2c__drv__bus__t.html#abb15c7b538096e612c6d3b0000936966">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#abb15c7b538096e612c6d3b0000936966">spi_drv_bus_t</a></li>
+<li>rx_len&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a74756204154610fbfd258c3e44535ac1">i2c_drv_bus_t</a></li>
+<li>rx_rcvd&#160;:&#160;<a class="el" href="structspi__drv__bus__t.html#ac40ce4986972a0b6162fd10406176efe">spi_drv_bus_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>sclust&#160;:&#160;<a class="el" href="struct_f_f_o_b_j_i_d.html#ad5d52f3fde971d2a05ff777a6243c252">FFOBJID</a></li>
+<li>secs&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a3836e59e9ca2b5b77a89533388b6458f">dhcp_msg_t</a></li>
+<li>sect&#160;:&#160;<a class="el" href="struct_d_i_r.html#a8707637f55817c66a722dfe5355769d6">DIR</a>, <a class="el" href="struct_f_i_l.html#a8707637f55817c66a722dfe5355769d6">FIL</a></li>
+<li>seg&#160;:&#160;<a class="el" href="struct_d_s3231___reloj__fecha__t.html#aecec62830ade3f7ab11f2f68ae0448b6">DS3231_Reloj_fecha_t</a></li>
+<li>siaddr&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a476c6874724f93d3295fff778f852cb1">dhcp_msg_t</a></li>
+<li>sname&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a197375c976d67dae5090e0065ead720c">dhcp_msg_t</a></li>
+<li>ssid&#160;:&#160;<a class="el" href="structwifi__creds__t.html#a5268b07a2715992416b0af11a06f1bf7">wifi_creds_t</a></li>
+<li>stat&#160;:&#160;<a class="el" href="struct_f_f_o_b_j_i_d.html#ad89dd400d1a6ef0c848b51c57d9ab621">FFOBJID</a></li>
+<li>stats&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a07858a0816c10617912a7acd5edda48a">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#aa96132de8351b8aa235f214c56866941">spi_drv_bus_t</a></li>
+<li>success&#160;:&#160;<a class="el" href="structhttp__post__state__t.html#a0f85c42af3dba4a4e3c35d1cd47e28e2">http_post_state_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<li>temp_c&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a10aa9d025b4a09a420126fb30f37a8af">registro_meteo_t</a></li>
+<li>tx_buf&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a831884542cf0393ad814f5530dc391ce">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#a831884542cf0393ad814f5530dc391ce">spi_drv_bus_t</a></li>
+<li>tx_len&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#a7f02c1eea64251a56e2a9a56ed4ba5d1">i2c_drv_bus_t</a></li>
+<li>tx_sent&#160;:&#160;<a class="el" href="structi2c__drv__bus__t.html#adf7c95eb3ccaa7a574651fc7a6233b15">i2c_drv_bus_t</a>, <a class="el" href="structspi__drv__bus__t.html#adf7c95eb3ccaa7a574651fc7a6233b15">spi_drv_bus_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>udp&#160;:&#160;<a class="el" href="struct__dhcp__server__t.html#aefb9babb2dd5ef3ef7bd2073ec58ff74">_dhcp_server_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_v" name="index_v"></a>- v -</h3><ul>
+<li>veleta_ok&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#aa9b217323e62b5aeeea46547c584efbd">registro_meteo_t</a></li>
+<li>viento_ms&#160;:&#160;<a class="el" href="structregistro__meteo__t.html#a13e74d2e4d1c11fb53a0afcf63560a2a">registro_meteo_t</a></li>
+<li>volbase&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a4f24721287772fb363278d0858f170cb">FATFS</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_w" name="index_w"></a>- w -</h3><ul>
+<li>wflag&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#adb3983f8d19ef9879f30d04b076e9ff2">FATFS</a></li>
+<li>win&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a9c80f6c3fdb4efc8a193449e8cf829f2">FATFS</a></li>
+<li>winsect&#160;:&#160;<a class="el" href="struct_f_a_t_f_s.html#a8eb5b1730dd71b1391a6855bcbd8942c">FATFS</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_x" name="index_x"></a>- x -</h3><ul>
+<li>xid&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#ad031a042dfee0c8192ef5e606c7a1354">dhcp_msg_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_y" name="index_y"></a>- y -</h3><ul>
+<li>yiaddr&#160;:&#160;<a class="el" href="structdhcp__msg__t.html#a25aaa23e497de2e75245c34a7c94bb95">dhcp_msg_t</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_z" name="index_z"></a>- z -</h3><ul>
+<li>zero_offset_deg&#160;:&#160;<a class="el" href="structas5600__t.html#a63804cc1045d554dc9315b2666d88991">as5600_t</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

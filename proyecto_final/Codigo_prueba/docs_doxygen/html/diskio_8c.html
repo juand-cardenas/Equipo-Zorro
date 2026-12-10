@@ -1,0 +1,343 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo terceros/diskio.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('diskio_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo diskio.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación de la capa de abstracción de disco (Disk I/O) para FatFs sobre microSD.  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="ff_8h_source.html">ff.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="diskio_8h_source.html">diskio.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="micro_s_d_8h_source.html">microSD.h</a>&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a8348ac5ee6d709420c02e45c111f4793" id="r_a8348ac5ee6d709420c02e45c111f4793"><td class="memItemLeft"><a class="el" href="diskio_8h.html#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8348ac5ee6d709420c02e45c111f4793">disk_status</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv)</td></tr>
+<tr class="memdesc:a8348ac5ee6d709420c02e45c111f4793"><td class="mdescLeft">&#160;</td><td class="mdescRight">Consulta el estado actual de la unidad de almacenamiento físico.  <br /></td></tr>
+<tr class="memitem:a09cdaa6f36fa409bdf002727bff98eb1" id="r_a09cdaa6f36fa409bdf002727bff98eb1"><td class="memItemLeft"><a class="el" href="diskio_8h.html#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a>&#160;</td><td class="memItemRight"><a class="el" href="#a09cdaa6f36fa409bdf002727bff98eb1">disk_initialize</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv)</td></tr>
+<tr class="memdesc:a09cdaa6f36fa409bdf002727bff98eb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la unidad de almacenamiento físico especificada.  <br /></td></tr>
+<tr class="memitem:a0711b1d03b833e9d73b3be1a6397f461" id="r_a0711b1d03b833e9d73b3be1a6397f461"><td class="memItemLeft"><a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0711b1d03b833e9d73b3be1a6397f461">disk_read</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv, <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *buff, <a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a> sector, <a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a> count)</td></tr>
+<tr class="memdesc:a0711b1d03b833e9d73b3be1a6397f461"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee uno o varios sectores desde la unidad física hacia un búfer en RAM.  <br /></td></tr>
+<tr class="memitem:ac24448955ef914f54a499df1fb45689d" id="r_ac24448955ef914f54a499df1fb45689d"><td class="memItemLeft"><a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac24448955ef914f54a499df1fb45689d">disk_write</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv, const <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *buff, <a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a> sector, <a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a> count)</td></tr>
+<tr class="memdesc:ac24448955ef914f54a499df1fb45689d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe uno o varios sectores desde un búfer en RAM hacia la unidad física.  <br /></td></tr>
+<tr class="memitem:ab00fa450a811dbdabe3c655c1a36fab4" id="r_ab00fa450a811dbdabe3c655c1a36fab4"><td class="memItemLeft"><a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab00fa450a811dbdabe3c655c1a36fab4">disk_ioctl</a> (<a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> pdrv, <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> cmd, void *buff)</td></tr>
+<tr class="memdesc:ab00fa450a811dbdabe3c655c1a36fab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ejecuta comandos de control y consulta de parámetros específicos del dispositivo.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación de la capa de abstracción de disco (Disk I/O) para FatFs sobre microSD. </p>
+<p>Conecta las llamadas estándar de la librería FatFs (<code>disk_status</code>, <code>disk_initialize</code>, <code>disk_read</code>, <code>disk_write</code> y <code>disk_ioctl</code>) con el controlador de bajo nivel de la tarjeta microSD implementado en <a class="el" href="micro_s_d_8h.html" title="microSD.h">microSD.h</a> para la unidad lógica 0.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a09cdaa6f36fa409bdf002727bff98eb1" name="a09cdaa6f36fa409bdf002727bff98eb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09cdaa6f36fa409bdf002727bff98eb1">&#9670;&#160;</a></span>disk_initialize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="diskio_8h.html#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a> disk_initialize </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la unidad de almacenamiento físico especificada. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física (0 para la tarjeta microSD principal). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Máscara de estado <a class="el" href="diskio_8h.html#adba6790898ce4029c20a34b898ce73c1" title="DSTATUS">DSTATUS</a> (0 si la inicialización fue exitosa). </dd></dl>
+
+</div>
+</div>
+<a id="ab00fa450a811dbdabe3c655c1a36fab4" name="ab00fa450a811dbdabe3c655c1a36fab4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab00fa450a811dbdabe3c655c1a36fab4">&#9670;&#160;</a></span>disk_ioctl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> disk_ioctl </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ejecuta comandos de control y consulta de parámetros específicos del dispositivo. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>Código del comando de control (ej. <a class="el" href="diskio_8h.html#a1b3c492f9aec325f0655941b75256f3c" title="CTRL_SYNC">CTRL_SYNC</a>, <a class="el" href="diskio_8h.html#a570216006f6a8fc4e1698b1bbb2d1dde" title="GET_SECTOR_COUNT">GET_SECTOR_COUNT</a>). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">buff</td><td>Puntero genérico para entrada o salida de datos según el comando <code class="param">cmd</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de resultado <a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a0711b1d03b833e9d73b3be1a6397f461" name="a0711b1d03b833e9d73b3be1a6397f461"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0711b1d03b833e9d73b3be1a6397f461">&#9670;&#160;</a></span>disk_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> disk_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a></td>          <td class="paramname"><span class="paramname"><em>sector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee uno o varios sectores desde la unidad física hacia un búfer en RAM. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>Puntero al búfer donde se almacenarán los datos leídos. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector</td><td>Dirección lógica inicial del sector (LBA). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">count</td><td>Cantidad de sectores consecutivos a leer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de resultado <a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>. </dd></dl>
+
+</div>
+</div>
+<a id="a8348ac5ee6d709420c02e45c111f4793" name="a8348ac5ee6d709420c02e45c111f4793"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8348ac5ee6d709420c02e45c111f4793">&#9670;&#160;</a></span>disk_status()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="diskio_8h.html#adba6790898ce4029c20a34b898ce73c1">DSTATUS</a> disk_status </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Consulta el estado actual de la unidad de almacenamiento físico. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física (0 para la tarjeta microSD principal). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Máscara de estado <a class="el" href="diskio_8h.html#adba6790898ce4029c20a34b898ce73c1" title="DSTATUS">DSTATUS</a> (0 si está lista, o bits <code>STA_*</code> en caso contrario). </dd></dl>
+
+</div>
+</div>
+<a id="ac24448955ef914f54a499df1fb45689d" name="ac24448955ef914f54a499df1fb45689d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac24448955ef914f54a499df1fb45689d">&#9670;&#160;</a></span>disk_write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b">DRESULT</a> disk_write </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a></td>          <td class="paramname"><span class="paramname"><em>pdrv</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="ff_8h.html#a4ae1dab0fb4b072a66584546209e7d58">BYTE</a> *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a1f3c30a83148a28340f009d4e583f087">LBA_t</a></td>          <td class="paramname"><span class="paramname"><em>sector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="ff_8h.html#a36cb3b01d81ffd844bbbfb54003e06ec">UINT</a></td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escribe uno o varios sectores desde un búfer en RAM hacia la unidad física. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pdrv</td><td>Número de unidad física. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">buff</td><td>Puntero al búfer con los datos a escribir. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector</td><td>Dirección lógica inicial del sector (LBA). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">count</td><td>Cantidad de sectores consecutivos a escribir. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Código de resultado <a class="el" href="diskio_8h.html#aacdfef1dad6565f65c26d12fe0ea4b2b" title="DRESULT">DRESULT</a>. </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_05bc14ed92c2cba8e0eca8efc71e3b68.html">terceros</a></li><li class="navelem"><a href="diskio_8c.html">diskio.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

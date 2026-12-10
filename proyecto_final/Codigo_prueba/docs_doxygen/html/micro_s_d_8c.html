@@ -1,0 +1,968 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo storage/microSD.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('micro_s_d_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo microSD.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del protocolo de comunicación SPI para tarjetas microSD (SD/SDHC).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="micro_s_d_8h_source.html">microSD.h</a>&quot;</code><br />
+<code>#include &quot;hardware/gpio.h&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &quot;hardware/timer.h&quot;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
+defines</h2></td></tr>
+<tr class="memitem:a938c1466755f12fb04ac0d1b775584d1" id="r_a938c1466755f12fb04ac0d1b775584d1"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a938c1466755f12fb04ac0d1b775584d1">CMD0</a>&#160;&#160;&#160;(0u)</td></tr>
+<tr class="memdesc:a938c1466755f12fb04ac0d1b775584d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD0 (GO_IDLE_STATE): Reinicia la tarjeta e inicia el modo SPI.  <br /></td></tr>
+<tr class="memitem:ac75b3e0ad1fb013ea946fb49bbe65668" id="r_ac75b3e0ad1fb013ea946fb49bbe65668"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#ac75b3e0ad1fb013ea946fb49bbe65668">CMD8</a>&#160;&#160;&#160;(8u)</td></tr>
+<tr class="memdesc:ac75b3e0ad1fb013ea946fb49bbe65668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD8 (SEND_IF_COND): Verifica rango de voltaje y compatibilidad SD v2.0.  <br /></td></tr>
+<tr class="memitem:a1fac6a251d7e7dc204d21639bf521459" id="r_a1fac6a251d7e7dc204d21639bf521459"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a1fac6a251d7e7dc204d21639bf521459">CMD9</a>&#160;&#160;&#160;(9u)</td></tr>
+<tr class="memdesc:a1fac6a251d7e7dc204d21639bf521459"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD9 (SEND_CSD): Solicita la lectura del registro Card-Specific Data.  <br /></td></tr>
+<tr class="memitem:a8d6283c9b060afbaa0e6d1ff7e5ea7b8" id="r_a8d6283c9b060afbaa0e6d1ff7e5ea7b8"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a8d6283c9b060afbaa0e6d1ff7e5ea7b8">CMD12</a>&#160;&#160;&#160;(12u)</td></tr>
+<tr class="memdesc:a8d6283c9b060afbaa0e6d1ff7e5ea7b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD12 (STOP_TRANSMISSION): Detiene una lectura múltiple de bloques en curso.  <br /></td></tr>
+<tr class="memitem:aaeab261b94f2031ba41a1d4d857c3541" id="r_aaeab261b94f2031ba41a1d4d857c3541"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aaeab261b94f2031ba41a1d4d857c3541">CMD16</a>&#160;&#160;&#160;(16u)</td></tr>
+<tr class="memdesc:aaeab261b94f2031ba41a1d4d857c3541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD16 (SET_BLOCKLEN): Configura la longitud de bloque en tarjetas SD estándar.  <br /></td></tr>
+<tr class="memitem:a6bbfe7dc16a19b7f40efcf554b5666ad" id="r_a6bbfe7dc16a19b7f40efcf554b5666ad"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a6bbfe7dc16a19b7f40efcf554b5666ad">CMD17</a>&#160;&#160;&#160;(17u)</td></tr>
+<tr class="memdesc:a6bbfe7dc16a19b7f40efcf554b5666ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD17 (READ_SINGLE_BLOCK): Lee un único bloque de 512 bytes.  <br /></td></tr>
+<tr class="memitem:a3d32c27a6be061b865ba539127278f14" id="r_a3d32c27a6be061b865ba539127278f14"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a3d32c27a6be061b865ba539127278f14">CMD18</a>&#160;&#160;&#160;(18u)</td></tr>
+<tr class="memdesc:a3d32c27a6be061b865ba539127278f14"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD18 (READ_MULTIPLE_BLOCK): Lee múltiples bloques consecutivos hasta recibir CMD12.  <br /></td></tr>
+<tr class="memitem:a252300302c6f7960df547a7f5c25be85" id="r_a252300302c6f7960df547a7f5c25be85"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a252300302c6f7960df547a7f5c25be85">CMD24</a>&#160;&#160;&#160;(24u)</td></tr>
+<tr class="memdesc:a252300302c6f7960df547a7f5c25be85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD24 (WRITE_BLOCK): Escribe un único bloque de 512 bytes.  <br /></td></tr>
+<tr class="memitem:aee2c673fba987178f4642531fdeefe9e" id="r_aee2c673fba987178f4642531fdeefe9e"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aee2c673fba987178f4642531fdeefe9e">CMD25</a>&#160;&#160;&#160;(25u)</td></tr>
+<tr class="memdesc:aee2c673fba987178f4642531fdeefe9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD25 (WRITE_MULTIPLE_BLOCK): Escribe múltiples bloques consecutivos.  <br /></td></tr>
+<tr class="memitem:a78289a7a85ffcfddd626694105dc0780" id="r_a78289a7a85ffcfddd626694105dc0780"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a78289a7a85ffcfddd626694105dc0780">CMD55</a>&#160;&#160;&#160;(55u)</td></tr>
+<tr class="memdesc:a78289a7a85ffcfddd626694105dc0780"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD55 (APP_CMD): Prefijo obligatorio antes de enviar un comando de aplicación (ACMD).  <br /></td></tr>
+<tr class="memitem:aa7a26b2cf17e1ff5967820a1fa41a7aa" id="r_aa7a26b2cf17e1ff5967820a1fa41a7aa"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#aa7a26b2cf17e1ff5967820a1fa41a7aa">CMD58</a>&#160;&#160;&#160;(58u)</td></tr>
+<tr class="memdesc:aa7a26b2cf17e1ff5967820a1fa41a7aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando CMD58 (READ_OCR): Lee el registro Operation Conditions Register (bit CCS).  <br /></td></tr>
+<tr class="memitem:a9b6fdfed1b57ac31269b6b9987e0761b" id="r_a9b6fdfed1b57ac31269b6b9987e0761b"><td class="memItemLeft">#define&#160;</td><td class="memItemRight"><a class="el" href="#a9b6fdfed1b57ac31269b6b9987e0761b">ACMD41</a>&#160;&#160;&#160;(0x80u | 41u)</td></tr>
+<tr class="memdesc:a9b6fdfed1b57ac31269b6b9987e0761b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Comando de aplicación ACMD41 (SD_SEND_OP_COND): Inicia la negociación de capacidad SD/SDHC.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:a45b8bdfa98e5c0ca18dfa364893d371c" id="r_a45b8bdfa98e5c0ca18dfa364893d371c"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a45b8bdfa98e5c0ca18dfa364893d371c">sd_cs_low</a> (void)</td></tr>
+<tr class="memdesc:a45b8bdfa98e5c0ca18dfa364893d371c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Activa la línea Chip Select (nivel lógico bajo) para seleccionar la tarjeta microSD.  <br /></td></tr>
+<tr class="memitem:a853fce7237aebbf0cb129bb1e501be08" id="r_a853fce7237aebbf0cb129bb1e501be08"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a853fce7237aebbf0cb129bb1e501be08">sd_cs_high</a> (void)</td></tr>
+<tr class="memdesc:a853fce7237aebbf0cb129bb1e501be08"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desactiva la línea Chip Select (nivel lógico alto) para liberar la tarjeta microSD.  <br /></td></tr>
+<tr class="memitem:a1f904f9dc6949f1d03c5474d8e203668" id="r_a1f904f9dc6949f1d03c5474d8e203668"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a1f904f9dc6949f1d03c5474d8e203668">sd_spi_xfer</a> (uint8_t data)</td></tr>
+<tr class="memdesc:a1f904f9dc6949f1d03c5474d8e203668"><td class="mdescLeft">&#160;</td><td class="mdescRight">Realiza el intercambio simultáneo de un byte a través del bus SPI.  <br /></td></tr>
+<tr class="memitem:a6f57f8eeb90e23f3ad9b0ec564d8be71" id="r_a6f57f8eeb90e23f3ad9b0ec564d8be71"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a6f57f8eeb90e23f3ad9b0ec564d8be71">sd_spi_read_block_512</a> (uint8_t *buf)</td></tr>
+<tr class="memdesc:a6f57f8eeb90e23f3ad9b0ec564d8be71"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recibe un bloque completo de 512 bytes desde el bus SPI.  <br /></td></tr>
+<tr class="memitem:aa1320d382193b59f3d26b5f47553e5a5" id="r_aa1320d382193b59f3d26b5f47553e5a5"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aa1320d382193b59f3d26b5f47553e5a5">sd_spi_write_block_512</a> (const uint8_t *buf)</td></tr>
+<tr class="memdesc:aa1320d382193b59f3d26b5f47553e5a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Transmite un bloque completo de 512 bytes hacia el bus SPI.  <br /></td></tr>
+<tr class="memitem:a4be729207b6050f4e52f9e19e5c4fd0c" id="r_a4be729207b6050f4e52f9e19e5c4fd0c"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a4be729207b6050f4e52f9e19e5c4fd0c">sd_wait_ready</a> (uint32_t timeout_ms)</td></tr>
+<tr class="memdesc:a4be729207b6050f4e52f9e19e5c4fd0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Espera hasta que la tarjeta microSD libere la línea MISO (devolviendo <code>0xFF</code>).  <br /></td></tr>
+<tr class="memitem:a631144a7254cf0943873fc0007e85dc0" id="r_a631144a7254cf0943873fc0007e85dc0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a631144a7254cf0943873fc0007e85dc0">sd_deselect</a> (void)</td></tr>
+<tr class="memdesc:a631144a7254cf0943873fc0007e85dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Libera el bus SPI subiendo CS y enviando 8 pulsos de reloj adicionales.  <br /></td></tr>
+<tr class="memitem:af2b134e9fc874809d969511158496431" id="r_af2b134e9fc874809d969511158496431"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#af2b134e9fc874809d969511158496431">sd_select</a> (void)</td></tr>
+<tr class="memdesc:af2b134e9fc874809d969511158496431"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selecciona la tarjeta microSD bajando CS y esperando a que esté lista para recibir comandos.  <br /></td></tr>
+<tr class="memitem:a63207bb240d3e8e20daf97990aa87def" id="r_a63207bb240d3e8e20daf97990aa87def"><td class="memItemLeft">static uint8_t&#160;</td><td class="memItemRight"><a class="el" href="#a63207bb240d3e8e20daf97990aa87def">sd_send_cmd</a> (uint8_t cmd, uint32_t arg)</td></tr>
+<tr class="memdesc:a63207bb240d3e8e20daf97990aa87def"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construye y envía una trama de comando de 6 bytes (CMD o ACMD) a la tarjeta microSD.  <br /></td></tr>
+<tr class="memitem:a17ab8d93665b245cb016885caa08b4f5" id="r_a17ab8d93665b245cb016885caa08b4f5"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a17ab8d93665b245cb016885caa08b4f5">sd_wait_data_token</a> (uint8_t token, uint32_t timeout_ms)</td></tr>
+<tr class="memdesc:a17ab8d93665b245cb016885caa08b4f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Espera la llegada de un token de inicio de datos específico desde la tarjeta microSD.  <br /></td></tr>
+<tr class="memitem:aff0c23bb92892a917706adc2613d4c6b" id="r_aff0c23bb92892a917706adc2613d4c6b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aff0c23bb92892a917706adc2613d4c6b">sd_init</a> (void)</td></tr>
+<tr class="memdesc:aff0c23bb92892a917706adc2613d4c6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la interfaz SPI y ejecuta la secuencia de arranque de la tarjeta microSD.  <br /></td></tr>
+<tr class="memitem:a7422cdf1c61f026dec97bd18b0f71867" id="r_a7422cdf1c61f026dec97bd18b0f71867"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7422cdf1c61f026dec97bd18b0f71867">sd_is_initialized</a> (void)</td></tr>
+<tr class="memdesc:a7422cdf1c61f026dec97bd18b0f71867"><td class="mdescLeft">&#160;</td><td class="mdescRight">Indica si la tarjeta microSD fue inicializada exitosamente.  <br /></td></tr>
+<tr class="memitem:a9227f656a0cdc06d17abe55293d1be2f" id="r_a9227f656a0cdc06d17abe55293d1be2f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a9227f656a0cdc06d17abe55293d1be2f">sd_sync</a> (void)</td></tr>
+<tr class="memdesc:a9227f656a0cdc06d17abe55293d1be2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sincroniza y verifica que la tarjeta microSD haya finalizado operaciones internas pendientes.  <br /></td></tr>
+<tr class="memitem:a9f7f2ddda922d758a42b8fd22d02fc65" id="r_a9f7f2ddda922d758a42b8fd22d02fc65"><td class="memItemLeft">uint32_t&#160;</td><td class="memItemRight"><a class="el" href="#a9f7f2ddda922d758a42b8fd22d02fc65">sd_get_sector_count</a> (void)</td></tr>
+<tr class="memdesc:a9f7f2ddda922d758a42b8fd22d02fc65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene la capacidad total de la tarjeta microSD expresada en sectores de 512 bytes.  <br /></td></tr>
+<tr class="memitem:a6e5d24d85a4fbaee1af000564ffe469e" id="r_a6e5d24d85a4fbaee1af000564ffe469e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6e5d24d85a4fbaee1af000564ffe469e">sd_read_blocks</a> (uint8_t *buff, uint32_t sector, uint32_t count)</td></tr>
+<tr class="memdesc:a6e5d24d85a4fbaee1af000564ffe469e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee uno o múltiples bloques consecutivos de 512 bytes desde la tarjeta microSD.  <br /></td></tr>
+<tr class="memitem:ab089dff11402f3c3a39a611239dcef66" id="r_ab089dff11402f3c3a39a611239dcef66"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ab089dff11402f3c3a39a611239dcef66">sd_write_blocks</a> (const uint8_t *buff, uint32_t sector, uint32_t count)</td></tr>
+<tr class="memdesc:ab089dff11402f3c3a39a611239dcef66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe uno o múltiples bloques consecutivos de 512 bytes hacia la tarjeta microSD.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a3a10cde50cdc4b013e5c33c36524b3f9" id="r_a3a10cde50cdc4b013e5c33c36524b3f9"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a3a10cde50cdc4b013e5c33c36524b3f9">g_sd_ready</a> = false</td></tr>
+<tr class="memdesc:a3a10cde50cdc4b013e5c33c36524b3f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bandera de estado que indica si la tarjeta microSD está inicializada y operativa.  <br /></td></tr>
+<tr class="memitem:a3dbe7f6ffba106e659e6adcfde42376f" id="r_a3dbe7f6ffba106e659e6adcfde42376f"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#a3dbe7f6ffba106e659e6adcfde42376f">g_is_sdhc</a> = false</td></tr>
+<tr class="memdesc:a3dbe7f6ffba106e659e6adcfde42376f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bandera que indica si la tarjeta usa direccionamiento por bloque (SDHC/SDXC) o por byte (SD v1).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del protocolo de comunicación SPI para tarjetas microSD (SD/SDHC). </p>
+<p>Implementa el envío de comandos estándar SPI (CMD0, CMD8, CMD9, CMD12, CMD16, CMD17, CMD18, CMD24, CMD25, CMD55, CMD58 y ACMD41), el control manual de Chip Select y las transferencias de bloques de 512 bytes apoyadas en el controlador <code>SPI_driver</code>.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Documentación de «define»</h2>
+<a id="a9b6fdfed1b57ac31269b6b9987e0761b" name="a9b6fdfed1b57ac31269b6b9987e0761b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b6fdfed1b57ac31269b6b9987e0761b">&#9670;&#160;</a></span>ACMD41</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define ACMD41&#160;&#160;&#160;(0x80u | 41u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando de aplicación ACMD41 (SD_SEND_OP_COND): Inicia la negociación de capacidad SD/SDHC. </p>
+
+</div>
+</div>
+<a id="a938c1466755f12fb04ac0d1b775584d1" name="a938c1466755f12fb04ac0d1b775584d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938c1466755f12fb04ac0d1b775584d1">&#9670;&#160;</a></span>CMD0</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD0&#160;&#160;&#160;(0u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD0 (GO_IDLE_STATE): Reinicia la tarjeta e inicia el modo SPI. </p>
+
+</div>
+</div>
+<a id="a8d6283c9b060afbaa0e6d1ff7e5ea7b8" name="a8d6283c9b060afbaa0e6d1ff7e5ea7b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d6283c9b060afbaa0e6d1ff7e5ea7b8">&#9670;&#160;</a></span>CMD12</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD12&#160;&#160;&#160;(12u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD12 (STOP_TRANSMISSION): Detiene una lectura múltiple de bloques en curso. </p>
+
+</div>
+</div>
+<a id="aaeab261b94f2031ba41a1d4d857c3541" name="aaeab261b94f2031ba41a1d4d857c3541"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaeab261b94f2031ba41a1d4d857c3541">&#9670;&#160;</a></span>CMD16</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD16&#160;&#160;&#160;(16u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD16 (SET_BLOCKLEN): Configura la longitud de bloque en tarjetas SD estándar. </p>
+
+</div>
+</div>
+<a id="a6bbfe7dc16a19b7f40efcf554b5666ad" name="a6bbfe7dc16a19b7f40efcf554b5666ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6bbfe7dc16a19b7f40efcf554b5666ad">&#9670;&#160;</a></span>CMD17</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD17&#160;&#160;&#160;(17u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD17 (READ_SINGLE_BLOCK): Lee un único bloque de 512 bytes. </p>
+
+</div>
+</div>
+<a id="a3d32c27a6be061b865ba539127278f14" name="a3d32c27a6be061b865ba539127278f14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d32c27a6be061b865ba539127278f14">&#9670;&#160;</a></span>CMD18</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD18&#160;&#160;&#160;(18u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD18 (READ_MULTIPLE_BLOCK): Lee múltiples bloques consecutivos hasta recibir CMD12. </p>
+
+</div>
+</div>
+<a id="a252300302c6f7960df547a7f5c25be85" name="a252300302c6f7960df547a7f5c25be85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a252300302c6f7960df547a7f5c25be85">&#9670;&#160;</a></span>CMD24</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD24&#160;&#160;&#160;(24u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD24 (WRITE_BLOCK): Escribe un único bloque de 512 bytes. </p>
+
+</div>
+</div>
+<a id="aee2c673fba987178f4642531fdeefe9e" name="aee2c673fba987178f4642531fdeefe9e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee2c673fba987178f4642531fdeefe9e">&#9670;&#160;</a></span>CMD25</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD25&#160;&#160;&#160;(25u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD25 (WRITE_MULTIPLE_BLOCK): Escribe múltiples bloques consecutivos. </p>
+
+</div>
+</div>
+<a id="a78289a7a85ffcfddd626694105dc0780" name="a78289a7a85ffcfddd626694105dc0780"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78289a7a85ffcfddd626694105dc0780">&#9670;&#160;</a></span>CMD55</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD55&#160;&#160;&#160;(55u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD55 (APP_CMD): Prefijo obligatorio antes de enviar un comando de aplicación (ACMD). </p>
+
+</div>
+</div>
+<a id="aa7a26b2cf17e1ff5967820a1fa41a7aa" name="aa7a26b2cf17e1ff5967820a1fa41a7aa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7a26b2cf17e1ff5967820a1fa41a7aa">&#9670;&#160;</a></span>CMD58</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD58&#160;&#160;&#160;(58u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD58 (READ_OCR): Lee el registro Operation Conditions Register (bit CCS). </p>
+
+</div>
+</div>
+<a id="ac75b3e0ad1fb013ea946fb49bbe65668" name="ac75b3e0ad1fb013ea946fb49bbe65668"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac75b3e0ad1fb013ea946fb49bbe65668">&#9670;&#160;</a></span>CMD8</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD8&#160;&#160;&#160;(8u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD8 (SEND_IF_COND): Verifica rango de voltaje y compatibilidad SD v2.0. </p>
+
+</div>
+</div>
+<a id="a1fac6a251d7e7dc204d21639bf521459" name="a1fac6a251d7e7dc204d21639bf521459"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fac6a251d7e7dc204d21639bf521459">&#9670;&#160;</a></span>CMD9</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define CMD9&#160;&#160;&#160;(9u)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Comando CMD9 (SEND_CSD): Solicita la lectura del registro Card-Specific Data. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a853fce7237aebbf0cb129bb1e501be08" name="a853fce7237aebbf0cb129bb1e501be08"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a853fce7237aebbf0cb129bb1e501be08">&#9670;&#160;</a></span>sd_cs_high()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sd_cs_high </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Desactiva la línea Chip Select (nivel lógico alto) para liberar la tarjeta microSD. </p>
+
+</div>
+</div>
+<a id="a45b8bdfa98e5c0ca18dfa364893d371c" name="a45b8bdfa98e5c0ca18dfa364893d371c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45b8bdfa98e5c0ca18dfa364893d371c">&#9670;&#160;</a></span>sd_cs_low()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sd_cs_low </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Activa la línea Chip Select (nivel lógico bajo) para seleccionar la tarjeta microSD. </p>
+
+</div>
+</div>
+<a id="a631144a7254cf0943873fc0007e85dc0" name="a631144a7254cf0943873fc0007e85dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a631144a7254cf0943873fc0007e85dc0">&#9670;&#160;</a></span>sd_deselect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sd_deselect </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Libera el bus SPI subiendo CS y enviando 8 pulsos de reloj adicionales. </p>
+
+</div>
+</div>
+<a id="a9f7f2ddda922d758a42b8fd22d02fc65" name="a9f7f2ddda922d758a42b8fd22d02fc65"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f7f2ddda922d758a42b8fd22d02fc65">&#9670;&#160;</a></span>sd_get_sector_count()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint32_t sd_get_sector_count </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene la capacidad total de la tarjeta microSD expresada en sectores de 512 bytes. </p>
+<p>Envía el comando <code>CMD9</code> para leer el registro CSD (Card-Specific Data) v2.0 y calcula el número total de bloques disponibles.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>Número total de sectores de 512 bytes, o 0 si ocurre un error o el formato CSD no es v2.0. </dd></dl>
+
+</div>
+</div>
+<a id="aff0c23bb92892a917706adc2613d4c6b" name="aff0c23bb92892a917706adc2613d4c6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff0c23bb92892a917706adc2613d4c6b">&#9670;&#160;</a></span>sd_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_init </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la interfaz SPI y ejecuta la secuencia de arranque de la tarjeta microSD. </p>
+<p>Configura el bus SPI a 400 kHz, envía los pulsos de sincronización iniciales, identifica la versión de la tarjeta (SD v1.x o SDHC/SDXC v2.0 mediante CMD0/CMD8/ACMD41/CMD58) y eleva la velocidad del reloj a 4 MHz para operaciones normales.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la tarjeta respondió correctamente y quedó lista para operar. </dd>
+<dd>
+false Si ocurrió un error de comunicación, voltaje incompatible o tiempo de espera agotado. </dd></dl>
+
+</div>
+</div>
+<a id="a7422cdf1c61f026dec97bd18b0f71867" name="a7422cdf1c61f026dec97bd18b0f71867"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7422cdf1c61f026dec97bd18b0f71867">&#9670;&#160;</a></span>sd_is_initialized()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_is_initialized </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Indica si la tarjeta microSD fue inicializada exitosamente. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la tarjeta está lista para operaciones de lectura y escritura. </dd>
+<dd>
+false Si la tarjeta no ha sido inicializada o falló su inicialización. </dd></dl>
+
+</div>
+</div>
+<a id="a6e5d24d85a4fbaee1af000564ffe469e" name="a6e5d24d85a4fbaee1af000564ffe469e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e5d24d85a4fbaee1af000564ffe469e">&#9670;&#160;</a></span>sd_read_blocks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_read_blocks </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>sector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lee uno o múltiples bloques consecutivos de 512 bytes desde la tarjeta microSD. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>Puntero al búfer de destino donde se almacenarán los datos leídos (mínimo <code class="param">count</code> * 512 bytes). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector</td><td>Dirección del sector inicial (LBA) a leer. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">count</td><td>Cantidad de bloques de 512 bytes a leer consecutivamente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si todos los bloques se leyeron sin errores. </dd>
+<dd>
+false Si la tarjeta no está lista, los parámetros son inválidos o falló la transferencia SPI. </dd></dl>
+
+</div>
+</div>
+<a id="af2b134e9fc874809d969511158496431" name="af2b134e9fc874809d969511158496431"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2b134e9fc874809d969511158496431">&#9670;&#160;</a></span>sd_select()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_select </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Selecciona la tarjeta microSD bajando CS y esperando a que esté lista para recibir comandos. </p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la tarjeta quedó seleccionada y lista dentro de 500 ms. </dd>
+<dd>
+false Si la tarjeta no respondió como lista y fue deseleccionada. </dd></dl>
+
+</div>
+</div>
+<a id="a63207bb240d3e8e20daf97990aa87def" name="a63207bb240d3e8e20daf97990aa87def"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63207bb240d3e8e20daf97990aa87def">&#9670;&#160;</a></span>sd_send_cmd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t sd_send_cmd </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>cmd</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construye y envía una trama de comando de 6 bytes (CMD o ACMD) a la tarjeta microSD. </p>
+<p>Si el bit 7 de <code class="param">cmd</code> está activo, envía previamente <code>CMD55</code>. Calcula el CRC requerido para <code>CMD0</code> y <code>CMD8</code>, transmite la trama y espera la respuesta de estado R1.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cmd</td><td>Índice del comando (con bit 7 activo si corresponde a un ACMD). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">arg</td><td>Argumento de 32 bits asociado al comando. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Byte de respuesta R1 de la tarjeta (bit 7 en 0 si es válido, o <code>0xFF</code> si hubo timeout). </dd></dl>
+
+</div>
+</div>
+<a id="a6f57f8eeb90e23f3ad9b0ec564d8be71" name="a6f57f8eeb90e23f3ad9b0ec564d8be71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f57f8eeb90e23f3ad9b0ec564d8be71">&#9670;&#160;</a></span>sd_spi_read_block_512()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_spi_read_block_512 </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Recibe un bloque completo de 512 bytes desde el bus SPI. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">buf</td><td>Puntero al búfer donde se depositarán los 512 bytes recibidos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la transferencia SPI finalizó correctamente. </dd>
+<dd>
+false Si el controlador SPI rechazó la transferencia. </dd></dl>
+
+</div>
+</div>
+<a id="aa1320d382193b59f3d26b5f47553e5a5" name="aa1320d382193b59f3d26b5f47553e5a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1320d382193b59f3d26b5f47553e5a5">&#9670;&#160;</a></span>sd_spi_write_block_512()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_spi_write_block_512 </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buf</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Transmite un bloque completo de 512 bytes hacia el bus SPI. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">buf</td><td>Puntero al búfer con los 512 bytes a transmitir. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la transferencia SPI finalizó correctamente. </dd>
+<dd>
+false Si el controlador SPI rechazó la transferencia. </dd></dl>
+
+</div>
+</div>
+<a id="a1f904f9dc6949f1d03c5474d8e203668" name="a1f904f9dc6949f1d03c5474d8e203668"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f904f9dc6949f1d03c5474d8e203668">&#9670;&#160;</a></span>sd_spi_xfer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t sd_spi_xfer </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>data</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Realiza el intercambio simultáneo de un byte a través del bus SPI. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">data</td><td>Byte a transmitir por MOSI. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Byte recibido por MISO, o <code>0xFF</code> si ocurrió un error en el driver SPI. </dd></dl>
+
+</div>
+</div>
+<a id="a9227f656a0cdc06d17abe55293d1be2f" name="a9227f656a0cdc06d17abe55293d1be2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9227f656a0cdc06d17abe55293d1be2f">&#9670;&#160;</a></span>sd_sync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_sync </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sincroniza y verifica que la tarjeta microSD haya finalizado operaciones internas pendientes. </p>
+<p>Selecciona brevemente la tarjeta esperando que la línea MISO quede en alto (0xFF) antes de liberarla.</p>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la tarjeta respondió como disponible dentro del tiempo límite. </dd>
+<dd>
+false Si la tarjeta no está inicializada o permanece ocupada. </dd></dl>
+
+</div>
+</div>
+<a id="a17ab8d93665b245cb016885caa08b4f5" name="a17ab8d93665b245cb016885caa08b4f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17ab8d93665b245cb016885caa08b4f5">&#9670;&#160;</a></span>sd_wait_data_token()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_wait_data_token </td>
+          <td>(</td>
+          <td class="paramtype">uint8_t</td>          <td class="paramname"><span class="paramname"><em>token</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>timeout_ms</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Espera la llegada de un token de inicio de datos específico desde la tarjeta microSD. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">token</td><td>Byte de token esperado (por ejemplo, <code>0xFE</code> para inicio de bloque). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">timeout_ms</td><td>Tiempo máximo de espera en milisegundos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si se recibió el token esperado. </dd>
+<dd>
+false Si se recibió un token de error o expiró el tiempo límite. </dd></dl>
+
+</div>
+</div>
+<a id="a4be729207b6050f4e52f9e19e5c4fd0c" name="a4be729207b6050f4e52f9e19e5c4fd0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4be729207b6050f4e52f9e19e5c4fd0c">&#9670;&#160;</a></span>sd_wait_ready()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_wait_ready </td>
+          <td>(</td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>timeout_ms</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Espera hasta que la tarjeta microSD libere la línea MISO (devolviendo <code>0xFF</code>). </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">timeout_ms</td><td>Tiempo máximo de espera en milisegundos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si la tarjeta indicó estado listo (<code>0xFF</code>) antes de expirar el tiempo. </dd>
+<dd>
+false Si la tarjeta permaneció ocupada durante todo el intervalo. </dd></dl>
+
+</div>
+</div>
+<a id="ab089dff11402f3c3a39a611239dcef66" name="ab089dff11402f3c3a39a611239dcef66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab089dff11402f3c3a39a611239dcef66">&#9670;&#160;</a></span>sd_write_blocks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool sd_write_blocks </td>
+          <td>(</td>
+          <td class="paramtype">const uint8_t *</td>          <td class="paramname"><span class="paramname"><em>buff</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>sector</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Escribe uno o múltiples bloques consecutivos de 512 bytes hacia la tarjeta microSD. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">buff</td><td>Puntero al búfer de origen con los datos a escribir (mínimo <code class="param">count</code> * 512 bytes). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sector</td><td>Dirección del sector inicial (LBA) donde se escribirán los datos. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">count</td><td>Cantidad de bloques de 512 bytes a escribir consecutivamente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si todos los bloques fueron aceptados y grabados correctamente por la tarjeta. </dd>
+<dd>
+false Si la tarjeta no está lista, rechazó algún bloque o expiró el tiempo de espera. </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a3dbe7f6ffba106e659e6adcfde42376f" name="a3dbe7f6ffba106e659e6adcfde42376f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dbe7f6ffba106e659e6adcfde42376f">&#9670;&#160;</a></span>g_is_sdhc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool g_is_sdhc = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bandera que indica si la tarjeta usa direccionamiento por bloque (SDHC/SDXC) o por byte (SD v1). </p>
+
+</div>
+</div>
+<a id="a3a10cde50cdc4b013e5c33c36524b3f9" name="a3a10cde50cdc4b013e5c33c36524b3f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a10cde50cdc4b013e5c33c36524b3f9">&#9670;&#160;</a></span>g_sd_ready</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool g_sd_ready = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bandera de estado que indica si la tarjeta microSD está inicializada y operativa. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_70f20ecf11358dff00a0daf546d3147e.html">storage</a></li><li class="navelem"><a href="micro_s_d_8c.html">microSD.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

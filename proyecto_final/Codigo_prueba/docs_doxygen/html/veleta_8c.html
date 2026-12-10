@@ -1,0 +1,361 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia del archivo devices/veleta.c</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('veleta_8c.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia del archivo veleta.c</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementación del driver asíncrono para el codificador magnético AS5600 (veleta).  
+<a href="#details">Más...</a></p>
+<div class="textblock"><code>#include &quot;<a class="el" href="veleta_8h_source.html">veleta.h</a>&quot;</code><br />
+<code>#include &quot;hardware/sync.h&quot;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Funciones</h2></td></tr>
+<tr class="memitem:af4ad4b845037c53a5de986c353a8bde7" id="r_af4ad4b845037c53a5de986c353a8bde7"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#af4ad4b845037c53a5de986c353a8bde7">as5600_i2c_cb</a> (<a class="el" href="_i2_c__driver_8h.html#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> st)</td></tr>
+<tr class="memdesc:af4ad4b845037c53a5de986c353a8bde7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback de finalización invocado desde la rutina de interrupción (ISR) del bus I2C.  <br /></td></tr>
+<tr class="memitem:a67fa9ec62b625b06bbd7aeceb1700e17" id="r_a67fa9ec62b625b06bbd7aeceb1700e17"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67fa9ec62b625b06bbd7aeceb1700e17">as5600_init</a> (<a class="el" href="structas5600__t.html">as5600_t</a> *dev, i2c_inst_t *i2c, float zero_offset_deg)</td></tr>
+<tr class="memdesc:a67fa9ec62b625b06bbd7aeceb1700e17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicializa la estructura de contexto del sensor angular AS5600.  <br /></td></tr>
+<tr class="memitem:a9cec64302de49a181a8c03d8cbabd5a7" id="r_a9cec64302de49a181a8c03d8cbabd5a7"><td class="memItemLeft"><a class="el" href="_i2_c__driver_8h.html#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9cec64302de49a181a8c03d8cbabd5a7">as5600_trigger_read</a> (<a class="el" href="structas5600__t.html">as5600_t</a> *dev)</td></tr>
+<tr class="memdesc:a9cec64302de49a181a8c03d8cbabd5a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inicia una lectura asíncrona en ráfaga (3 bytes) de estado y ángulo del AS5600.  <br /></td></tr>
+<tr class="memitem:aecf872567e2d29f395f05feac0b110d0" id="r_aecf872567e2d29f395f05feac0b110d0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aecf872567e2d29f395f05feac0b110d0">as5600_get_sample</a> (<a class="el" href="structas5600__t.html">as5600_t</a> *dev, float *degrees_out, bool *magnet_ok_out)</td></tr>
+<tr class="memdesc:aecf872567e2d29f395f05feac0b110d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recupera de forma atómica la última muestra angular adquirida y la convierte a grados.  <br /></td></tr>
+<tr class="memitem:a5335df2f3ff90dc94d7f6e3831afac8d" id="r_a5335df2f3ff90dc94d7f6e3831afac8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5335df2f3ff90dc94d7f6e3831afac8d">as5600_abort_read</a> (<a class="el" href="structas5600__t.html">as5600_t</a> *dev)</td></tr>
+<tr class="memdesc:a5335df2f3ff90dc94d7f6e3831afac8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aborta de forma segura una lectura asíncrona pendiente (por ejemplo, ante timeout).  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a5f4f306a391c47c8712181adcbee4519" id="r_a5f4f306a391c47c8712181adcbee4519"><td class="memItemLeft">static <a class="el" href="structas5600__t.html">as5600_t</a> *volatile&#160;</td><td class="memItemRight"><a class="el" href="#a5f4f306a391c47c8712181adcbee4519">s_active_dev</a> = NULL</td></tr>
+<tr class="memdesc:a5f4f306a391c47c8712181adcbee4519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puntero estático a la instancia AS5600 con una transacción I2C actualmente en vuelo.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Implementación del driver asíncrono para el codificador magnético AS5600 (veleta). </p>
+<p>Gestiona la comunicación no bloqueante mediante callbacks de interrupción del driver I2C, decodifica los registros de estado magnético y ángulo crudo de 12 bits dentro de la ISR, y realiza el acceso atómico y conversión en punto flotante en el contexto principal.</p>
+<dl class="section user"><dt>Proyecto:\n Meteoro (Estación Meteorológica)</dt><dd></dd></dl>
+<dl class="section user"><dt>Curso:\n Electrónica Digital III</dt><dd></dd></dl>
+<dl class="section user"><dt>Institución:\n Facultad de Ingeniería - Programa de Ingeniería Electrónica, Universidad de Antioquia</dt><dd></dd></dl>
+<dl class="section date"><dt>Fecha</dt><dd>9 de septiembre de 2026 </dd></dl>
+<dl class="section user"><dt>Autores:\n</dt><dd><ul>
+<li>Juan Diego Carrera Quintero</li>
+<li>Daniel Eduardo Lopez Rodriguez</li>
+<li>Juan David Cardenas Lozano</li>
+<li>Brahiam Gomez Murillo </li>
+</ul>
+</dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentación de funciones</h2>
+<a id="a5335df2f3ff90dc94d7f6e3831afac8d" name="a5335df2f3ff90dc94d7f6e3831afac8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5335df2f3ff90dc94d7f6e3831afac8d">&#9670;&#160;</a></span>as5600_abort_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void as5600_abort_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structas5600__t.html">as5600_t</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aborta de forma segura una lectura asíncrona pendiente (por ejemplo, ante timeout). </p>
+<p>Restablece de manera atómica las banderas <code>pending</code> y <code>s_active_dev</code> para desbloquear futuras transacciones en caso de que la interrupción I2C no llegue a completarse.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">dev</td><td>Puntero a la instancia de <a class="el" href="structas5600__t.html" title="as5600_t">as5600_t</a> cuya lectura se desea cancelar. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aecf872567e2d29f395f05feac0b110d0" name="aecf872567e2d29f395f05feac0b110d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aecf872567e2d29f395f05feac0b110d0">&#9670;&#160;</a></span>as5600_get_sample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool as5600_get_sample </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structas5600__t.html">as5600_t</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float *</td>          <td class="paramname"><span class="paramname"><em>degrees_out</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool *</td>          <td class="paramname"><span class="paramname"><em>magnet_ok_out</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Recupera de forma atómica la última muestra angular adquirida y la convierte a grados. </p>
+<p>Deshabilita brevemente las interrupciones para copiar <code>raw_angle</code> y <code>magnet_ok</code> sin condiciones de carrera con la ISR I2C, limpia <code>data_ready</code> y escala el valor de 12 bits al rango normalizado [0.0°, 360.0°) descontando <code>zero_offset_deg</code>.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">dev</td><td>Puntero a la instancia de <a class="el" href="structas5600__t.html" title="as5600_t">as5600_t</a>. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">degrees_out</td><td>Puntero opcional donde se almacena la dirección en grados (puede ser NULL). </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">magnet_ok_out</td><td>Puntero opcional donde se almacena si el imán está en rango óptimo (puede ser NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>true Si había una muestra nueva disponible (<code>data_ready</code> era true) y se extrajo con éxito. </dd>
+<dd>
+false Si <code class="param">dev</code> es NULL o aún no hay datos nuevos listos. </dd></dl>
+
+</div>
+</div>
+<a id="af4ad4b845037c53a5de986c353a8bde7" name="af4ad4b845037c53a5de986c353a8bde7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4ad4b845037c53a5de986c353a8bde7">&#9670;&#160;</a></span>as5600_i2c_cb()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void as5600_i2c_cb </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="_i2_c__driver_8h.html#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a></td>          <td class="paramname"><span class="paramname"><em>st</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback de finalización invocado desde la rutina de interrupción (ISR) del bus I2C. </p>
+<p>Evalúa el estado de la transferencia, verifica los bits <a class="el" href="veleta_8h.html#a8232330bf3eb19b3f3adcc8f6776232b" title="AS5600_STATUS_MD">AS5600_STATUS_MD</a>, <a class="el" href="veleta_8h.html#a6e6184fd0e08e6c5269a4537703f7138" title="AS5600_STATUS_ML">AS5600_STATUS_ML</a> y <a class="el" href="veleta_8h.html#adf9a693ad3e6c9f5ef9bc66e44f2f297" title="AS5600_STATUS_MH">AS5600_STATUS_MH</a> para validar la posición del imán, ensambla el ángulo crudo de 12 bits y marca <code>data_ready</code> utilizando únicamente aritmética entera.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">st</td><td>Código de estado resultante de la transacción I2C (<code>I2C_DRV_OK</code> u otro error). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a67fa9ec62b625b06bbd7aeceb1700e17" name="a67fa9ec62b625b06bbd7aeceb1700e17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67fa9ec62b625b06bbd7aeceb1700e17">&#9670;&#160;</a></span>as5600_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void as5600_init </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structas5600__t.html">as5600_t</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">i2c_inst_t *</td>          <td class="paramname"><span class="paramname"><em>i2c</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>zero_offset_deg</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicializa la estructura de contexto del sensor angular AS5600. </p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">dev</td><td>Puntero a la estructura <a class="el" href="structas5600__t.html" title="as5600_t">as5600_t</a> a inicializar. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">i2c</td><td>Instancia del periférico I2C (<code>i2c0</code> o <code>i2c1</code>) conectada al sensor. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">zero_offset_deg</td><td>Compensación angular en grados (0.0 a 360.0) correspondiente al punto cero (Norte). </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9cec64302de49a181a8c03d8cbabd5a7" name="a9cec64302de49a181a8c03d8cbabd5a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cec64302de49a181a8c03d8cbabd5a7">&#9670;&#160;</a></span>as5600_trigger_read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_i2_c__driver_8h.html#aaf348d38756088ce2db1e6d33347aa17">i2c_drv_status_t</a> as5600_trigger_read </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structas5600__t.html">as5600_t</a> *</td>          <td class="paramname"><span class="paramname"><em>dev</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inicia una lectura asíncrona en ráfaga (3 bytes) de estado y ángulo del AS5600. </p>
+<p>Solicita al controlador I2C basado en interrupciones la lectura consecutiva de los registros <code>STATUS</code> (0x0B), <code>RAW_ANGLE_H</code> (0x0C) y <code>RAW_ANGLE_L</code> (0x0D). Al completarse, el callback interno actualiza <code>raw_angle</code>, <code>magnet_ok</code> y activa <code>data_ready</code>.</p>
+<dl class="params"><dt>Parámetros</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">dev</td><td>Puntero a la instancia inicializada de <a class="el" href="structas5600__t.html" title="as5600_t">as5600_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Devuelve</dt><dd>Estado de inicio de la transacción (<code>I2C_DRV_OK</code>, <code>I2C_DRV_BUSY</code> o <code>I2C_DRV_INVALID</code>). </dd></dl>
+
+</div>
+</div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Documentación de variables</h2>
+<a id="a5f4f306a391c47c8712181adcbee4519" name="a5f4f306a391c47c8712181adcbee4519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f4f306a391c47c8712181adcbee4519">&#9670;&#160;</a></span>s_active_dev</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structas5600__t.html">as5600_t</a>* volatile s_active_dev = NULL</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Puntero estático a la instancia AS5600 con una transacción I2C actualmente en vuelo. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_07b86ffc266b39efa5bbdc0e9fdb330a.html">devices</a></li><li class="navelem"><a href="veleta_8c.html">veleta.c</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

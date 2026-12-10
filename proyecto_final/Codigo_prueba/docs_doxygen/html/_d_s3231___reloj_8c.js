@@ -1,0 +1,27 @@
+var _d_s3231___reloj_8c =
+[
+    [ "CTRL_A1IE", "_d_s3231___reloj_8c.html#ad4f82f88f01a1d2fd799c8ceab549d1b", null ],
+    [ "CTRL_INTCN", "_d_s3231___reloj_8c.html#ae6a88d118df3b732667f2f8640047fb1", null ],
+    [ "EST_A1F", "_d_s3231___reloj_8c.html#aac6705632203037d9421ee9a06d9603d", null ],
+    [ "EST_A2F", "_d_s3231___reloj_8c.html#a5848b571a22819721f8e34c6ca30919c", null ],
+    [ "EST_OSF", "_d_s3231___reloj_8c.html#ad0f97895e56bbd13a41473420181307a", null ],
+    [ "REG_ALARMA1", "_d_s3231___reloj_8c.html#a8aadabb668baeb4e6272ddeea12250ba", null ],
+    [ "REG_CONTROL", "_d_s3231___reloj_8c.html#a795320fb5aae950b22d29686eb75020a", null ],
+    [ "REG_ESTADO", "_d_s3231___reloj_8c.html#a2154a630b8a6d72b6ee8580cf3d5d64b", null ],
+    [ "REG_SEGUNDOS", "_d_s3231___reloj_8c.html#a5a311503f7b2a99ed12b43ea8982434d", null ],
+    [ "RTC_I2C", "_d_s3231___reloj_8c.html#abdf8be5163a836fc0ee9f0b63ee6770c", null ],
+    [ "RTC_PAUSA_MS", "_d_s3231___reloj_8c.html#a985a2444e8a91b344eda353df9f54800", null ],
+    [ "RTC_REINTENTOS", "_d_s3231___reloj_8c.html#af5a4015e805dc0d30a88b2f7950013aa", null ],
+    [ "bcd2bin", "_d_s3231___reloj_8c.html#a4d4f31e45df918a946ef8632d2ec38de", null ],
+    [ "bin2bcd", "_d_s3231___reloj_8c.html#a58863f2ccd1e9f7320f34ffe932f2d56", null ],
+    [ "borrar_alarmas", "_d_s3231___reloj_8c.html#a705c2198628551271e6f14bba84b11af", null ],
+    [ "dia_semana", "_d_s3231___reloj_8c.html#ae2631e0bf1e45f6f270fcd13619d9811", null ],
+    [ "DS3231_Reloj_hora_perdida", "_d_s3231___reloj_8c.html#ad0136d4637a4dbb1306612181edd036e", null ],
+    [ "DS3231_Reloj_init", "_d_s3231___reloj_8c.html#ae3553a34d5fff1a43723a5730705a36d", null ],
+    [ "DS3231_Reloj_leer_fecha", "_d_s3231___reloj_8c.html#ac7b9caef07c0a5f76010f739c9c3b85b", null ],
+    [ "DS3231_Reloj_programar_alarma", "_d_s3231___reloj_8c.html#a0bbcca11c87752ac06893e6c60c16230", null ],
+    [ "DS3231_Reloj_set_fecha", "_d_s3231___reloj_8c.html#a4c40d11923eb1e9a081e85bd9e51627d", null ],
+    [ "leer_estado", "_d_s3231___reloj_8c.html#af06d03bc3c17eeceff8c4ced0bebff5e", null ],
+    [ "rtc_read", "_d_s3231___reloj_8c.html#aab56bf736bdf9024a4ebd25ab66ec16c", null ],
+    [ "rtc_write", "_d_s3231___reloj_8c.html#a5a689fb0af715cea07372a0b30196cfc", null ]
+];

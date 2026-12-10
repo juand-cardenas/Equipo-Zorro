@@ -1,0 +1,23 @@
+var searchData=
+[
+  ['g_5factive_5fcreds_0',['g_active_creds',['../wifi__nodered_8c.html#ac9aec167378c071112049d5761c825c3',1,'wifi_nodered.c']]],
+  ['g_5falarma_1',['g_alarma',['../_prueba__de__sensores_8c.html#ac17203fec4b8849bd803669e48629491',1,'Prueba_de_sensores.c']]],
+  ['g_5fbus_2',['g_bus',['../_i2_c__driver_8c.html#ad1139a16de23e96bba4240af9833c1af',1,'I2C_driver.c']]],
+  ['g_5fcreds_5freceived_3',['g_creds_received',['../wifi__nodered_8c.html#a0c67721dbe6f791ceb7d8c2c5bad7aa3',1,'wifi_nodered.c']]],
+  ['g_5fcyw43_5fready_4',['g_cyw43_ready',['../wifi__nodered_8c.html#adc661c47dd1f46bba27facf533af601b',1,'wifi_nodered.c']]],
+  ['g_5fdns_5fstate_5',['g_dns_state',['../wifi__nodered_8c.html#a9d5f03801e202d478bffffb9b5af1bed',1,'wifi_nodered.c']]],
+  ['g_5fendpoint_5fpath_6',['g_endpoint_path',['../wifi__nodered_8c.html#a1e3b7ebd016a953c967109bdfa5a2bd9',1,'wifi_nodered.c']]],
+  ['g_5ffs_7',['g_fs',['../logger__sd_8c.html#a3a9793cb5256318167ec4ef4c4f0e851',1,'logger_sd.c']]],
+  ['g_5fhas_5factive_5fcreds_8',['g_has_active_creds',['../wifi__nodered_8c.html#a10ff7fa829e17fbf322faa5ffb6b6a90',1,'wifi_nodered.c']]],
+  ['g_5fis_5fsdhc_9',['g_is_sdhc',['../micro_s_d_8c.html#a3dbe7f6ffba106e659e6adcfde42376f',1,'microSD.c']]],
+  ['g_5flisto_10',['g_listo',['../i2c__sync_8c.html#a0e808d6041504c43868f4b1a11ba66be',1,'i2c_sync.c']]],
+  ['g_5fpending_5fcreds_11',['g_pending_creds',['../wifi__nodered_8c.html#a43d7e683eeca6c5444278213aa667f1b',1,'wifi_nodered.c']]],
+  ['g_5fresultado_12',['g_resultado',['../i2c__sync_8c.html#ae64bbb07086272eb36c96fd59de89e02',1,'i2c_sync.c']]],
+  ['g_5fsd_5fmontada_13',['g_sd_montada',['../logger__sd_8c.html#a504406f2618a5b9e1d4853948d0f334b',1,'logger_sd.c']]],
+  ['g_5fsd_5fready_14',['g_sd_ready',['../micro_s_d_8c.html#a3a10cde50cdc4b013e5c33c36524b3f9',1,'microSD.c']]],
+  ['g_5fserver_5fhost_15',['g_server_host',['../wifi__nodered_8c.html#a4963f9ce32de88271741c46eb3f1f910',1,'wifi_nodered.c']]],
+  ['g_5fserver_5fport_16',['g_server_port',['../wifi__nodered_8c.html#a22f042e41768c6c94f338e26af1855d5',1,'wifi_nodered.c']]],
+  ['g_5fspi_5fbus_17',['g_spi_bus',['../_s_p_i__driver_8c.html#a94c88b6c6a3bdcbd6aac3008a1476ba6',1,'SPI_driver.c']]],
+  ['g_5ftx_18',['g_tx',['../i2c__sync_8c.html#a259609a5ef8bd232583fde692eeaf3f5',1,'i2c_sync.c']]],
+  ['giaddr_19',['giaddr',['../structdhcp__msg__t.html#a67ef6cddb4a301f73754d96830987888',1,'dhcp_msg_t']]]
+];

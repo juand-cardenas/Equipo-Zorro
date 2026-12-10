@@ -1,0 +1,24 @@
+var searchData=
+[
+  ['cmd0_0',['CMD0',['../micro_s_d_8c.html#a938c1466755f12fb04ac0d1b775584d1',1,'microSD.c']]],
+  ['cmd12_1',['CMD12',['../micro_s_d_8c.html#a8d6283c9b060afbaa0e6d1ff7e5ea7b8',1,'microSD.c']]],
+  ['cmd16_2',['CMD16',['../micro_s_d_8c.html#aaeab261b94f2031ba41a1d4d857c3541',1,'microSD.c']]],
+  ['cmd17_3',['CMD17',['../micro_s_d_8c.html#a6bbfe7dc16a19b7f40efcf554b5666ad',1,'microSD.c']]],
+  ['cmd18_4',['CMD18',['../micro_s_d_8c.html#a3d32c27a6be061b865ba539127278f14',1,'microSD.c']]],
+  ['cmd24_5',['CMD24',['../micro_s_d_8c.html#a252300302c6f7960df547a7f5c25be85',1,'microSD.c']]],
+  ['cmd25_6',['CMD25',['../micro_s_d_8c.html#aee2c673fba987178f4642531fdeefe9e',1,'microSD.c']]],
+  ['cmd55_7',['CMD55',['../micro_s_d_8c.html#a78289a7a85ffcfddd626694105dc0780',1,'microSD.c']]],
+  ['cmd58_8',['CMD58',['../micro_s_d_8c.html#aa7a26b2cf17e1ff5967820a1fa41a7aa',1,'microSD.c']]],
+  ['cmd8_9',['CMD8',['../micro_s_d_8c.html#ac75b3e0ad1fb013ea946fb49bbe65668',1,'microSD.c']]],
+  ['cmd9_10',['CMD9',['../micro_s_d_8c.html#a1fac6a251d7e7dc204d21639bf521459',1,'microSD.c']]],
+  ['codepage_11',['CODEPAGE',['../ff_8c.html#a0532865fc94e93704941f95e9425ccb9',1,'ff.c']]],
+  ['create_5flinkmap_12',['CREATE_LINKMAP',['../ff_8h.html#aee297a9011164cf485a4df2a72758b08',1,'ff.h']]],
+  ['ctrl_5fa1ie_13',['CTRL_A1IE',['../_d_s3231___reloj_8c.html#ad4f82f88f01a1d2fd799c8ceab549d1b',1,'DS3231_Reloj.c']]],
+  ['ctrl_5feject_14',['CTRL_EJECT',['../diskio_8h.html#a5e40e16d2d7ce196858950f070b9ec03',1,'diskio.h']]],
+  ['ctrl_5fformat_15',['CTRL_FORMAT',['../diskio_8h.html#add07021167069f5914211a2f8830fabb',1,'diskio.h']]],
+  ['ctrl_5fintcn_16',['CTRL_INTCN',['../_d_s3231___reloj_8c.html#ae6a88d118df3b732667f2f8640047fb1',1,'DS3231_Reloj.c']]],
+  ['ctrl_5flock_17',['CTRL_LOCK',['../diskio_8h.html#af40e5cf3000553a978ff6e30dae70858',1,'diskio.h']]],
+  ['ctrl_5fpower_18',['CTRL_POWER',['../diskio_8h.html#a345531a07462afbd999f414708e3b65b',1,'diskio.h']]],
+  ['ctrl_5fsync_19',['CTRL_SYNC',['../diskio_8h.html#a1b3c492f9aec325f0655941b75256f3c',1,'diskio.h']]],
+  ['ctrl_5ftrim_20',['CTRL_TRIM',['../diskio_8h.html#af09fd84bea8d4e889e272471f44d60d6',1,'diskio.h']]]
+];

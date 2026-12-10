@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['rddem_0',['RDDEM',['../ff_8c.html#a24b6bc427cbd37fbe76e087f7f188abb',1,'ff.c']]],
+  ['reg_5falarma1_1',['REG_ALARMA1',['../_d_s3231___reloj_8c.html#a8aadabb668baeb4e6272ddeea12250ba',1,'DS3231_Reloj.c']]],
+  ['reg_5fcalib_5f1_2',['REG_CALIB_1',['../_c_a___b_m_e280__temp__hume_8c.html#aab7c15c25d02363c3251d90dd3733469',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5fcalib_5f2_3',['REG_CALIB_2',['../_c_a___b_m_e280__temp__hume_8c.html#a6766a4898feb5ca5891dce43a1c2dce3',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5fconfig_4',['REG_CONFIG',['../_c_a___b_m_e280__temp__hume_8c.html#a679325263fb326462f7410d3292171be',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5fcontrol_5',['REG_CONTROL',['../_d_s3231___reloj_8c.html#a795320fb5aae950b22d29686eb75020a',1,'DS3231_Reloj.c']]],
+  ['reg_5fctrl_5fhum_6',['REG_CTRL_HUM',['../_c_a___b_m_e280__temp__hume_8c.html#a35a180cecaeed7cbc9d43967175c27af',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5fctrl_5fmeas_7',['REG_CTRL_MEAS',['../_c_a___b_m_e280__temp__hume_8c.html#a7b290e09b5d35e8b91b6870fa9f678b3',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5fdata_8',['REG_DATA',['../_c_a___b_m_e280__temp__hume_8c.html#aa0a68400e8cb14973c5245f3c8b76eac',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5festado_9',['REG_ESTADO',['../_d_s3231___reloj_8c.html#a2154a630b8a6d72b6ee8580cf3d5d64b',1,'DS3231_Reloj.c']]],
+  ['reg_5fid_10',['REG_ID',['../_c_a___b_m_e280__temp__hume_8c.html#a91339a8293cb53b81407c016bc41e2b1',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5freset_11',['REG_RESET',['../_c_a___b_m_e280__temp__hume_8c.html#ad6a95c96a883b809b1bf9c16446d0735',1,'CA_BME280_temp_hume.c']]],
+  ['reg_5fsegundos_12',['REG_SEGUNDOS',['../_d_s3231___reloj_8c.html#a5a311503f7b2a99ed12b43ea8982434d',1,'DS3231_Reloj.c']]],
+  ['rtc_5fi2c_13',['RTC_I2C',['../_d_s3231___reloj_8c.html#abdf8be5163a836fc0ee9f0b63ee6770c',1,'DS3231_Reloj.c']]],
+  ['rtc_5fpausa_5fms_14',['RTC_PAUSA_MS',['../_d_s3231___reloj_8c.html#a985a2444e8a91b344eda353df9f54800',1,'DS3231_Reloj.c']]],
+  ['rtc_5freintentos_15',['RTC_REINTENTOS',['../_d_s3231___reloj_8c.html#af5a4015e805dc0d30a88b2f7950013aa',1,'DS3231_Reloj.c']]]
+];

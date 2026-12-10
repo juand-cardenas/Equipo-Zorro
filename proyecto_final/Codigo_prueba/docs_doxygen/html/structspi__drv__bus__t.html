@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Meteoro: Referencia de la estructura spi_drv_bus_t</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Meteoro<span id="projectnumber">&#160;1.0</span>
+   </div>
+   <div id="projectbrief">Firmware de adquisición ambiental, almacenamiento en microSD y telemetría Node-RED sobre Raspberry Pi Pico W (Electrónica Digital III - Universidad de Antioquia)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generado por Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Buscar" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('structspi__drv__bus__t.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Cargando...</div>
+<div class="SRStatus" id="Searching">Buscando...</div>
+<div class="SRStatus" id="NoMatches">Nada coincide</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Referencia de la estructura spi_drv_bus_t</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Descriptor interno de estado para un controlador SPI físico (<code>spi0</code> o <code>spi1</code>).  
+ <a href="#details">Más...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Campos de datos</h2></td></tr>
+<tr class="memitem:a69133cd1a8caf02df396407018147c2f" id="r_a69133cd1a8caf02df396407018147c2f"><td class="memItemLeft">spi_hw_t *&#160;</td><td class="memItemRight"><a class="el" href="#a69133cd1a8caf02df396407018147c2f">hw</a></td></tr>
+<tr class="memitem:a70e323088aaa8fc65f804e5c6a1def9f" id="r_a70e323088aaa8fc65f804e5c6a1def9f"><td class="memItemLeft">volatile bool&#160;</td><td class="memItemRight"><a class="el" href="#a70e323088aaa8fc65f804e5c6a1def9f">busy</a></td></tr>
+<tr class="memitem:adbd55b6b403f3115633f5eb13e986ace" id="r_adbd55b6b403f3115633f5eb13e986ace"><td class="memItemLeft">uint&#160;</td><td class="memItemRight"><a class="el" href="#adbd55b6b403f3115633f5eb13e986ace">cs_pin</a></td></tr>
+<tr class="memitem:a831884542cf0393ad814f5530dc391ce" id="r_a831884542cf0393ad814f5530dc391ce"><td class="memItemLeft">const uint8_t *&#160;</td><td class="memItemRight"><a class="el" href="#a831884542cf0393ad814f5530dc391ce">tx_buf</a></td></tr>
+<tr class="memitem:abb15c7b538096e612c6d3b0000936966" id="r_abb15c7b538096e612c6d3b0000936966"><td class="memItemLeft">uint8_t *&#160;</td><td class="memItemRight"><a class="el" href="#abb15c7b538096e612c6d3b0000936966">rx_buf</a></td></tr>
+<tr class="memitem:a7360b55975153b822efc5217b7734e6a" id="r_a7360b55975153b822efc5217b7734e6a"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a7360b55975153b822efc5217b7734e6a">len</a></td></tr>
+<tr class="memitem:adf7c95eb3ccaa7a574651fc7a6233b15" id="r_adf7c95eb3ccaa7a574651fc7a6233b15"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#adf7c95eb3ccaa7a574651fc7a6233b15">tx_sent</a></td></tr>
+<tr class="memitem:ac40ce4986972a0b6162fd10406176efe" id="r_ac40ce4986972a0b6162fd10406176efe"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ac40ce4986972a0b6162fd10406176efe">rx_rcvd</a></td></tr>
+<tr class="memitem:afffcdb4974c1a950379e4ef694b8d5b5" id="r_afffcdb4974c1a950379e4ef694b8d5b5"><td class="memItemLeft"><a class="el" href="_s_p_i__driver_8h.html#a44d1a8ed3eb880e680fd9c22355db54b">spi_drv_cb_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#afffcdb4974c1a950379e4ef694b8d5b5">cb</a></td></tr>
+<tr class="memitem:aa96132de8351b8aa235f214c56866941" id="r_aa96132de8351b8aa235f214c56866941"><td class="memItemLeft"><a class="el" href="structspi__drv__stats__t.html">spi_drv_stats_t</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa96132de8351b8aa235f214c56866941">stats</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descripción detallada</h2>
+<div class="textblock"><p>Descriptor interno de estado para un controlador SPI físico (<code>spi0</code> o <code>spi1</code>). </p>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentación de campos</h2>
+<a id="a70e323088aaa8fc65f804e5c6a1def9f" name="a70e323088aaa8fc65f804e5c6a1def9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70e323088aaa8fc65f804e5c6a1def9f">&#9670;&#160;</a></span>busy</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">volatile bool busy</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Indica si hay una transferencia activa (modificada en ISR). </p>
+
+</div>
+</div>
+<a id="afffcdb4974c1a950379e4ef694b8d5b5" name="afffcdb4974c1a950379e4ef694b8d5b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afffcdb4974c1a950379e4ef694b8d5b5">&#9670;&#160;</a></span>cb</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="_s_p_i__driver_8h.html#a44d1a8ed3eb880e680fd9c22355db54b">spi_drv_cb_t</a> cb</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Callback a invocar desde la ISR al concluir la transferencia. </p>
+
+</div>
+</div>
+<a id="adbd55b6b403f3115633f5eb13e986ace" name="adbd55b6b403f3115633f5eb13e986ace"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbd55b6b403f3115633f5eb13e986ace">&#9670;&#160;</a></span>cs_pin</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint cs_pin</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Pin GPIO de Chip Select activo durante la trama, o <a class="el" href="_s_p_i__driver_8h.html#aa466cd7e33214f11e92e8ea874eb1deb" title="SPI_DRV_CS_NONE">SPI_DRV_CS_NONE</a>. </p>
+
+</div>
+</div>
+<a id="a69133cd1a8caf02df396407018147c2f" name="a69133cd1a8caf02df396407018147c2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69133cd1a8caf02df396407018147c2f">&#9670;&#160;</a></span>hw</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">spi_hw_t* hw</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Puntero a registros de hardware PL022 (NULL si no inicializado). </p>
+
+</div>
+</div>
+<a id="a7360b55975153b822efc5217b7734e6a" name="a7360b55975153b822efc5217b7734e6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7360b55975153b822efc5217b7734e6a">&#9670;&#160;</a></span>len</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t len</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Longitud total de la transferencia en bytes. </p>
+
+</div>
+</div>
+<a id="abb15c7b538096e612c6d3b0000936966" name="abb15c7b538096e612c6d3b0000936966"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb15c7b538096e612c6d3b0000936966">&#9670;&#160;</a></span>rx_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">uint8_t* rx_buf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Puntero al búfer externo persistente de recepción (o NULL). </p>
+
+</div>
+</div>
+<a id="ac40ce4986972a0b6162fd10406176efe" name="ac40ce4986972a0b6162fd10406176efe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac40ce4986972a0b6162fd10406176efe">&#9670;&#160;</a></span>rx_rcvd</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t rx_rcvd</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cantidad de bytes ya extraídos de la FIFO de recepción. </p>
+
+</div>
+</div>
+<a id="aa96132de8351b8aa235f214c56866941" name="aa96132de8351b8aa235f214c56866941"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa96132de8351b8aa235f214c56866941">&#9670;&#160;</a></span>stats</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structspi__drv__stats__t.html">spi_drv_stats_t</a> stats</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Métricas acumuladas de errores, rechazos y tiempo máximo ISR. </p>
+
+</div>
+</div>
+<a id="a831884542cf0393ad814f5530dc391ce" name="a831884542cf0393ad814f5530dc391ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a831884542cf0393ad814f5530dc391ce">&#9670;&#160;</a></span>tx_buf</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const uint8_t* tx_buf</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Puntero al búfer externo persistente de transmisión (o NULL). </p>
+
+</div>
+</div>
+<a id="adf7c95eb3ccaa7a574651fc7a6233b15" name="adf7c95eb3ccaa7a574651fc7a6233b15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf7c95eb3ccaa7a574651fc7a6233b15">&#9670;&#160;</a></span>tx_sent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t tx_sent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Cantidad de bytes ya cargados en la FIFO de transmisión. </p>
+
+</div>
+</div>
+<hr/>La documentación de esta estructura está generada del siguiente archivo:<ul>
+<li>drivers/<a class="el" href="_s_p_i__driver_8c.html">SPI_driver.c</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="structspi__drv__bus__t.html">spi_drv_bus_t</a></li>
+    <li class="footer">Generado por <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

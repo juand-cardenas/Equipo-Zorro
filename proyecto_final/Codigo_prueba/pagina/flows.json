@@ -1,0 +1,892 @@
+[
+    {
+        "id": "4d0628fc0ddcb344",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "49af62fe831f47ce",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "49e44373475a8bbf",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "155ed93d82c30a9f",
+        "type": "ui-page",
+        "name": "Meteoro",
+        "ui": "49af62fe831f47ce",
+        "path": "/Meteoro",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "49e44373475a8bbf",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "bb8c85c9b9142dfe",
+        "type": "ui-group",
+        "name": "Temperatura",
+        "page": "155ed93d82c30a9f",
+        "width": 6,
+        "height": 1,
+        "order": 6,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "6a895f084d2c72a3",
+        "type": "ui-group",
+        "name": "Humedad",
+        "page": "155ed93d82c30a9f",
+        "width": 6,
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "f52d424f2a15e767",
+        "type": "ui-group",
+        "name": "Presión atmosférica",
+        "page": "155ed93d82c30a9f",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "4d88a1a3e89b9742",
+        "type": "ui-group",
+        "name": "Índice UV",
+        "page": "155ed93d82c30a9f",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c18d692d3853d18c",
+        "type": "ui-group",
+        "name": "Lluvia ",
+        "page": "155ed93d82c30a9f",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "76c12413aad68773",
+        "type": "ui-group",
+        "name": "Viento",
+        "page": "155ed93d82c30a9f",
+        "width": 12,
+        "height": 1,
+        "order": 7,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "ca9cc1528214ebd1",
+        "type": "ui-group",
+        "name": "Medición",
+        "page": "155ed93d82c30a9f",
+        "width": 3,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "093191518416540d",
+        "type": "inject",
+        "z": "4d0628fc0ddcb344",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 250,
+        "y": 260,
+        "wires": [
+            [
+                "8458281261d3b2b5"
+            ]
+        ]
+    },
+    {
+        "id": "8458281261d3b2b5",
+        "type": "debug",
+        "z": "4d0628fc0ddcb344",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "0aa7aaa95d981c6b",
+        "type": "http in",
+        "z": "4d0628fc0ddcb344",
+        "name": "Recepción datos pico W",
+        "url": "/datos-pico",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 460,
+        "wires": [
+            [
+                "4ff708567bf6ed06",
+                "8458281261d3b2b5",
+                "b1eb3ec7b150a0fb",
+                "529e6e6d54368424"
+            ]
+        ]
+    },
+    {
+        "id": "4ff708567bf6ed06",
+        "type": "http response",
+        "z": "4d0628fc0ddcb344",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 490,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "9226a3b6d910fed6",
+        "type": "ui-chart",
+        "z": "4d0628fc0ddcb344",
+        "group": "bb8c85c9b9142dfe",
+        "name": "",
+        "label": "Temperatura",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tiempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Temperatura °C",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "50",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#e01010",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 690,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "4c915326263bb8e2",
+        "type": "ui-chart",
+        "z": "4d0628fc0ddcb344",
+        "group": "6a895f084d2c72a3",
+        "name": "",
+        "label": "Humedad",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tiempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Humedad (%)",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#188ee2",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 680,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "64e98175906d40be",
+        "type": "ui-chart",
+        "z": "4d0628fc0ddcb344",
+        "group": "f52d424f2a15e767",
+        "name": "",
+        "label": "Presión (hPa)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tiempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Presión (hPa)",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "400",
+        "ymax": "1100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 720,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8a77d888b1c7c8a1",
+        "type": "ui-chart",
+        "z": "4d0628fc0ddcb344",
+        "group": "4d88a1a3e89b9742",
+        "name": "",
+        "label": "Índice UV",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tiempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Índice UV",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "12",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#8d0de3",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 700,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e13ea1e48fcf494d",
+        "type": "ui-chart",
+        "z": "4d0628fc0ddcb344",
+        "group": "c18d692d3853d18c",
+        "name": "",
+        "label": "Lluvia (%)",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Tiempo",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Lluvia (%)",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "5",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 700,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b1eb3ec7b150a0fb",
+        "type": "function",
+        "z": "4d0628fc0ddcb344",
+        "name": "function 1",
+        "func": "const d = msg.payload;\n\nconst emitir = (valor, topic) => {\n    if (valor === null || valor === undefined) return null;\n    return { payload: valor, topic: topic };\n};\n\nconst salidaViento = [\n    emitir(d.viento_ms, \"Viento (m/s)\"),\n    emitir(d.rafaga_ms, \"Ráfaga (m/s)\")\n].filter(Boolean);\n\n// Salida 9: envía grados y cardinal juntos (incluso null si el AS5600 reporta error)\nconst salidaVeleta = {\n    payload: {\n        deg: d.direccion_deg,\n        cardinal: d.direccion_cardinal\n    },\n    topic: \"Dirección del viento\"\n};\n\nreturn [\n    emitir(d.temp_c, \"Temperatura (°C)\"),             // Salida 1\n    emitir(d.hum_pct, \"Humedad (%)\"),                  // Salida 2\n    emitir(d.pres_hpa, \"Presión (hPa)\"),                // Salida 3\n    emitir(d.indice_uv, \"Índice UV\"),                    // Salida 4\n    emitir(d.lluvia_pct, \"Lluvia (%)\"),                   // Salida 5\n    salidaViento.length ? [salidaViento] : null,          // Salida 6\n    emitir(d.beaufort, \"Beaufort\"),                     // Salida 7\n    emitir(d.timestamp, \"Última lectura\"),               // Salida 8\n    salidaVeleta                                          // Salida 9 -> Veleta\n];",
+        "outputs": 9,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 620,
+        "wires": [
+            [
+                "9226a3b6d910fed6"
+            ],
+            [
+                "4c915326263bb8e2"
+            ],
+            [
+                "64e98175906d40be"
+            ],
+            [
+                "8a77d888b1c7c8a1"
+            ],
+            [
+                "e13ea1e48fcf494d"
+            ],
+            [
+                "efe547605e07e8a7",
+                "8c96885fd6b12855"
+            ],
+            [
+                "efe547605e07e8a7",
+                "8c96885fd6b12855"
+            ],
+            [
+                "31f737f8a22fc969"
+            ],
+            [
+                "ebbfbf592f1ee0d0"
+            ]
+        ]
+    },
+    {
+        "id": "31f737f8a22fc969",
+        "type": "ui-text",
+        "z": "4d0628fc0ddcb344",
+        "group": "ca9cc1528214ebd1",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Última medición",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 720,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "8c96885fd6b12855",
+        "type": "ui-gauge",
+        "z": "4d0628fc0ddcb344",
+        "name": "",
+        "group": "76c12413aad68773",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 4,
+        "height": "4",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Velocidad última medición",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "units",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "12",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "24",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "35",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 750,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "efe547605e07e8a7",
+        "type": "ui-chart",
+        "z": "4d0628fc0ddcb344",
+        "group": "76c12413aad68773",
+        "name": "",
+        "label": "Velocidad del viento (m/s)",
+        "order": 3,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Velocidad (m/s)",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "35",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "86400",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#1adb1a",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 11,
+        "height": "5",
+        "className": "",
+        "interpolation": "linear",
+        "x": 750,
+        "y": 760,
+        "wires": [
+            []
+        ],
+        "info": "velocidad actual"
+    },
+    {
+        "id": "ebbfbf592f1ee0d0",
+        "type": "ui-template",
+        "z": "4d0628fc0ddcb344",
+        "group": "76c12413aad68773",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": "4",
+        "height": "5",
+        "head": "",
+        "format": "<template>\n  <div class=\"brujula-box\">\n    <div class=\"brujula-titulo\">Dirección del viento</div>\n\n    <svg viewBox=\"0 0 220 220\" class=\"brujula-svg\">\n      <!-- Aro exterior -->\n      <circle cx=\"110\" cy=\"110\" r=\"95\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.25\" stroke-width=\"2\" />\n      <circle cx=\"110\" cy=\"110\" r=\"78\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.12\" stroke-width=\"1\" stroke-dasharray=\"3 4\" />\n\n      <!-- Puntos cardinales (coinciden con tu código C: N, NE, E, SE, S, SO, O, NO) -->\n      <text x=\"110\" y=\"29\"  text-anchor=\"middle\" class=\"card-ppal\">N</text>\n      <text x=\"195\" y=\"115\" text-anchor=\"middle\" class=\"card-ppal\">E</text>\n      <text x=\"110\" y=\"203\" text-anchor=\"middle\" class=\"card-ppal\">S</text>\n      <text x=\"25\"  y=\"115\" text-anchor=\"middle\" class=\"card-ppal\">O</text>\n\n      <text x=\"170\" y=\"55\"  text-anchor=\"middle\" class=\"card-sec\">NE</text>\n      <text x=\"170\" y=\"175\" text-anchor=\"middle\" class=\"card-sec\">SE</text>\n      <text x=\"50\"  y=\"175\" text-anchor=\"middle\" class=\"card-sec\">SO</text>\n      <text x=\"50\"  y=\"55\"  text-anchor=\"middle\" class=\"card-sec\">NO</text>\n\n      <!-- Aguja animada -->\n      <g class=\"aguja\" :style=\"estiloAguja\" :opacity=\"deg === null ? 0.25 : 1\">\n        <!-- Punta roja hacia donde apunta la veleta -->\n        <polygon points=\"110,36 101,110 119,110\" fill=\"#e53935\" />\n        <!-- Cola gris -->\n        <polygon points=\"110,178 103,110 117,110\" fill=\"#90a4ae\" />\n        <circle cx=\"110\" cy=\"110\" r=\"7\" fill=\"#37474f\" stroke=\"#ffffff\" stroke-width=\"2\" />\n      </g>\n    </svg>\n\n    <!-- Lectura en texto debajo de la brújula -->\n    <div class=\"brujula-lectura\">\n      <span v-if=\"deg !== null\" class=\"valor-cardinal\">{{ cardinal }}</span>\n      <span v-if=\"deg !== null\" class=\"valor-grados\">{{ deg.toFixed(1) }}°</span>\n      <span v-else class=\"valor-error\">Sin señal (AS5600)</span>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      deg: null,\n      cardinal: \"--\",\n      anguloVisual: 0\n    };\n  },\n  computed: {\n    estiloAguja() {\n      return {\n        transform: `rotate(${this.anguloVisual}deg)`\n      };\n    }\n  },\n  methods: {\n    actualizar(mensaje) {\n      if (!mensaje || !mensaje.payload) return;\n      const d = mensaje.payload.deg;\n      const c = mensaje.payload.cardinal;\n\n      if (d === null || d === undefined || Number.isNaN(Number(d))) {\n        this.deg = null;\n        this.cardinal = \"--\";\n        return;\n      }\n\n      const objetivo = ((Number(d) % 360) + 360) % 360;\n\n      // Calcula el camino más corto para no dar una vuelta entera al cruzar el Norte (355° -> 5°)\n      if (this.deg === null) {\n        this.anguloVisual = objetivo;\n      } else {\n        const actual = ((this.anguloVisual % 360) + 360) % 360;\n        let delta = objetivo - actual;\n        if (delta > 180) delta -= 360;\n        if (delta < -180) delta += 360;\n        this.anguloVisual += delta;\n      }\n\n      this.deg = objetivo;\n      this.cardinal = c || \"--\";\n    }\n  },\n  mounted() {\n    if (this.msg) this.actualizar(this.msg);\n  },\n  watch: {\n    msg: {\n      handler(nuevo) {\n        this.actualizar(nuevo);\n      },\n      deep: true\n    }\n  }\n};\n</script>\n\n<style scoped>\n.brujula-box {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  padding: 8px;\n}\n.brujula-titulo {\n  font-size: 0.95rem;\n  font-weight: 600;\n  margin-bottom: 4px;\n}\n.brujula-svg {\n  width: 190px;\n  height: 190px;\n}\n.card-ppal {\n  font-size: 16px;\n  font-weight: 700;\n  fill: currentColor;\n}\n.card-sec {\n  font-size: 11px;\n  font-weight: 500;\n  fill: currentColor;\n  opacity: 0.65;\n}\n.aguja {\n  transform-box: view-box;\n  transform-origin: 110px 110px;\n  transition: transform 0.5s ease-out;\n}\n.brujula-lectura {\n  display: flex;\n  align-items: baseline;\n  gap: 8px;\n  margin-top: 4px;\n}\n.valor-cardinal {\n  font-size: 1.5rem;\n  font-weight: 700;\n}\n.valor-grados {\n  font-size: 1.1rem;\n  opacity: 0.8;\n}\n.valor-error {\n  font-size: 0.95rem;\n  color: #e53935;\n  font-weight: 600;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 720,
+        "y": 900,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "529e6e6d54368424",
+        "type": "function",
+        "z": "4d0628fc0ddcb344",
+        "name": "Estadísticos Clima",
+        "func": "// Si llega señal del botón \"Reiniciar\", borra el historial acumulado\nif (msg.topic === \"reset\") {\n    context.set(\"stats\", {});\n    return { payload: [] };\n}\n\nconst d = msg.payload;\nif (!d || typeof d !== \"object\") return null;\n\nconst variables = [\n    { key: \"temp_c\",     nombre: \"Temperatura (°C)\", dec: 2 },\n    { key: \"hum_pct\",    nombre: \"Humedad (%)\",      dec: 1 },\n    { key: \"pres_hpa\",   nombre: \"Presión (hPa)\",    dec: 1 },\n    { key: \"indice_uv\",  nombre: \"Índice UV\",        dec: 2 },\n    { key: \"lluvia_pct\", nombre: \"Lluvia (%)\",       dec: 1 },\n    { key: \"viento_ms\",  nombre: \"Viento (m/s)\",     dec: 1 },\n    { key: \"rafaga_ms\",  nombre: \"Ráfaga (m/s)\",     dec: 1 }\n];\n\nlet stats = context.get(\"stats\") || {};\nconst tabla = [];\n\nfor (const v of variables) {\n    const raw = d[v.key];\n\n    // Solo actualiza los cálculos si el sensor devolvió un número válido (ignora null)\n    if (raw !== null && raw !== undefined && !Number.isNaN(Number(raw))) {\n        const val = Number(raw);\n        let s = stats[v.key];\n\n        if (!s) {\n            s = { n: 1, mean: val, m2: 0, min: val, max: val, first: val, last: val };\n        } else {\n            // Algoritmo de Welford para promedio y varianza muestral estables\n            s.n += 1;\n            const delta = val - s.mean;\n            s.mean += delta / s.n;\n            const delta2 = val - s.mean;\n            s.m2 += delta * delta2;\n\n            if (val < s.min) s.min = val;\n            if (val > s.max) s.max = val;\n            s.last = val;\n        }\n        stats[v.key] = s;\n    }\n\n    // Construye la fila de la tabla con los estadísticos actuales\n    const s = stats[v.key];\n    if (s) {\n        const desv = s.n > 1 ? Math.sqrt(s.m2 / (s.n - 1)) : 0;\n        const cambio = s.last - s.first;\n        const signo = cambio >= 0 ? \"+\" : \"\";\n\n        tabla.push({\n            \"Variable\":  v.nombre,\n            \"Actual\":    Number(s.last.toFixed(v.dec)),\n            \"Promedio\":  Number(s.mean.toFixed(v.dec)),\n            \"Desv. Est\": Number(desv.toFixed(v.dec)),\n            \"Mínimo\":    Number(s.min.toFixed(v.dec)),\n            \"Máximo\":    Number(s.max.toFixed(v.dec)),\n            \"Cambio Δ\":  `${signo}${cambio.toFixed(v.dec)}`,\n            \"Muestras\":  s.n\n        });\n    }\n}\n\ncontext.set(\"stats\", stats);\nreturn { payload: tabla };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 960,
+        "wires": [
+            [
+                "2391eb308168bb51"
+            ]
+        ]
+    },
+    {
+        "id": "2391eb308168bb51",
+        "type": "ui-table",
+        "z": "4d0628fc0ddcb344",
+        "group": "ca9cc1528214ebd1",
+        "name": "",
+        "label": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "maxrows": 0,
+        "passthru": false,
+        "autocols": true,
+        "showSearch": true,
+        "deselect": true,
+        "selectionType": "none",
+        "columns": [],
+        "mobileBreakpoint": "sm",
+        "mobileBreakpointType": "defaults",
+        "action": "append",
+        "className": "",
+        "x": 710,
+        "y": 960,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "20a448c561cfa89c",
+        "type": "ui-button",
+        "z": "4d0628fc0ddcb344",
+        "group": "ca9cc1528214ebd1",
+        "name": "",
+        "label": "Reiniciar estadísticos",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": true,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "true",
+        "payloadType": "bool",
+        "topic": "reset",
+        "topicType": "str",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 600,
+        "y": 1040,
+        "wires": [
+            [
+                "2391eb308168bb51"
+            ]
+        ]
+    },
+    {
+        "id": "3db5325fdbfa64b0",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0"
+        }
+    }
+]
